@@ -1,0 +1,22 @@
+edge,nombre,tipo,pistas,largo_m,vel_kmh,desde,hasta
+CAL_dn,Caletera Vespucio (continua),,2,600.00,50,N9,D_CAL
+CAL_mid,Caletera Vespucio tras cruce,,2,200.00,50,N8,N9
+CAL_up,Caletera Vespucio,,2,800.00,50,O_CAL,N8
+R5N_dn,Ruta 5 Norte sentido norte (al norte del enlace),,3,800.00,90,N7,D_R5N
+R5N_up,Ruta 5 Norte sentido norte,,3,1500.00,90,O_R5N,N7
+R5S_dn,Ruta 5 Norte sentido sur (al sur del enlace),,3,800.00,90,N6,D_R5S
+R5S_up,Ruta 5 Norte sentido sur,,3,1500.00,90,O_R5S,N6
+R_CAL,Ramal caletera a Vespucio,,1,300.00,50,N9,N4
+R_R5N,Lazo Ruta 5 (desde sur) a Vespucio,,1,700.00,40,N7,N3
+R_R5S,Ramal Ruta 5 (desde norte) a Vespucio,,1,600.00,60,N6,N2
+R_off,Salida Vespucio a Ruta 5,,1,500.00,60,N1,D_OFF
+VN_a,Vespucio Norte tras salida a Ruta 5,,3,500.00,90,N1,N2
+VN_b,Vespucio Norte tras ramal Ruta 5 Sur,,4,227.93,90,N2,VN_b.240
+VN_b.240,Vespucio Norte tras ramal Ruta 5 Sur,,3,151.84,90,VN_b.240,N3
+VN_c,Vespucio Norte tras lazo Ruta 5 Norte,,4,231.84,90,N3,VN_c.240
+VN_c.240,Vespucio Norte tras lazo Ruta 5 Norte,,3,152.84,90,VN_c.240,N4
+VN_down,Vespucio Norte (Ruta 5 - Pedro Fontova),,4,242.84,90,N4,VN_down.250
+VN_down.250,Vespucio Norte (Ruta 5 - Pedro Fontova),,3,2246.00,90,VN_down.250,D_VN
+VN_up,Vespucio Norte (Condell - Ruta 5),,3,2000.00,90,O_VN,N1
+X_dn,Calle transversal (salida),,2,600.00,50,N8,D_X
+X_up,Calle transversal (acceso),,2,600.00,50,O_X,N8

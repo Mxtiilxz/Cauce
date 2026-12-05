@@ -1,0 +1,32 @@
+# Supuestos, fuentes y limitaciones
+
+## Datos con fuente
+- Tarifas 2025 Cat. 1 día laboral, Vespucio Norte Express: P8 Ruta 5 Norte–Condell TBFP $631,46 / TBP $1.262,92 / TS $1.818,49; P11 Pedro Fontova–Ruta 5 Norte TBFP $291,44 / TBP $582,89 / TS $839,30. Fuente: Díptico VNE junio 2025, MOP Concesiones (https://concesiones.mop.gob.cl/uploads/sites/4/2025/08/Diptico_VNE_2025_06.pdf).
+- Contexto Vespucio Norte: 24,4 millones de transacciones en junio 2025, 87,7 % livianos (mismo díptico).
+- Contexto Kennedy: filas de 600–1.200 m en salidas del eje Kennedy y congestión en ramales hacia Alonso de Córdova y Vespucio (CPI, balance túnel Kennedy).
+
+## Supuestos (reemplazar con datos reales)
+- Geometría esquemática: pistas, largos de tramos y ramales, tipo de enlace (Kennedy x Manquehue modelado como diamante con dos cruces semaforizados). Verificar con planos o imagen satelital.
+- Demandas de punta (veh/h) y forma horaria 06:30–09:30: no hay conteos públicos por ramal. Cargar conteos de UOCT, concesionarias o aforos propios en `perfil_vehh`.
+- Proporciones de giro en diverges y cruces.
+- Capacidad 2.000 veh/h/pista en autopista, 1.800 veh/h/pista de verde en semáforos, densidad de congestión 140 veh/km/pista, onda de congestión 20 km/h, caída de capacidad 8 %.
+- Horario TBP en punta AM (07:00–09:00) para P8 y P11: no verificado en el díptico (sólo aparece el horario de otros pórticos).
+- Incentivo: 6 % de la demanda de punta se traslada a los hombros con 30 % de descuento en hombro y 10 % de recargo en punta. La elasticidad real debe estimarse.
+- Berma en punta: equivale a +25 % de capacidad en el tramo del cuello.
+- Punta escolar Kennedy x Manquehue: 600 veh/h de apoderados bajando por Manquehue, concentrados 07:15–08:15; detención en doble fila que quita 1 de 3 pistas en Manquehue al sur del enlace en ese horario. No se ubicaron colegios específicos: medir en terreno. El módulo SUMO usa la forma horaria general para este origen (sobrestima fuera de la punta escolar).
+- Ensanche de salida Kennedy→Manquehue: duplica la capacidad de descarga del ramal en el semáforo.
+- Peso 2,5 de las calles vecinas en el max-pressure: con peso 2,0 la demora baja 50 % pero Manquehue sube una celda de fila (75 m) y no pasa la prueba con tolerancia de 50 m.
+- Restricción aguas abajo en Kennedy: 5.200 veh/h hacia el nudo Vespucio / túnel.
+- Variabilidad diaria: ruido normal de 8 % por intervalo y origen.
+- 245 días laborales al año para anualizar ahorros.
+
+## Pendiente de completar (sin fuente, quedan como n/d)
+- Valor social del tiempo (Precios Sociales SNI/MDSF vigentes): no pude descargar el documento oficial desde este entorno. Con ese valor el reporte calcula el beneficio social anual en CLP.
+- CAPEX y OPEX de cada medida, y plazos.
+- Tarifas de Costanera Norte en el eje Kennedy.
+
+## Limitaciones del modelo
+- Macroscópico: no representa cambios de pista ni conducta individual; el ciclo semafórico se representa por su capacidad media.
+- Las proporciones de giro son fijas: no hay reasignación de rutas. Por eso la prueba de desplazamiento mide la fila que la medida empuja a calles vecinas modeladas, no rutas alternativas lejanas.
+- "Pendientes al cierre" (09:30) sube con el incentivo porque parte de la demanda se movió al hombro 09:00–09:30; leerlo junto a la demora.
+- La mediana Monte Carlo es mayor que el caso determinista porque la congestión crece más que proporcionalmente con la demanda.

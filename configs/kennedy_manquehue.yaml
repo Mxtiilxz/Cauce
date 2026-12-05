@@ -1,0 +1,171 @@
+# Gemelo digital: Av. Presidente Kennedy con Av. Manquehue Norte (Las Condes)
+# Punta manana, Kennedy sentido poniente. Enlace modelado como diamante esquematico
+# con dos cruces semaforizados en Manquehue. GEOMETRIA, DEMANDAS Y RESTRICCION AGUAS
+# ABAJO SON SUPUESTOS: verificar con planos/UOCT/Costanera Norte (ver SUPUESTOS.md).
+nombre: "Kennedy x Manquehue Norte (punta AM, Kennedy al poniente)"
+parametros:
+  cap_pista_vehh: 2000
+  onda_kmh: 20
+  dens_jam_vehkm_pista: 140
+  caida_cap: 0.08
+  periodos_anuales: 245
+  valor_social_tiempo_clp_h: null
+demanda:
+  hora_inicio: 6.5
+  intervalo_min: 15
+  forma: [0.60, 0.70, 0.80, 0.90, 1.00, 1.00, 1.00, 0.95, 0.85, 0.70, 0.60, 0.50]
+  fin_punta_min: 180
+  vaciado_min: 60
+  cv_ruido: 0.08
+porticos: {}   # tarifas Costanera Norte eje Kennedy: no obtenidas de forma confiable, completar
+enlaces:
+  K_up:     {nombre: "Kennedy expresa (oriente de Manquehue)", largo_m: 1500, pistas: 3, vel_kmh: 80, grupo: autopista}
+  K_mid:    {nombre: "Kennedy expresa bajo Manquehue", largo_m: 400, pistas: 3, vel_kmh: 80, grupo: autopista}
+  K_dn:     {nombre: "Kennedy expresa (poniente de Manquehue)", largo_m: 1500, pistas: 3, vel_kmh: 80, grupo: autopista}
+  R_off:    {nombre: "Salida Kennedy a Manquehue", largo_m: 300, pistas: 1, vel_kmh: 50, grupo: ramal}
+  R_on:     {nombre: "Entrada Manquehue a Kennedy", largo_m: 300, pistas: 1, vel_kmh: 50, grupo: ramal}
+  MQS_up:   {nombre: "Manquehue Norte hacia el sur (acceso norte)", largo_m: 600, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
+  MQS_mid:  {nombre: "Manquehue sur, puente sobre Kennedy", largo_m: 150, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
+  MQS_out:  {nombre: "Manquehue hacia el sur (salida)", largo_m: 600, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
+  MQN_up:   {nombre: "Manquehue Norte hacia el norte (acceso sur)", largo_m: 600, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
+  MQN_mid:  {nombre: "Manquehue norte, puente sobre Kennedy", largo_m: 150, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
+  MQN_out:  {nombre: "Manquehue hacia el norte (salida)", largo_m: 600, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
+origenes:
+  O_K:   {enlace: K_up,   punta_vehh: 4800, nombre: "Kennedy desde el oriente", aledana: false, grupo: autopista}
+  O_MQS: {enlace: MQS_up, punta_vehh: 1800, nombre: "Manquehue desde el norte", grupo: local}
+  O_MQN: {enlace: MQN_up, punta_vehh: 1500, nombre: "Manquehue desde el sur", grupo: local}
+  # Punta escolar: apoderados que bajan por Manquehue a dejar alumnos (SUPUESTO de volumen y horario)
+  O_ESC: {enlace: MQS_up, punta_vehh: 600, nombre: "Apoderados punta escolar (bajan por Manquehue hacia el sur)", grupo: local,
+          forma: [0.10, 0.30, 0.70, 1.00, 1.00, 0.80, 0.30, 0.10, 0.05, 0.05, 0.05, 0.05]}
+
+# Detencion en doble fila / bajada de alumnos frente a colegios en Manquehue al sur del enlace:
+# se pierde 1 de 3 pistas entre 07:15 y 08:15 (SUPUESTO; ubicar colegios reales y medir).
+restricciones_temporales:
+  - {id: zona_escolar, enlace: MQS_out, desde_min: 45, hasta_min: 105, cap_mult: 0.67}
+
+prueba_desplazamiento: {tolerancia_rel: 0.05, tolerancia_vehh: 5, tolerancia_fila_m: 50}
+nodos:
+  N1: {tipo: nodo, entra: [K_up], sale: [K_mid, R_off], giros: {K_up: {K_mid: 0.8, R_off: 0.2}}, fifo: 0.3}
+  N2: {tipo: nodo, entra: [K_mid, R_on], sale: [K_dn]}
+  T1:
+    tipo: nodo
+    entra: [MQS_up, R_off, MQN_mid]
+    sale: [MQS_mid, MQN_out]
+    giros: {MQS_up: {MQS_mid: 1.0}, R_off: {MQS_mid: 0.5, MQN_out: 0.5}, MQN_mid: {MQN_out: 1.0}}
+    semaforo:
+      ciclo_s: 100
+      perdido_s: 10
+      verde_min_s: 15
+      fases:
+        - {entradas: [MQS_up, MQN_mid], salidas: [MQS_mid, MQN_out], split: 0.65}
+        - {entradas: [R_off], salidas: [MQS_mid, MQN_out], split: 0.35}
+  T2:
+    tipo: nodo
+    entra: [MQS_mid, MQN_up]
+    sale: [R_on, MQS_out, MQN_mid]
+    giros: {MQS_mid: {R_on: 0.35, MQS_out: 0.65}, MQN_up: {MQN_mid: 0.7, R_on: 0.3}}
+    semaforo:
+      ciclo_s: 100
+      perdido_s: 10
+      verde_min_s: 15
+      fases:
+        - {entradas: [MQS_mid], salidas: [R_on, MQS_out], split: 0.5}
+        - {entradas: [MQN_up], salidas: [MQN_mid, R_on], split: 0.5}
+  D_K:   {tipo: destino, entra: [K_dn], cap_vehh: 5200}   # SUPUESTO: restriccion aguas abajo (nudo Vespucio / tunel)
+  D_MQS: {tipo: destino, entra: [MQS_out]}
+  D_MQN: {tipo: destino, entra: [MQN_out]}
+origen_xy: {O_K: [6, 0], O_MQS: [2.5, 3], O_MQN: [3, -3], O_ESC: [2.6, 2.6]}
+enlace_xy:
+  K_up: [[6, 0], [4, 0]]
+  K_mid: [[4, 0], [2, 0]]
+  K_dn: [[2, 0], [-1, 0]]
+  R_off: [[4, 0], [2.7, 1]]
+  R_on: [[2.8, -1], [2, 0]]
+  MQS_up: [[2.5, 3], [2.7, 1]]
+  MQS_mid: [[2.7, 1], [2.8, -1]]
+  MQS_out: [[2.8, -1], [2.5, -3]]
+  MQN_up: [[3, -3], [2.8, -1]]
+  MQN_mid: [[2.8, -1], [2.7, 1]]
+  MQN_out: [[2.7, 1], [3, 3]]
+medidas:
+  ramp_metering:
+    descripcion: "Semaforo de acceso en entrada Manquehue->Kennedy con limite de fila"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["Costanera Norte / MOP-DGC si el ramal esta en area concesionada", "UOCT / SEREMITT RM"]
+    plazo_meses: null
+  semaforo_adaptativo:
+    descripcion: "Max-pressure coordinado en ambos cruces del diamante, integrado a UOCT"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["UOCT / SEREMITT RM", "Direccion de Transito Las Condes"]
+    plazo_meses: null
+  incentivo_tarifario:
+    descripcion: "Descuento en hombros / recargo en punta en porticos del eje Kennedy, o incentivo de horario flexible con empresas de la zona"
+    capex_uf: 0
+    opex_uf_anual: null
+    permisos: ["MOP-DGC (tarifas) o convenio voluntario con empleadores"]
+    plazo_meses: null
+
+  ensanche_salida:
+    descripcion: "Ensanche de la salida Kennedy->Manquehue a 2 pistas en los ultimos ~100 m (demarcacion y solera)"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["Costanera Norte / MOP-DGC si la salida esta en area concesionada", "SERVIU / Direccion de Obras Las Condes", "UOCT (reprogramacion)"]
+    plazo_meses: null
+  bahia_escolar:
+    descripcion: "Bahia de detencion y protocolo de bajada rapida (kiss & ride) para colegios, sin ocupar pista de Manquehue"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["Direccion de Transito Las Condes", "Convenio con colegios (inspectores de transito escolar)"]
+    plazo_meses: null
+  escalonamiento_escolar:
+    descripcion: "Entrada escalonada de colegios (30 % de la punta escolar 30 min antes o despues)"
+    capex_uf: 0
+    opex_uf_anual: 0
+    permisos: ["Acuerdo con colegios y apoderados; coordinacion con SEREMI de Educacion"]
+    plazo_meses: null
+
+_metering: &metering
+  R_on: {aguas_abajo: K_dn, detector_cola: K_mid, r_min: 300, r_max: 1800, dens_obj: 23.5, override_ocup: 0.85}
+_incentivo: &incentivo
+  bins_punta: [3, 4, 5, 6, 7]
+  bins_hombro: [0, 1, 10, 11]
+  fraccion_traslado: 0.06
+  fraccion_cambio_modal: 0.0
+  descuento_hombro: 0.30
+  recargo_punta: 0.10
+
+# Escenarios principales con LA MISMA DEMANDA (regla del track): actual, semaforos, propuesta.
+# Los escenarios marcados "complemento" cambian el horario de parte de la demanda.
+escenarios:
+  actual:
+    etiqueta: "Actual"
+    medidas: []
+  semaforos:
+    etiqueta: "Solo semaforos adaptativos + metering"
+    medidas: [ramp_metering, semaforo_adaptativo]
+    ramp_metering: *metering
+    semaforos_adaptativos: [T1, T2]
+  propuesta:
+    etiqueta: "Propuesta (misma demanda)"
+    medidas: [ramp_metering, semaforo_adaptativo, ensanche_salida, bahia_escolar]
+    ramp_metering: *metering
+    semaforos_adaptativos: [T1, T2]
+    cap_mult: {R_off: 2.0}
+    anular_restricciones: [zona_escolar]
+    peso_aledana: 2.5        # max-pressure con proteccion de Manquehue (pesa 2,5x la fila en calles vecinas)
+  propuesta_escalonada:
+    etiqueta: "Propuesta + entrada escolar escalonada (complemento)"
+    medidas: [ramp_metering, semaforo_adaptativo, ensanche_salida, bahia_escolar, escalonamiento_escolar]
+    ramp_metering: *metering
+    semaforos_adaptativos: [T1, T2]
+    cap_mult: {R_off: 2.0}
+    anular_restricciones: [zona_escolar]
+    peso_aledana: 2.5        # max-pressure con proteccion de Manquehue (pesa 2,5x la fila en calles vecinas)
+    escalonamiento:
+      origenes: [O_ESC]
+      bins_punta: [3, 4]
+      bins_hombro: [1, 7]
+      fraccion_traslado: 0.30
+      fraccion_cambio_modal: 0.0

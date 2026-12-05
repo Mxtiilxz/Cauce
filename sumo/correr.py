@@ -1,0 +1,134 @@
+"""Paso 4: corre SUMO (escenario actual punta AM) y exporta FCD + KPIs.
+
+Uso: python correr.py --config ../configs/vespucio_norte_ruta5.yaml [--escenario actual]
+       [--fcd-prob 1.0] [--ventana 07:30-08:00] [--gui]
+Salidas en salidas/<caso>/:
+  fcd_<esc>.xml.gz            posiciones geo por segundo (todas)
+  trips_<esc>.json            formato TripsLayer deck.gl: [{id, ruta, path:[[lon,lat],...], timestamps:[s,...]}]
+  kpi_<esc>.json              completados, pendientes al fin de punta, demora media, filas
+  tripinfo/summary/queue/edgedata xml
+"""
+import argparse, gzip, json, subprocess, sys
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from comun import cargar_config, dir_salida
+
+
+def hhmm_a_s(t, h0):
+    h, m = map(int, t.split(":"))
+    return round((h + m / 60 - h0) * 3600)
+
+
+def fcd_a_trips(fcd, ventana, salida, paso=1, origenes=None):
+    """Lee FCD (streaming) y escribe JSON compacto para TripsLayer."""
+    t0, t1 = ventana
+    trazas = defaultdict(lambda: {"path": [], "timestamps": []})
+    with gzip.open(fcd) as f:
+        for _, el in ET.iterparse(f):
+            if el.tag == "timestep":
+                t = float(el.get("time"))
+                if t0 <= t <= t1 and int(t) % paso == 0:
+                    for v in list(el.findall("vehicle")) + list(el.findall("person")):
+                        tr = trazas[v.get("id")]
+                        tr["tipo"] = v.tag
+                        tr["path"].append([round(float(v.get("x")), 6), round(float(v.get("y")), 6)])
+                        tr["timestamps"].append(int(t))
+                        tr["edge"] = v.get("lane", "").rsplit("_", 1)[0]
+                el.clear()
+    out = []
+    for vid, tr in trazas.items():
+        if len(tr["path"]) < 2:
+            continue
+        origen = vid.split("_")[0] + "_" + vid.split("_")[1] if vid.startswith("O_") else vid
+        out.append({"id": vid, "tipo": "peaton" if tr.get("tipo") == "person" else "vehiculo", "origen": origen, "path": tr["path"], "timestamps": tr["timestamps"]})
+    json.dump({"t_inicio_s": t0, "t_fin_s": t1, "trips": out}, open(salida, "w"), separators=(",", ":"))
+    # Copia en formato del visor (lista plana) -> visor/public/data/fcd_<nudo>_<esc>.json
+    visor = salida.parents[3] / "visor" / "public" / "data"
+    if visor.exists():
+        caso = salida.parent.name; esc = salida.stem.split("_", 1)[1]
+        plano = [{"id": t["id"], "tipo": "peaton" if t["tipo"] == "peaton" else "auto",
+                  "path": t["path"], "timestamps": t["timestamps"]} for t in out]
+        json.dump(plano, open(visor / f"fcd_{caso}_{esc}.json", "w"), separators=(",", ":"))
+    return len(out)
+
+
+def kpis(out, esc, fin_punta_s, t_fin):
+    ti = ET.parse(out / f"tripinfo_{esc}.xml").getroot()
+    llegadas = [float(t.get("arrival")) for t in ti.iter("tripinfo")]
+    perdida = [float(t.get("timeLoss")) for t in ti.iter("tripinfo")]
+    esp_peaton = [float(w.get("timeLoss")) for w in ti.iter("walk")]
+    espera_ins = [float(t.get("departDelay")) for t in ti.iter("tripinfo")]
+    summ = {int(float(s.get("time"))): s.attrib for s in ET.parse(out / f"summary_{esc}.xml").getroot()}
+    s_fp = summ.get(fin_punta_s) or summ[max(k for k in summ if k <= fin_punta_s)]
+    filas = defaultdict(float)
+    for d in ET.parse(out / f"queue_{esc}.xml").getroot().iter("data"):
+        for lane in d.iter("lane"):
+            e = lane.get("id").rsplit("_", 1)[0]
+            if e.startswith(":"):
+                continue  # lanes internas de nodo
+            filas[e] = max(filas[e], float(lane.get("queueing_length", 0)))
+    s_fin = summ[max(summ)]
+    k = {
+        "completados_fin_punta": sum(1 for x in llegadas if x <= fin_punta_s),
+        "completados_total": len(llegadas),
+        "pendientes_fin_punta": int(s_fp["loaded"]) - int(s_fp["arrived"]),
+        "pendientes_fin_simulacion": int(s_fin["loaded"]) - int(s_fin["arrived"]),
+        "insertados": int(s_fin["inserted"]),
+        "cargados": int(s_fin["loaded"]),
+        "demora_media_s": round(sum(perdida) / max(len(perdida), 1), 1),
+        "espera_insercion_media_s": round(sum(espera_ins) / max(len(espera_ins), 1), 1),
+        "peatones": len(esp_peaton),
+        "demora_media_peaton_s": round(sum(esp_peaton) / max(len(esp_peaton), 1), 1),
+        "fila_max_por_enlace_m": {e: round(v) for e, v in sorted(filas.items(), key=lambda x: -x[1]) if v > 0},
+        "nota": "pendientes = cargados - llegados (incluye fila virtual en origen); fila = max queueing_length por pista cada 60 s",
+    }
+    json.dump(k, open(out / f"kpi_{esc}.json", "w"), indent=1, ensure_ascii=False)
+    return k
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--escenario", default="actual")
+    ap.add_argument("--fcd-prob", type=float, default=1.0, help="fraccion de vehiculos con FCD")
+    ap.add_argument("--ventana", default="07:30-08:00", help="ventana HH:MM-HH:MM para trips JSON")
+    ap.add_argument("--paso-trips", type=int, default=2, help="segundos entre puntos en trips JSON")
+    ap.add_argument("--semilla", type=int, default=42)
+    ap.add_argument("--gui", action="store_true")
+    a = ap.parse_args()
+    cfg = cargar_config(a.config)
+    out = dir_salida(a.config)
+    dem = cfg["demanda"]
+    h0 = dem["hora_inicio"]
+    fin_punta_s = dem["fin_punta_min"] * 60
+    t_fin = (dem["fin_punta_min"] + dem["vaciado_min"]) * 60
+    e = a.escenario
+    cmd = ["sumo-gui" if a.gui else "sumo", "-n", str(out / "red.net.xml"),
+           "-r", str(out / f"demanda_{e}.rou.xml"),
+           "--begin", "0", "--end", str(t_fin), "--step-length", "0.5", "--seed", str(a.semilla),
+           "--time-to-teleport", "300",           # SUPUESTO: teleporte tras 5 min bloqueado (evita gridlock artificial)
+           "--fcd-output", str(out / f"fcd_{e}.xml.gz"), "--fcd-output.geo",
+           "--device.fcd.period", "1", "--device.fcd.probability", str(a.fcd_prob),
+           "--fcd-output.attributes", "x,y,speed,lane",
+           "--tripinfo-output", str(out / f"tripinfo_{e}.xml"),
+           "--summary-output", str(out / f"summary_{e}.xml"), "--summary-output.period", "60",
+           "--queue-output", str(out / f"queue_{e}.xml"), "--queue-output.period", "60",
+           "--edgedata-output", str(out / f"edgedata_{e}.xml"),
+           "--statistic-output", str(out / f"estadisticas_{e}.xml"),
+           "--no-step-log", "--duration-log.statistics"]
+    # edgeData cada 5 min (para comparar con CTM)
+    add = out / "medidas_edge.add.xml"
+    add.write_text(f'<additional><edgeData id="ed5" period="300" file="edgedata_{e}.xml"/></additional>')
+    cmd = [c for c in cmd if not c.startswith("--edgedata") and not c.endswith(f"edgedata_{e}.xml")]
+    cmd += ["-a", str(add)]
+    print(" ".join(cmd))
+    subprocess.run(cmd, check=True, cwd=out)
+    v0, v1 = a.ventana.split("-")
+    n = fcd_a_trips(out / f"fcd_{e}.xml.gz", (hhmm_a_s(v0, h0), hhmm_a_s(v1, h0)),
+                    out / f"trips_{e}.json", a.paso_trips)
+    print("Trips JSON:", n, "vehiculos")
+    print(json.dumps(kpis(out, e, fin_punta_s, t_fin), indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

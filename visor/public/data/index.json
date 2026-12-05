@@ -1,0 +1,16 @@
+{
+ "nudos": [
+  {
+   "id": "kennedy_manquehue",
+   "nombre": "Kennedy x Manquehue Norte (punta AM, Kennedy al poniente)",
+   "archivo": "kennedy_manquehue.json",
+   "rol": "principal"
+  },
+  {
+   "id": "vespucio_norte_ruta5",
+   "nombre": "Vespucio Norte x Ruta 5 Norte (punta AM, sentido oriente)",
+   "archivo": "vespucio_norte_ruta5.json",
+   "rol": "referencia"
+  }
+ ]
+}

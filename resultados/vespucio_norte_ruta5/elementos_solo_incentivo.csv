@@ -1,0 +1,24 @@
+id,nombre,tipo,grupo,aledana,demora_vehh,fila_max_m,fila_media_m
+VN_up,Vespucio Norte (Condell - Ruta 5),enlace,autopista,False,206.39117351321573,1875.0,357.8838174273859
+VN_a,Vespucio Norte tras salida a Ruta 5,enlace,autopista,False,120.53956535117007,500.0,158.19502074688796
+VN_b,Vespucio Norte tras ramal Ruta 5 Sur,enlace,autopista,False,85.880291153848,400.0,146.05809128630705
+VN_c,Vespucio Norte tras lazo Ruta 5 Norte,enlace,autopista,False,73.78779627391887,400.0,158.7828492392808
+VN_down,Vespucio Norte (Ruta 5 - Pedro Fontova),enlace,autopista,False,5.461873662675304,0.0,0.0
+R_off,Salida Vespucio a Ruta 5,enlace,ramal,False,0.0,0.0,0.0
+R_R5S,Ramal Ruta 5 (desde norte) a Vespucio,enlace,ramal,False,0.0,0.0,0.0
+R_R5N,Lazo Ruta 5 (desde sur) a Vespucio,enlace,ramal,False,0.0,0.0,0.0
+R_CAL,Ramal caletera a Vespucio,enlace,ramal,False,0.0,0.0,0.0
+R5S_up,Ruta 5 Norte sentido sur,enlace,ruta5,True,0.0,0.0,0.0
+R5S_dn,Ruta 5 Norte sentido sur (al sur del enlace),enlace,ruta5,True,0.0,0.0,0.0
+R5N_up,Ruta 5 Norte sentido norte,enlace,ruta5,True,0.0,0.0,0.0
+R5N_dn,Ruta 5 Norte sentido norte (al norte del enlace),enlace,ruta5,True,0.0,0.0,0.0
+CAL_up,Caletera Vespucio,enlace,local,True,0.0,0.0,0.0
+CAL_mid,Caletera Vespucio tras cruce,enlace,local,True,0.0,0.0,0.0
+CAL_dn,Caletera Vespucio (continua),enlace,local,True,0.0,0.0,0.0
+X_up,Calle transversal (acceso),enlace,local,True,0.0,0.0,0.0
+X_dn,Calle transversal (salida),enlace,local,True,0.0,0.0,0.0
+O_VN,Vespucio Norte poniente (fila aguas arriba),origen,autopista,False,0.0,0.0,0.0
+O_R5S,Ruta 5 Norte desde el norte (fila aguas arriba),origen,ruta5,True,0.0,0.0,0.0
+O_R5N,Ruta 5 Norte desde el sur (fila aguas arriba),origen,ruta5,True,0.0,0.0,0.0
+O_CAL,Caletera Vespucio (fila aguas arriba),origen,local,True,0.0,0.0,0.0
+O_X,Calle transversal (fila aguas arriba),origen,local,True,0.0,0.0,0.0

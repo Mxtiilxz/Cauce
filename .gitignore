@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Node / visor
+visor/node_modules/
+visor/dist/
+
+# SUMO pesados (se regeneran con sumo/correr_todo.sh)
+sumo/salidas/*/fcd_*
+sumo/salidas/*/trips_*.json
+sumo/salidas/*/tripinfo_*
+sumo/osm/
+visor/public/data/fcd_*.json
+!visor/public/data/fcd_*.min.json
+
+# Varios
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

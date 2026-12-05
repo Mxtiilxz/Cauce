@@ -1,0 +1,32 @@
+# CeroTaco · visor web del gemelo digital
+
+React + deck.gl + MapLibre. Lee resultados precalculados del CTM (`public/data/*.json`).
+Vista lejana 2D con corredores coloreados por densidad por celda; al acercar (zoom ≥ 15,2) inclina a 3D con edificios. Selector de nudo y escenario, línea de tiempo 06:30–10:30, KPIs con Δ vs actual y prueba de no desplazamiento.
+
+## Uso
+```bash
+# 1. exportar resultados del CTM (desde la raíz del repo)
+python -m gemelo.export_web configs/vespucio_norte_ruta5.yaml configs/kennedy_manquehue.yaml --out visor/public/data
+# 2. visor
+cd visor && npm install && npm run dev        # desarrollo
+npm run build                                 # sitio estático en dist/ (publicable en GitHub Pages, Netlify, S3)
+# Docker (desde la raíz del repo)
+docker build -f visor/Dockerfile -t gemelo-visor . && docker run -p 8080:80 gemelo-visor
+```
+`dist/` ya está construido: servir con `npx serve dist` o `python -m http.server -d dist`. No abrir index.html con doble clic (fetch requiere servidor).
+Nudo principal (predeterminado): Kennedy x Manquehue Norte. Vespucio Norte x Ruta 5 queda como referencia (`?nudo=vespucio_norte_ruta5`).
+
+## Datos (`public/data/<nudo>.json`)
+- `enlaces[].celdas`: polilínea de cada celda CTM; `escenarios.<id>.dens[enlace][t][celda]` en veh/km/pista cada 60 s.
+- Color: fluido < 0,7·kc ≤ denso < kc ≤ congestionado < kc+35 %(kj−kc) ≤ detenido. kc = capacidad/vel. libre.
+- `cola_origen`: vehículos esperando entrar (columna roja, altura 1,5 m/veh).
+- KPIs desde `resultados/<nudo>/comparacion.csv` y `prueba_desplazamiento_*.csv`.
+
+## Trayectorias SUMO
+`sumo/correr.py` deja `public/data/fcd_<nudo>_<escenario>.json` (`[{"id","tipo":"auto|peaton","path":[[lon,lat],...],"timestamps":[s desde 06:30]}]`).
+`export_web` (o `python -m gemelo.todo`) lo reduce a `.min.json` (punto cada 8 s o en giros, 5 decimales: 30 MB -> 8,5 MB, 1,2 MB gzip), borra la copia pesada y lo registra en `"fcd"` del nudo. Se ve con el botón "ver micro" (zoom 3D, 10x) dentro de la ventana simulada.
+
+## Supuestos
+- Geometría: esquema `enlace_xy` girado/escalado sobre un centro estimado a mano (`configs/geo_nudos.yaml`). No es el trazado real. Para usar trazado real, cargar polilíneas OSM en `trazados`.
+- Mapa base Carto Dark Matter (requiere internet; sin conexión cae a fondo liso). Edificios 3D desde las teselas del mapa base.
+- Cifras del CTM no calibradas (ver `../SUPUESTOS.md`).

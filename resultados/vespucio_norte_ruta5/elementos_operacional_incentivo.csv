@@ -1,0 +1,24 @@
+id,nombre,tipo,grupo,aledana,demora_vehh,fila_max_m,fila_media_m
+VN_up,Vespucio Norte (Condell - Ruta 5),enlace,autopista,False,108.65168029566638,1375.0,193.98340248962654
+VN_a,Vespucio Norte tras salida a Ruta 5,enlace,autopista,False,95.65906668998544,500.0,125.51867219917013
+VN_b,Vespucio Norte tras ramal Ruta 5 Sur,enlace,autopista,False,72.23855478203761,400.0,123.9280774550484
+VN_c,Vespucio Norte tras lazo Ruta 5 Norte,enlace,autopista,False,64.65677958736194,400.0,139.97233748271094
+VN_down,Vespucio Norte (Ruta 5 - Pedro Fontova),enlace,autopista,False,0.3921356228491964,0.0,0.0
+R_off,Salida Vespucio a Ruta 5,enlace,ramal,False,0.0,0.0,0.0
+R_R5S,Ramal Ruta 5 (desde norte) a Vespucio,enlace,ramal,False,64.57144947779786,600.0,184.94368701837578
+R_R5N,Lazo Ruta 5 (desde sur) a Vespucio,enlace,ramal,False,83.61470378863703,700.0,206.2240663900415
+R_CAL,Ramal caletera a Vespucio,enlace,ramal,False,33.55996718154932,300.0,87.44813278008299
+R5S_up,Ruta 5 Norte sentido sur,enlace,ruta5,True,0.0,0.0,0.0
+R5S_dn,Ruta 5 Norte sentido sur (al sur del enlace),enlace,ruta5,True,0.0,0.0,0.0
+R5N_up,Ruta 5 Norte sentido norte,enlace,ruta5,True,0.007500623923616432,0.0,0.0
+R5N_dn,Ruta 5 Norte sentido norte (al norte del enlace),enlace,ruta5,True,0.0,0.0,0.0
+CAL_up,Caletera Vespucio,enlace,local,True,2.120246980785883,0.0,0.0
+CAL_mid,Caletera Vespucio tras cruce,enlace,local,True,0.03983885467978123,0.0,0.0
+CAL_dn,Caletera Vespucio (continua),enlace,local,True,0.0,0.0,0.0
+X_up,Calle transversal (acceso),enlace,local,True,0.0,0.0,0.0
+X_dn,Calle transversal (salida),enlace,local,True,-2.021099337273174e-15,0.0,0.0
+O_VN,Vespucio Norte poniente (fila aguas arriba),origen,autopista,False,0.0,0.0,0.0
+O_R5S,Ruta 5 Norte desde el norte (fila aguas arriba),origen,ruta5,True,0.0,0.0,0.0
+O_R5N,Ruta 5 Norte desde el sur (fila aguas arriba),origen,ruta5,True,0.0,0.0,0.0
+O_CAL,Caletera Vespucio (fila aguas arriba),origen,local,True,0.0,0.0,0.0
+O_X,Calle transversal (fila aguas arriba),origen,local,True,0.0,0.0,0.0

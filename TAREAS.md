@@ -1,0 +1,51 @@
+# Tareas
+
+Entrega: dom 6 dic 13:00. Estado: pendiente / en curso / hecha. P1 = necesaria para la demo, P2 = suma puntos, P3 = si sobra tiempo.
+El commit inicial es la base común del equipo; las tareas de abajo parten desde ahí.
+
+## Dueños por área
+
+| Área | Carpetas | Dueño | Apoyo |
+|---|---|---|---|
+| Integración, visor CTM, pitch y concesión | `visor/`, `gemelo/todo.py`, `gemelo/export_web.py`, `README.md`, `CLAUDE.md`, `docs/investigacion/equipo_matii/` | Matii | - |
+| Simulación micro y quality check de parámetros | `sumo/`, `gemelo/engine.py`, `gemelo/scenario.py`, `gemelo/report.py`, `gemelo/sensibilidad.py`, `configs/` (parámetros, nodos, escenarios) | Benjamín | Matii |
+| Evidencia, datos reales y calibración | `evidence/`, `configs/` (demanda, `perfil_vehh`), `SUPUESTOS.md` (datos) | Oscar | Benjamín |
+
+## Matii (integración, visor, pitch)
+| # | P | Tarea | Estado |
+|---|---|---|---|
+| M1 | P1 | Visor: panel de prueba de no traslado por calle (cumple / no cumple) y Δ vs actual | pendiente |
+| M2 | P1 | Publicar visor estático (GitHub Pages) y link de respaldo | pendiente |
+| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | pendiente |
+| M4 | P1 | Guion de demo 3 min y pitch: evidencia real -> solo semáforos traslada -> propuesta sin traslado | pendiente |
+| M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
+| M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas` | pendiente |
+
+## Benjamín (simulación micro y QC de parámetros)
+| # | P | Tarea | Estado |
+|---|---|---|---|
+| B1 | P1 | Subir estudio a `docs/investigacion/benjamin/` y correr QC (`docs/QUALITY_CHECK.md`, foco M y P) -> `resultados/qc_benjamin.md` | pendiente |
+| B2 | P1 | Resolver hallazgo R1: propuesta falla prueba con O_ESC=300 (fila 150 m en puente). Barrer `peso_aledana` o ajustar control | pendiente |
+| B3 | P1 | Simulación micro Kennedy en SUMO: escenario propuesta además de actual, con comportamiento de conductores configurable (sigma, tau, detención escolar) | pendiente |
+| B4 | P2 | Exportar FCD de la propuesta al visor ("ver micro" actual vs propuesta) | pendiente |
+| B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | pendiente |
+| B6 | P2 | Sensibilidad de capacidad, caída de capacidad y demandas (rangos de `docs/VALIDACION_METRICAS.md`) | pendiente |
+
+## Oscar (evidencia, datos y calibración)
+| # | P | Tarea | Estado |
+|---|---|---|---|
+| O1 | P1 | Subir `evidence/` (visor, datos Mapbox/TomTom, scripts) y `evidence/HALLAZGOS.md` con fuentes | pendiente |
+| O2 | P1 | Descargar velocidades de Kennedy x Manquehue (semana 5–11 oct 2026, 15 min) | pendiente |
+| O3 | P1 | Calibración: comparar velocidad por tramo y franja CTM actual vs Mapbox/TomTom; proponer ajustes de demanda y forma horaria | pendiente |
+| O4 | P1 | QC (`docs/QUALITY_CHECK.md`, foco P2, G1, V1) -> `resultados/qc_oscar.md` | pendiente |
+| O5 | P2 | Validar geometría Kennedy x Manquehue (pistas, largos, ramales) con imagen satelital | pendiente |
+| O6 | P2 | Solicitud por Transparencia de flujos UOCT / pórticos (dejar constancia aunque no llegue a tiempo) | pendiente |
+
+## Comunes
+| # | P | Tarea | Responsable | Estado |
+|---|---|---|---|---|
+| C1 | P1 | Verificar `python -m gemelo.todo` y `npm run build` en cada PC | Todos | pendiente |
+| C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Todos | pendiente |
+| C3 | P1 | Pitch: problema, propuesta, resultados, costos/permisos/concesión | Todos | pendiente |
+| C4 | P3 | Reto opcional El Cortijo | - | pendiente |
+| C5 | P3 | Acople CTM-SUMO por TraCI | - | pendiente |

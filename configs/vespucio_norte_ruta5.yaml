@@ -1,0 +1,166 @@
+# Gemelo digital: enlace Americo Vespucio Norte (Vespucio Norte Express) con Ruta 5 Norte
+# Punta manana, sentido oriente (hacia Recoleta / Tunel San Cristobal / Kennedy).
+# GEOMETRIA ESQUEMATICA Y DEMANDAS SON SUPUESTOS (ver SUPUESTOS.md). Reemplazar con
+# conteos reales (UOCT / concesionaria / MOP) usando "perfil_vehh" por origen.
+nombre: "Vespucio Norte x Ruta 5 Norte (punta AM, sentido oriente)"
+parametros:
+  cap_pista_vehh: 2000          # HCM autopista, supuesto
+  onda_kmh: 20                  # velocidad onda de congestion
+  dens_jam_vehkm_pista: 140     # ~7 m por vehiculo
+  caida_cap: 0.08               # caida de capacidad en cola (lit. 5-15%), supuesto
+  periodos_anuales: 245         # dias laborales con esta punta, supuesto
+  valor_social_tiempo_clp_h: null   # COMPLETAR con Precios Sociales SNI/MDSF vigentes
+demanda:
+  hora_inicio: 6.5              # 06:30
+  intervalo_min: 15
+  forma: [0.60, 0.70, 0.80, 0.90, 1.00, 1.00, 1.00, 0.95, 0.85, 0.70, 0.60, 0.50]
+  fin_punta_min: 180            # corte para viajes pendientes (09:30)
+  vaciado_min: 60
+  cv_ruido: 0.08                # variabilidad diaria para Monte Carlo
+porticos:
+  # Tarifas 2025 Cat.1 dia laboral, Diptico VNE junio 2025 (MOP Concesiones)
+  P8:  {tramo: "Ruta 5 Norte - Condell", tarifa: {TBFP: 631.46, TBP: 1262.92, TS: 1818.49},
+        horario_TBP: [[7.0, 9.0]], horario_TS: []}      # horario AM: SUPUESTO, verificar
+  P11: {tramo: "Pedro Fontova - Ruta 5 Norte", tarifa: {TBFP: 291.44, TBP: 582.89, TS: 839.30},
+        horario_TBP: [[7.0, 9.0]], horario_TS: []}      # horario AM: SUPUESTO, verificar
+enlaces:
+  VN_up:   {nombre: "Vespucio Norte (Condell - Ruta 5)", largo_m: 2000, pistas: 3, vel_kmh: 90, grupo: autopista, portico: P8}
+  VN_a:    {nombre: "Vespucio Norte tras salida a Ruta 5", largo_m: 500, pistas: 3, vel_kmh: 90, grupo: autopista}
+  VN_b:    {nombre: "Vespucio Norte tras ramal Ruta 5 Sur", largo_m: 400, pistas: 3, vel_kmh: 90, grupo: autopista}
+  VN_c:    {nombre: "Vespucio Norte tras lazo Ruta 5 Norte", largo_m: 400, pistas: 3, vel_kmh: 90, grupo: autopista}
+  VN_down: {nombre: "Vespucio Norte (Ruta 5 - Pedro Fontova)", largo_m: 2500, pistas: 3, vel_kmh: 90, grupo: autopista, portico: P11}
+  R_off:   {nombre: "Salida Vespucio a Ruta 5", largo_m: 500, pistas: 1, vel_kmh: 60, grupo: ramal}
+  R_R5S:   {nombre: "Ramal Ruta 5 (desde norte) a Vespucio", largo_m: 600, pistas: 1, vel_kmh: 60, grupo: ramal}
+  R_R5N:   {nombre: "Lazo Ruta 5 (desde sur) a Vespucio", largo_m: 700, pistas: 1, vel_kmh: 40, grupo: ramal}
+  R_CAL:   {nombre: "Ramal caletera a Vespucio", largo_m: 300, pistas: 1, vel_kmh: 50, grupo: ramal}
+  R5S_up:  {nombre: "Ruta 5 Norte sentido sur", largo_m: 1500, pistas: 3, vel_kmh: 90, grupo: ruta5, aledana: true}
+  R5S_dn:  {nombre: "Ruta 5 Norte sentido sur (al sur del enlace)", largo_m: 800, pistas: 3, vel_kmh: 90, grupo: ruta5, aledana: true}
+  R5N_up:  {nombre: "Ruta 5 Norte sentido norte", largo_m: 1500, pistas: 3, vel_kmh: 90, grupo: ruta5, aledana: true}
+  R5N_dn:  {nombre: "Ruta 5 Norte sentido norte (al norte del enlace)", largo_m: 800, pistas: 3, vel_kmh: 90, grupo: ruta5, aledana: true}
+  CAL_up:  {nombre: "Caletera Vespucio", largo_m: 800, pistas: 2, vel_kmh: 50, grupo: local, aledana: true}
+  CAL_mid: {nombre: "Caletera Vespucio tras cruce", largo_m: 200, pistas: 2, vel_kmh: 50, grupo: local, aledana: true}
+  CAL_dn:  {nombre: "Caletera Vespucio (continua)", largo_m: 600, pistas: 2, vel_kmh: 50, grupo: local, aledana: true}
+  X_up:    {nombre: "Calle transversal (acceso)", largo_m: 600, pistas: 2, vel_kmh: 50, grupo: local, aledana: true}
+  X_dn:    {nombre: "Calle transversal (salida)", largo_m: 600, pistas: 2, vel_kmh: 50, grupo: local, aledana: true}
+origenes:
+  O_VN:  {enlace: VN_up,  punta_vehh: 5200, nombre: "Vespucio Norte poniente", aledana: false, grupo: autopista}
+  O_R5S: {enlace: R5S_up, punta_vehh: 4200, nombre: "Ruta 5 Norte desde el norte", grupo: ruta5}
+  O_R5N: {enlace: R5N_up, punta_vehh: 4000, nombre: "Ruta 5 Norte desde el sur", grupo: ruta5}
+  O_CAL: {enlace: CAL_up, punta_vehh: 900,  nombre: "Caletera Vespucio", grupo: local}
+  O_X:   {enlace: X_up,   punta_vehh: 700,  nombre: "Calle transversal", grupo: local}
+nodos:
+  N1: {tipo: nodo, entra: [VN_up], sale: [VN_a, R_off], giros: {VN_up: {VN_a: 0.85, R_off: 0.15}}, fifo: 0.3, xy: [0, 0]}
+  N2: {tipo: nodo, entra: [VN_a, R_R5S], sale: [VN_b], xy: [2, 0]}
+  N3: {tipo: nodo, entra: [VN_b, R_R5N], sale: [VN_c], xy: [3, 0]}
+  N4: {tipo: nodo, entra: [VN_c, R_CAL], sale: [VN_down], xy: [4, 0]}
+  N6: {tipo: nodo, entra: [R5S_up], sale: [R5S_dn, R_R5S], giros: {R5S_up: {R5S_dn: 0.8, R_R5S: 0.2}}, fifo: 0.3, xy: [1.6, 2]}
+  N7: {tipo: nodo, entra: [R5N_up], sale: [R5N_dn, R_R5N], giros: {R5N_up: {R5N_dn: 0.85, R_R5N: 0.15}}, fifo: 0.3, xy: [2.4, -2]}
+  N8:
+    tipo: nodo
+    entra: [CAL_up, X_up]
+    sale: [CAL_mid, X_dn]
+    giros: {CAL_up: {CAL_mid: 0.9, X_dn: 0.1}, X_up: {X_dn: 0.6, CAL_mid: 0.4}}
+    xy: [2.5, -1]
+    semaforo:
+      ciclo_s: 90
+      perdido_s: 10
+      verde_min_s: 15
+      fases:
+        - {entradas: [CAL_up], salidas: [CAL_mid], split: 0.55}
+        - {entradas: [X_up], salidas: [X_dn], split: 0.45}
+  N9: {tipo: nodo, entra: [CAL_mid], sale: [R_CAL, CAL_dn], giros: {CAL_mid: {R_CAL: 0.6, CAL_dn: 0.4}}, xy: [3.4, -1]}
+  D_VN:  {tipo: destino, entra: [VN_down], xy: [6, 0]}
+  D_OFF: {tipo: destino, entra: [R_off], xy: [1.2, -1.5]}
+  D_R5S: {tipo: destino, entra: [R5S_dn], xy: [2, -3]}
+  D_R5N: {tipo: destino, entra: [R5N_dn], xy: [2, 3]}
+  D_CAL: {tipo: destino, entra: [CAL_dn], xy: [5, -1]}
+  D_X:   {tipo: destino, entra: [X_dn], xy: [2.5, -2.5]}
+origen_xy: {O_VN: [-2, 0], O_R5S: [1.6, 3.5], O_R5N: [2.4, -3.5], O_CAL: [0.8, -1], O_X: [2.5, 0.6]}
+enlace_xy:   # coordenadas esquematicas (desde, hasta) para el mapa
+  VN_up: [[-2, 0], [0, 0]]
+  VN_a: [[0, 0], [2, 0]]
+  VN_b: [[2, 0], [3, 0]]
+  VN_c: [[3, 0], [4, 0]]
+  VN_down: [[4, 0], [6, 0]]
+  R_off: [[0, 0], [1.2, -1.5]]
+  R5S_up: [[1.6, 3.5], [1.6, 2]]
+  R5S_dn: [[1.6, 2], [1.6, -3.5]]
+  R_R5S: [[1.6, 2], [2, 0]]
+  R5N_up: [[2.4, -3.5], [2.4, -2]]
+  R5N_dn: [[2.4, -2], [2.4, 3.5]]
+  R_R5N: [[2.4, -2], [3, 0]]
+  CAL_up: [[0.8, -1], [2.5, -1]]
+  X_up: [[2.5, 0.6], [2.5, -1]]
+  CAL_mid: [[2.5, -1], [3.4, -1]]
+  X_dn: [[2.5, -1], [2.5, -2.5]]
+  R_CAL: [[3.4, -1], [4, 0]]
+  CAL_dn: [[3.4, -1], [5, -1]]
+
+# Catalogo de medidas: costos null = SIN FUENTE, completar con cotizacion / MOP.
+medidas:
+  ramp_metering:
+    descripcion: "Semaforos de acceso (ALINEA) en ramales Ruta 5 y caletera, con queue override para que la fila no salga del ramal"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["Convenio complementario o modificacion de contrato con MOP-DGC (obra en area de concesion)", "Aprobacion SEREMITT/UOCT para semaforizacion y programacion", "Coordinacion con concesionaria Ruta 5 (Autopista del Aconcagua) por ramales en su faja"]
+    plazo_meses: null
+  semaforo_adaptativo:
+    descripcion: "Control max-pressure en cruce caletera/transversal, integrado a SCATS/UOCT"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["UOCT / SEREMITT RM", "Direccion de Transito municipal"]
+    plazo_meses: null
+  incentivo_tarifario:
+    descripcion: "Descuento en hombros y recargo en punta (TBFP/TBP) para trasladar demanda; compensacion via mecanismo contractual"
+    capex_uf: 0
+    opex_uf_anual: null
+    permisos: ["Modificacion de bases tarifarias via MOP-DGC (decreto) y eventual compensacion a la concesionaria"]
+    plazo_meses: null
+  berma_punta:
+    descripcion: "Uso de berma como pista en punta entre enlace y Pedro Fontova (hard shoulder running)"
+    capex_uf: null
+    opex_uf_anual: null
+    permisos: ["MOP-DGC y DV (estandar de seguridad)", "Estudio de seguridad vial", "Modificacion de contrato de concesion"]
+    plazo_meses: null
+
+# Bloques reutilizables (anclas YAML)
+_metering: &metering
+  # Metering coordinado: ALINEA aguas abajo del ultimo merge + detector de cola en VN_c
+  # (si el cuello ya esta en cola, se restringe) + queue override por ocupacion del ramal.
+  R_R5S: {aguas_abajo: VN_down, detector_cola: VN_c, r_min: 200, r_max: 1800, dens_obj: 21.5, override_ocup: 0.85}
+  R_R5N: {aguas_abajo: VN_down, detector_cola: VN_c, r_min: 200, r_max: 1600, dens_obj: 21.5, override_ocup: 0.85}
+  R_CAL: {aguas_abajo: VN_down, detector_cola: VN_c, r_min: 200, r_max: 1600, dens_obj: 21.5, override_ocup: 0.85}
+_incentivo: &incentivo
+  bins_punta: [3, 4, 5, 6, 7]      # 07:15 - 08:30
+  bins_hombro: [0, 1, 10, 11]      # 06:30-07:00 y 09:00-09:30
+  fraccion_traslado: 0.06          # SUPUESTO: 6% de la demanda de punta se mueve a hombros
+  fraccion_cambio_modal: 0.0
+  descuento_hombro: 0.30
+  recargo_punta: 0.10
+
+escenarios:
+  actual:
+    etiqueta: "Actual"
+    medidas: []
+  solo_incentivo:
+    etiqueta: "Solo incentivo tarifario"
+    medidas: [incentivo_tarifario]
+    incentivo: *incentivo
+  operacional:
+    etiqueta: "Metering + semaforo adaptativo"
+    medidas: [ramp_metering, semaforo_adaptativo]
+    ramp_metering: *metering
+    semaforos_adaptativos: [N8]
+  operacional_incentivo:
+    etiqueta: "Metering + semaforo + incentivo"
+    medidas: [ramp_metering, semaforo_adaptativo, incentivo_tarifario]
+    ramp_metering: *metering
+    semaforos_adaptativos: [N8]
+    incentivo: *incentivo
+  integral:
+    etiqueta: "Integral (+ berma en punta)"
+    medidas: [ramp_metering, semaforo_adaptativo, incentivo_tarifario, berma_punta]
+    ramp_metering: *metering
+    semaforos_adaptativos: [N8]
+    incentivo: *incentivo
+    cap_mult: {VN_c: 1.25, VN_down: 1.25}   # berma ~0.75 de pista, SUPUESTO

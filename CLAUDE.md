@@ -1,0 +1,98 @@
+# CeroTaco: contexto para agentes (Claude Code, Codex, Cursor, etc.)
+
+Leer completo antes de tocar código. Fuente única de verdad del proyecto; `AGENTS.md` apunta aquí.
+
+## Producto
+- CeroTaco, "cero taco trasladado": gemelo digital que prueba medidas para reducir congestión en un nudo vial sin empujar la fila a calles vecinas.
+- Hackathon Infrafuturo, track "Digital Twins para la movilidad urbana". Patrocina Patagonia.
+- Pregunta del track: ¿cómo reducirías la congestión sin mover el taco a otra calle? Pruébalo con un gemelo digital.
+- Equipo: Matii (`Mxtiilxz`), Benjamín Buzeta, Oscar Pichuman.
+
+## Casos
+- Principal (nuestra solución): Av. Presidente Kennedy x Av. Manquehue Norte, punta AM con colegios, edificios y peatones. `configs/kennedy_manquehue.yaml`.
+- Referencia / métrica: Vespucio Norte x Ruta 5 Norte. `configs/vespucio_norte_ruta5.yaml`.
+- Opcional del track (no abordado): El Cortijo, ¿el acceso desde Vespucio Norte alivia el nudo o traslada la fila?
+
+## Plazos y evaluación
+- Entrega: domingo 6 dic 2026, 13:00 (Santiago). Jurado por mesas 13:45-15:45 (pitch + demo en vivo, cara a cara con otro equipo). Final en escenario 16:15.
+- Rúbrica: Impacto 35 %, Creatividad 25 %, Funcionalidad 25 % (flujo completo funcionando), Complejidad técnica 15 %.
+- El track exige: actual vs propuesta con la MISMA demanda; medir demora, filas, viajes completados y pendientes; costos, permisos e incentivos de la concesión; demo reproducible y ficha breve.
+
+## Arquitectura
+- Macro: CTM propio en Python (`gemelo/`). Escenarios, Monte Carlo, prueba de no desplazamiento, reporte HTML.
+- Micro: SUMO (`sumo/`), red esquemática desde el YAML; escenario actual de Kennedy exportado como trayectorias (FCD) al visor. Acople CTM-SUMO por TraCI: no implementado.
+- Visor: React + deck.gl + MapLibre (`visor/`), lee JSON precalculados en `visor/public/data/`. Zoom 2D a 3D, botón "ver micro".
+- Todo precalculado: la demo no depende de correr simulaciones en vivo.
+
+```
+configs/*.yaml  ->  gemelo/ (CTM)  ->  resultados/<nudo>/  (CSV, PNG, reporte.html)
+                                  ->  visor/public/data/*.json  ->  visor (npm run dev / build)
+sumo/ (SUMO)    ->  sumo/salidas/<nudo>/  ->  visor/public/data/fcd_*.min.json
+```
+
+## Comandos
+```bash
+pip install -r requirements.txt
+python -m gemelo.todo                 # COMANDO ÚNICO: ambos nudos + reportes + Monte Carlo + JSON visor (~2 min)
+python -m gemelo configs/kennedy_manquehue.yaml --mc 10    # un nudo
+cd visor && npm install && npm run dev                      # visor en desarrollo
+cd visor && npm run build                                   # sitio estático en visor/dist
+cd sumo && ./correr_todo.sh kennedy_manquehue               # micro (pip install eclipse-sumo), ~5 min
+python -m gemelo.sensibilidad configs/kennedy_manquehue.yaml --param origenes.O_ESC.punta_vehh=300,600,900 --out resultados/qc_<nombre>/x
+```
+En Windows usar `python` o `py`; `correr_todo.sh` requiere Git Bash o WSL.
+
+## Resultados actuales (supuestos, no calibrados)
+Kennedy x Manquehue, demora total punta AM (veh-h), determinista:
+
+| Escenario | veh-h | Demora Manquehue | ¿Traslada taco? |
+|---|---|---|---|
+| Actual | 522 | 70 | - |
+| Solo semáforos adaptativos + metering | 461 | 110 | Sí (a Manquehue) |
+| Propuesta, misma demanda | 333 (-36 %) | 0 | No |
+| Propuesta + entrada escolar escalonada | 317 | 0 | No |
+
+Propuesta: max-pressure en ambos cruces con peso 2,5 a calles vecinas, metering en entrada a Kennedy, salida Kennedy->Manquehue a 2 pistas, bahía de detención escolar 07:15-08:15. Se mantiene en las 10 réplicas Monte Carlo.
+Vespucio (referencia): actual 989, solo incentivo 492, integral (+berma en punta) 60. Detalle en `docs/MODELO.md`.
+
+## Supuestos y datos faltantes
+Ver `SUPUESTOS.md` antes de presentar cifras. Lo crítico:
+- Geometría, demandas, giros y punta escolar son supuestos. Sin conteos de flujo; hay velocidades observadas Mapbox/TomTom en `evidence/` (Oscar) para calibrar.
+- Georreferencia del visor aproximada a mano (`configs/geo_nudos.yaml`), no trazado OSM real.
+- Faltan: valor social del tiempo (SNI/MDSF), CAPEX/OPEX por medida, tarifas Costanera Norte eje Kennedy, horario TBP P8/P11.
+- Docs externos: ficha https://claude.ai/artifact/MRA28Yq152RvW6etdeZRsb, costos/permisos https://claude.ai/artifact/JNhqBb3sJUnsEJGiHf7wbZ.
+
+## Dueños por área (detalle en `TAREAS.md`, `.github/CODEOWNERS`)
+- Matii: integración, visor CTM, pitch, costos/permisos/concesión.
+- Benjamín: simulación micro (SUMO, comportamiento de conductores) y quality check de parámetros del CTM.
+- Oscar: evidencia real (`evidence/`, velocidades Mapbox/TomTom 5–11 oct 2026), datos y calibración.
+El commit inicial es la base común; no atribuir trabajo previo a nadie en particular.
+
+## Quality check y convergencia
+- Métricas y parámetros: `docs/VALIDACION_METRICAS.md`. QC por integrante: `docs/QUALITY_CHECK.md` -> `resultados/qc_<nombre>.md`.
+- Protocolo y regla de convergencia a una recomendación común: `docs/COORDINACION.md`.
+- Hallazgo abierto: con punta escolar de 300 veh/h la propuesta no pasa la prueba de no traslado (fila 150 m en puente Manquehue).
+
+## Reglas de trabajo (obligatorias para personas y agentes)
+1. Una rama por persona y tarea: `<nombre>/<tarea>` (ej. `benjamin/sens-kennedy`). Nunca commit directo a `main`.
+2. PR pequeños, una tarea por PR, descripción de 3 líneas: qué, por qué, cómo se probó.
+3. No romper el comando único: antes de abrir PR, `python -m gemelo.todo` debe terminar sin error. Si tocas el visor, `npm run build` también.
+4. Al empezar una tarea, marcarla en `TAREAS.md` (responsable + "en curso"); al terminar, "hecha" en el mismo PR.
+5. No cambiar cifras del README/CLAUDE.md a mano: regenerarlas con el comando y actualizar la tabla en el mismo PR.
+6. Supuesto nuevo = línea nueva en `SUPUESTOS.md`. No inventar datos ni fuentes; si falta un dato, dejarlo como n/d.
+7. Archivos pesados fuera de git (ver `.gitignore`): FCD crudo, `trips_*.json`, `tripinfo_*`, `node_modules`, `dist`. Límite práctico: archivos < 10 MB.
+8. Configs YAML: no renombrar claves existentes; agregar nuevas con valor por defecto en `gemelo/scenario.py`.
+9. Zonas de conflicto: `gemelo/engine.py` y `configs/kennedy_manquehue.yaml` los toca una persona a la vez; avisar en el chat del equipo.
+10. Idioma: español en código, comentarios, commits y docs.
+
+## Mapa del código
+- `gemelo/engine.py`: CTM (celdas, merges, diverges, semáforos, metering, max-pressure).
+- `gemelo/scenario.py`: carga YAML y aplica escenarios.
+- `gemelo/report.py`: corridas, Monte Carlo, prueba de desplazamiento, reporte HTML.
+- `gemelo/export_web.py`: JSON del visor y reducción de FCD.
+- `gemelo/todo.py`: comando único.
+- `sumo/`: construir_red, demanda, correr, descargar_osm (requiere internet a Overpass). `sumo_area.yaml` con supuestos micro.
+- `visor/src/App.jsx`: app; `fcd.js` trayectorias; `colors.js` escala de densidad.
+- `gemelo/sensibilidad.py`: barridos de parámetros sin editar YAML.
+- `evidence/`: evidencia observada y visor de velocidades (Oscar).
+- `docs/`: `MODELO.md`, `VALIDACION_METRICAS.md`, `QUALITY_CHECK.md`, `COORDINACION.md`, `investigacion/<nombre>/`.

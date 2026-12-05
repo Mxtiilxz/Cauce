@@ -1,0 +1,58 @@
+# Area micro (mariposa) por caso. bbox = S,W,N,E en grados.
+# SUPUESTO: centro aproximado del enlace, NO verificado contra OSM (no hubo acceso a OSM desde el entorno).
+# Verificar en openstreetmap.org y corregir antes de descargar.
+vespucio_norte_ruta5:
+  centro: [-33.3720, -70.6880]      # lat, lon  (SUPUESTO, verificar)
+  bbox: [-33.3830, -70.7020, -33.3610, -70.6740]   # ~2.6 x 2.4 km
+  # Mapeo enlaces CTM (YAML) -> edges OSM. Completar tras construir la red OSM
+  # (ver salidas/<caso>/edges_osm.csv). Mientras este vacio se usa la red esquematica.
+  mapeo_osm: {}
+kennedy_manquehue:
+  centro: [-33.4010, -70.5770]      # SUPUESTO, verificar
+  bbox: [-33.4090, -70.5880, -33.3930, -70.5660]
+  mapeo_osm: {}
+  # Accesos locales: friccion por colegios y edificios. TODOS LOS VALORES SON SUPUESTOS
+  # (ubicacion, volumen, horario, detencion). Reemplazar con catastro de colegios/edificios
+  # (OSM amenity=school, Mineduc) y conteos en video. lane 0 = pista derecha.
+  accesos:
+    colegio_mq_bajada:              # dejada de alumnos en Manquehue hacia el sur, antes del puente
+      enlace: MQS_up
+      pos_m: 350
+      desde: MQS_up
+      hacia: MQS_out
+      veh_h: 250
+      desde_h: 7.5                  # 07:30
+      hasta_h: 8.25                 # 08:15
+      detencion_s: 40
+    colegio_mq_subida:              # dejada en Manquehue hacia el norte
+      enlace: MQN_up
+      pos_m: 300
+      desde: MQN_up
+      hacia: MQN_out
+      veh_h: 200
+      desde_h: 7.5
+      hasta_h: 8.25
+      detencion_s: 40
+    edificios_mq_norte:             # entradas/salidas a estacionamientos de oficinas
+      enlace: MQN_out
+      pos_m: 250
+      desde: MQN_up
+      hacia: MQN_out
+      veh_h: 300
+      desde_h: 7.5
+      hasta_h: 9.5
+      detencion_s: 8
+  # Peatones que cruzan en los semaforos de Manquehue (punta escolar). SUPUESTOS.
+  peatones:
+    cruce_t1_kennedy_norte:   # cruza Manquehue en el cruce norte (T1)
+      desde: MQS_up
+      hacia: MQN_out
+      pers_h: 400
+      desde_h: 7.25
+      hasta_h: 8.5
+    cruce_t2_kennedy_sur:     # cruza Manquehue en el cruce sur (T2)
+      desde: MQN_up
+      hacia: MQS_out
+      pers_h: 400
+      desde_h: 7.25
+      hasta_h: 8.5

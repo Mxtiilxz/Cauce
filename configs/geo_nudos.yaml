@@ -1,0 +1,15 @@
+# Georreferenciacion APROXIMADA de los esquemas (enlace_xy) para el visor web.
+# SUPUESTO: centro, rotacion y escala estimados a mano, sin descarga OSM (bloqueada en el entorno).
+# Ajustar mirando el mapa: centro [lon, lat]; rot_deg gira el eje x (oriente) en sentido antihorario;
+# m_por_unidad convierte unidades del esquema a metros. "trazados" permite fijar, por enlace,
+# una polilinea real [[lon,lat],...] (p.ej. copiada de OSM) que reemplaza al esquema.
+vespucio_norte_ruta5:
+  centro: [-70.6830, -33.3655]
+  rot_deg: 5
+  m_por_unidad: 350
+  trazados: {}
+kennedy_manquehue:
+  centro: [-70.5705, -33.4035]
+  rot_deg: 15
+  m_por_unidad: 220
+  trazados: {}

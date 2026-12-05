@@ -1,0 +1,244 @@
+"""Exporta salidas del CTM a JSON para el visor web (densidad por celda georreferenciada).
+
+Uso: python -m gemelo.export_web configs/vespucio_norte_ruta5.yaml [--out visor/public/data]
+Lee KPIs de resultados/<nudo>/comparacion.csv (si existe) y re-ejecuta cada escenario
+determinista registrando la densidad de cada celda cada 60 s.
+"""
+from __future__ import annotations
+import argparse, json, math, os
+import numpy as np
+import pandas as pd
+import yaml
+
+from . import scenario as scn
+from .engine import Network
+from .scenario import load_config
+
+REC_S = 60.0
+
+
+class RecNetwork(Network):
+    """Network que guarda densidad por celda (veh/km/pista) cada REC_S segundos."""
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.cell_rec = {lid: [] for lid in self.links}
+        self.src_rec = {oid: [] for oid in self.sources}
+        self._next = 0.0
+
+    def step(self):
+        super().step()
+        if self.t >= self._next:
+            self._next += REC_S
+            for lid, L in self.links.items():
+                self.cell_rec[lid].append(np.round(L.n / L.Lc * 1000 / L.lanes, 1).tolist())
+            for oid, s in self.sources.items():
+                self.src_rec[oid].append(round(float(s["buffer"]), 1))
+
+
+def run_recorded(cfg, name, dt=5.0):
+    orig = scn.Network
+    scn.Network = RecNetwork
+    try:
+        return scn.run(cfg, name, seed=None, dt=dt)
+    finally:
+        scn.Network = orig
+
+
+def geo_transform(g):
+    lon0, lat0 = g["centro"]
+    a = math.radians(g.get("rot_deg", 0))
+    s = g.get("m_por_unidad", 300)
+    mlat = 111_320.0
+    mlon = 111_320.0 * math.cos(math.radians(lat0))
+
+    def f(x, y):
+        X = (x * math.cos(a) - y * math.sin(a)) * s
+        Y = (x * math.sin(a) + y * math.cos(a)) * s
+        return [round(lon0 + X / mlon, 7), round(lat0 + Y / mlat, 7)]
+    return f, mlon, mlat
+
+
+def offset_path(path, d_m, mlon, mlat):
+    """Desplaza la polilinea d_m metros a la derecha del sentido de circulacion."""
+    out = []
+    n = len(path)
+    for i, (lo, la) in enumerate(path):
+        a = path[max(i - 1, 0)]; b = path[min(i + 1, n - 1)]
+        dx = (b[0] - a[0]) * mlon; dy = (b[1] - a[1]) * mlat
+        L = math.hypot(dx, dy) or 1.0
+        nx, ny = dy / L, -dx / L
+        out.append([round(lo + nx * d_m / mlon, 7), round(la + ny * d_m / mlat, 7)])
+    return out
+
+
+def split_cells(path, nc, mlon, mlat):
+    """Corta una polilinea en nc segmentos de igual largo."""
+    seg = [math.hypot((path[i + 1][0] - path[i][0]) * mlon, (path[i + 1][1] - path[i][1]) * mlat)
+           for i in range(len(path) - 1)]
+    tot = sum(seg) or 1.0
+    cum = np.concatenate([[0], np.cumsum(seg)])
+
+    def at(d):
+        i = int(np.clip(np.searchsorted(cum, d, side="right") - 1, 0, len(seg) - 1))
+        r = (d - cum[i]) / (seg[i] or 1.0)
+        p, q = path[i], path[i + 1]
+        return [round(p[0] + (q[0] - p[0]) * r, 7), round(p[1] + (q[1] - p[1]) * r, 7)], i
+
+    cells = []
+    for k in range(nc):
+        d0, d1 = tot * k / nc, tot * (k + 1) / nc
+        p0, i0 = at(d0); p1, i1 = at(d1)
+        cells.append([p0] + [path[j] for j in range(i0 + 1, i1 + 1)] + [p1])
+    return cells
+
+
+def reduce_fcd(src, dst, dt_min=8.0, ang=12.0):
+    """Reduce FCD para web: conserva puntos cada >= dt_min s o con giro > ang grados; coords a 5 decimales."""
+    with open(src, encoding="utf-8") as fh:
+        d = json.load(fh)
+    d = d.get("trips", d) if isinstance(d, dict) else d
+    out = []
+    for v in d:
+        P, T = v["path"], v["timestamps"]
+        if len(P) < 2:
+            continue
+        kp, kt, head = [P[0]], [T[0]], None
+        for i in range(1, len(P)):
+            dx, dy = P[i][0] - kp[-1][0], P[i][1] - kp[-1][1]
+            h = math.degrees(math.atan2(dy, dx)) if (dx or dy) else head
+            turn = head is not None and h is not None and abs((h - head + 180) % 360 - 180) > ang
+            if i == len(P) - 1 or T[i] - kt[-1] >= dt_min or turn:
+                kp.append(P[i]); kt.append(T[i]); head = h
+            elif head is None:
+                head = h
+        tipo = v.get("tipo", "auto")
+        out.append({"id": v["id"], "tipo": "auto" if tipo == "vehiculo" else tipo,
+                    "path": [[round(x, 5), round(y, 5)] for x, y in kp], "timestamps": kt})
+    with open(dst, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, separators=(",", ":"))
+
+
+def prepare_fcd(out_dir, key):
+    """Detecta fcd_<nudo>_<esc>.json (copia plana de SUMO), lo reduce a .min.json, borra la copia
+    pesada (se regenera desde sumo/salidas) y devuelve {escenario: archivo_min}."""
+    if not os.path.isdir(out_dir):
+        return {}
+    pre = f"fcd_{key}_"
+    for f in os.listdir(out_dir):
+        if f.startswith(pre) and f.endswith(".json") and not f.endswith(".min.json"):
+            raw = os.path.join(out_dir, f)
+            reduce_fcd(raw, raw[:-5] + ".min.json")
+            os.remove(raw)
+    return {f[len(pre):-9]: f for f in sorted(os.listdir(out_dir)) if f.startswith(pre) and f.endswith(".min.json")}
+
+
+def _f(v):
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return None
+    if isinstance(v, (np.bool_, bool)):
+        return bool(v)
+    if isinstance(v, (np.integer, np.floating)):
+        return float(v)
+    return v
+
+
+def export(cfg_path, out_dir, geo_path=None):
+    cfg = load_config(cfg_path)
+    key = os.path.splitext(os.path.basename(cfg_path))[0]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(cfg_path)))
+    geo_path = geo_path or os.path.join(os.path.dirname(os.path.abspath(cfg_path)), "geo_nudos.yaml")
+    with open(geo_path, encoding="utf-8") as fh:
+        g = (yaml.safe_load(fh) or {}).get(key) or cfg.get("geo")
+    if not g:
+        raise SystemExit(f"Falta georreferencia para {key} en {geo_path}")
+    tf, mlon, mlat = geo_transform(g)
+    trazados = g.get("trazados") or {}
+    par = cfg.get("parametros", {})
+    kc_lane = par.get("cap_pista_vehh", 2000)  # veh/h/pista
+    kj = par.get("dens_jam_vehkm_pista", 140)
+
+    res_dir = os.path.join(root, "resultados", key)
+    comp_path = os.path.join(res_dir, "comparacion.csv")
+    comp = pd.read_csv(comp_path).set_index("escenario") if os.path.exists(comp_path) else None
+
+    names = list(cfg["escenarios"])
+    runs = {n: run_recorded(cfg, n) for n in names}
+    net0 = runs[names[0]]["net"]
+
+    enlaces = []
+    for lid, L in net0.links.items():
+        lc = cfg["enlaces"][lid]
+        if lid in trazados:
+            path = trazados[lid]
+        else:
+            (x0, y0), (x1, y1) = cfg["enlace_xy"][lid]
+            path = [tf(x0, y0), tf(x1, y1)]
+            path = offset_path(path, 3.5 * L.lanes / 2 + 2, mlon, mlat)
+        enlaces.append({
+            "id": lid, "nombre": L.name, "grupo": L.group, "aledana": L.aledana,
+            "pistas": L.lanes, "largo_m": L.length, "vel_kmh": round(L.vf * 3.6),
+            "kc": round(kc_lane / (L.vf * 3.6), 1),  # densidad critica veh/km/pista
+            "kj": kj, "path": path, "celdas": split_cells(path, L.nc, mlon, mlat),
+        })
+    origenes = []
+    for oid, oc in cfg["origenes"].items():
+        xy = cfg.get("origen_xy", {}).get(oid)
+        pos = tf(*xy) if xy else enlaces[[e["id"] for e in enlaces].index(oc["enlace"])]["path"][0]
+        origenes.append({"id": oid, "nombre": oc.get("nombre", oid), "enlace": oc["enlace"],
+                         "aledana": bool(net0.sources[oid]["aledana"]),
+                         "pos": pos})
+
+    escenarios = {}
+    for n in names:
+        r = runs[n]
+        net = r["net"]
+        kp = {k: _f(v) for k, v in (comp.loc[n].to_dict() if comp is not None and n in comp.index else r["summary"]).items()}
+        disp_path = os.path.join(res_dir, f"prueba_desplazamiento_{n}.csv")
+        disp = pd.read_csv(disp_path).to_dict("records") if os.path.exists(disp_path) else []
+        disp = [{k: _f(v) for k, v in row.items()} for row in disp]
+        escenarios[n] = {
+            "etiqueta": cfg["escenarios"][n].get("etiqueta", n),
+            "medidas": cfg["escenarios"][n].get("medidas", []),
+            "kpi": kp,
+            "desplazamiento": disp,
+            "serie": {k: [round(v, 1) for v in r["ts"][k]] for k in ("completados", "en_red", "en_origen")},
+            "dens": net.cell_rec,
+            "cola_origen": net.src_rec,
+            "fila_m": {lid: [round(v) for v in vals] for lid, vals in r["q_ts"].items()},
+        }
+    dem = cfg["demanda"]
+    data = {
+        "id": key, "nombre": cfg.get("nombre", key), "centro": g["centro"], "rot_deg": g.get("rot_deg", 0),
+        "hora_inicio": dem["hora_inicio"], "fin_punta_min": dem.get("fin_punta_min"),
+        "t_min": [round(t, 2) for t in runs[names[0]]["ts"]["t_min"]],
+        "geometria_aproximada": not bool(trazados),
+        "enlaces": enlaces, "origenes": origenes, "escenarios": escenarios,
+        # trayectorias SUMO: {escenario: "fcd_<nudo>_<escenario>.min.json"} (reducidas para web)
+        "fcd": prepare_fcd(out_dir, key),
+    }
+    os.makedirs(out_dir, exist_ok=True)
+    fn = os.path.join(out_dir, f"{key}.json")
+    with open(fn, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    return key, data["nombre"], fn
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("configs", nargs="+")
+    ap.add_argument("--out", default="visor/public/data")
+    a = ap.parse_args()
+    idx_path = os.path.join(a.out, "index.json")
+    idx = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {"nudos": []}
+    for c in a.configs:
+        key, nombre, fn = export(c, a.out)
+        old = {x["id"]: x for x in idx["nudos"]}.get(key, {})
+        idx["nudos"] = [x for x in idx["nudos"] if x["id"] != key] + [{"id": key, "nombre": nombre, "archivo": f"{key}.json", "rol": old.get("rol", "principal" if key == "kennedy_manquehue" else "referencia")}]
+        print(f"{fn}  ({os.path.getsize(fn)/1024:.0f} KB)")
+    idx["nudos"].sort(key=lambda x: x.get("rol") != "principal")  # principal = predeterminado en el visor
+    with open(idx_path, "w", encoding="utf-8") as fh:
+        json.dump(idx, fh, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

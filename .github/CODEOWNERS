@@ -1,0 +1,14 @@
+# Dueños por carpeta (ver TAREAS.md). Reemplazar BENJAMIN_GH y OSCAR_GH por sus usuarios
+# de GitHub y descomentar cuando tengan acceso al repo.
+*                         @Mxtiilxz
+/visor/                   @Mxtiilxz
+/gemelo/todo.py           @Mxtiilxz
+/gemelo/export_web.py     @Mxtiilxz
+# /sumo/                  @BENJAMIN_GH
+# /gemelo/engine.py       @BENJAMIN_GH
+# /gemelo/scenario.py     @BENJAMIN_GH
+# /gemelo/report.py       @BENJAMIN_GH
+# /gemelo/sensibilidad.py @BENJAMIN_GH
+# /configs/               @BENJAMIN_GH @OSCAR_GH
+# /evidence/              @OSCAR_GH
+# /SUPUESTOS.md           @OSCAR_GH
