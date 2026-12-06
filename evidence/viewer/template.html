@@ -8,37 +8,36 @@
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
 :root{
-  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
-  --s1:#257de0; --s2:#f47230;
-  --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d; --nodata:#b5b5b5;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
-    --s1:#338ced; --s2:#e76624; --nodata:#555555;
-  }
-}
-:root[data-theme="dark"]{
-  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
-  --s1:#338ced; --s2:#e76624; --nodata:#555555;
+  /* Sistema visual CeroTaco compartido con el gemelo (visor/src/styles.css). Aquí el acento de modo es cian = DATO REAL. */
+  color-scheme:dark;
+  --page:#0b0f14; --surface:#11161d; --surface2:#18202a; --ink:#e8edf2; --ink2:#8a97a6; --grid:#273241; --axis:#3a4656;
+  --brand:#c6f432; --sim:#a78bfa; --real:#38bdf8;
+  --s1:#38bdf8; --s2:#cbd5e1;
+  --good:#5c6e80; --warn:#f2c94c; --serious:#f28c40; --crit:#eb4848; --nodata:#464a50;
+  --radius:12px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}.brand b{font-size:17px;letter-spacing:-.02em}.brand small{color:var(--ink2);font-size:12px;margin-left:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 3px 8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid;white-space:nowrap}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor}.badge em{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;opacity:.75}
+.badge.real{color:var(--real);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.10)}.badge.sim{color:var(--sim);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.10)}
+.brand .badge.real{margin-left:auto}
 header{padding:18px 20px 8px;max-width:1500px;margin:0 auto}
 h1{font-size:20px;margin:0 0 4px;font-weight:650}
 .sub{color:var(--ink2);margin:0;max-width:900px}
 .tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-.tab.volver{text-decoration:none;margin-right:6px}
+.tab.volver{text-decoration:none;margin-right:6px;display:inline-flex;gap:8px;align-items:center;border-color:rgba(167,139,250,.45)}
 .tab{border:1px solid var(--axis);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tab[aria-selected="true"]{background:rgba(56,189,248,.16);color:#bae6fd;border-color:rgba(56,189,248,.55)}
 main{max-width:1500px;margin:0 auto;padding:8px 20px 30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:14px}
 .card{background:var(--surface);border-radius:var(--radius);padding:14px;border:1px solid var(--grid)}
+main>.card:first-child{border-color:rgba(56,189,248,.35)}
 #mapwrap{position:relative;padding:0;overflow:hidden;min-height:520px}
 #map{position:absolute;inset:0}
 .maptools{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
 .btn{border:1px solid var(--axis);background:var(--surface);color:var(--ink);padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
-.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.btn[aria-pressed="true"]{background:rgba(56,189,248,.16);color:#bae6fd;border-color:rgba(56,189,248,.55)}
 .legend{position:absolute;bottom:10px;left:10px;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:12px;z-index:2}
 .legend div{display:flex;align-items:center;gap:6px;margin:2px 0}
 .sw{width:22px;height:5px;border-radius:3px;display:inline-block}
@@ -48,7 +47,7 @@ main{max-width:1500px;margin:0 auto;padding:8px 20px 30px;display:grid;grid-temp
 .clock span{color:var(--ink2)}
 .days{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
 .days button{font-size:12px;padding:3px 8px}
-input[type=range]{width:100%;accent-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--real)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .kpi{border:1px solid var(--grid);border-radius:8px;padding:10px}
 .kpi .v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
@@ -86,9 +85,10 @@ canvas{width:100%;display:block;border-radius:4px}
 </head>
 <body>
 <header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-label="CeroTaco" role="img"><rect width="40" height="40" rx="10" fill="#c6f432"/><ellipse cx="20" cy="20" rx="9" ry="12" fill="none" stroke="#0b0f14" stroke-width="4.5" stroke-dasharray="56 8" transform="rotate(-20 20 20)"/><circle cx="29.5" cy="11" r="3.2" fill="#0b0f14"/></svg><b>CeroTaco</b><small>Evidencia histórica</small><span class="badge real"><i></i>Dato real<em>medido</em></span></div>
   <h1>Evidencia de congestión en dos nudos viales de Santiago</h1>
   <p class="sub">Velocidades típicas medidas con GPS de vehículos reales (perfil histórico por día de la semana) en una semana escolar, lunes 5 a domingo 11 de octubre de 2026, en franjas de 15 minutos. No es una simulación.</p>
-  <div class="tabs" role="tablist" id="tabs"><a class="tab volver" id="volver" hidden>← Volver al gemelo</a></div>
+  <div class="tabs" role="tablist" id="tabs"><a class="tab volver" id="volver" hidden>← Volver al gemelo <span class="badge sim"><i></i>Simulación</span></a></div>
 </header>
 <main>
   <section class="card" id="mapwrap">
@@ -173,9 +173,12 @@ function drawLegend(){lg.replaceChildren(...CLS.map(c=>{const d=el('div');const 
 // ---------- map ----------
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const map=new maplibregl.Map({container:'map',center:[-70.70,-33.366],zoom:14.4,attributionControl:{compact:true},
-  style:{version:8,sources:{base:{type:'raster',tileSize:256,
-    tiles:['a','b','c'].map(s=>`https://${s}.basemaps.cartocdn.com/${dark()?'dark_all':'light_all'}/{z}/{x}/{y}@2x.png`),
-    attribution:'© OpenStreetMap contributors © CARTO'}},layers:[{id:'base',type:'raster',source:'base'}]}});
+  style:{version:8,sources:{},layers:[{id:'fondo',type:'background',paint:{'background-color':'#0b0f14'}}]}});
+// Mapa base vectorial Carto (sin API key) cargado aparte: si no hay internet el visor sigue con fondo liso.
+fetch('https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(st=>{
+  const add=()=>{for(const [id,src] of Object.entries(st.sources))if(!map.getSource(id))map.addSource(id,src);
+    for(const l of st.layers){if(l.type==='symbol'||l.type==='background'||map.getLayer(l.id))continue;try{map.addLayer(l,map.getLayer('casing')?'casing':undefined)}catch(e){}}};
+  map.loaded()?add():map.once('load',add)}).catch(()=>{});
 map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');
 let mapReady=false;
 map.on('error',e=>console.warn(e&&e.error));

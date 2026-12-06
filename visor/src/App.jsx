@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import Map, { useControl, NavigationControl } from 'react-map-gl/maplibre';
 import { MapboxOverlay } from '@deck.gl/mapbox';
-import { PathLayer, ColumnLayer, TextLayer } from '@deck.gl/layers';
+import { PathLayer, ColumnLayer, TextLayer, SolidPolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { TripsLayer } from '@deck.gl/geo-layers';
-import { densColor, nivel, STATUS } from './colors.js';
+import { ratio, ratioColor, deltaColor, clase, CLASES, DELTA, SIN_DATO, rgb } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
 import Sparkline from './Sparkline.jsx';
 import NoTraslado from './NoTraslado.jsx';
+import { Logo, ModeBadge } from './Marca.jsx';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 // M3: visor de evidencia real (velocidades Mapbox/TomTom medidas, evidence/viewer), copiado a public/evidencia/.
@@ -15,8 +16,7 @@ const evidenciaHref = id => `${import.meta.env.BASE_URL}evidencia/index.html?cas
   + `&volver=${encodeURIComponent(`../index.html?nudo=${id}`)}`;
 // Mapa base: Carto Dark Matter (sin API key). Cambiar con VITE_MAP_STYLE al construir.
 const MAP_STYLE = import.meta.env.VITE_MAP_STYLE || 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
-const BLANK_STYLE = { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#111114' } }] };
-// Si el mapa base no responde (sin internet), el visor sigue funcionando sobre fondo liso.
+const BLANK_STYLE = { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#0b0f14' } }] };
 function useMapStyle() {
   const [style, setStyle] = useState(null);
   useEffect(() => {
@@ -27,43 +27,60 @@ function useMapStyle() {
   }, []);
   return style;
 }
-const Z3D_IN = 15.2, Z3D_OUT = 14.4;
+const Z3D_IN = 15.6, Z3D_OUT = 14.6;
+// Capas planas: sin prueba de profundidad, se dibujan en orden (evita el parpadeo de colores al acercar/inclinar).
+const FLAT = { depthCompare: 'always', depthWriteEnabled: false };
 
+// Overlay no intercalado: deck.gl dibuja en su propio canvas sobre el mapa (más estable en 3D que el modo intercalado).
 function DeckOverlay(props) {
-  const overlay = useControl(() => new MapboxOverlay({ interleaved: true, ...props }));
+  const overlay = useControl(() => new MapboxOverlay({ interleaved: false, ...props }));
   overlay.setProps(props);
   return null;
 }
 
 function addBuildings(map) {
-  const style = map.getStyle();
-  if (!style || map.getLayer('edificios-3d')) return;
-  const src = Object.entries(style.sources).find(([, s]) => s.type === 'vector');
-  if (!src) return;
-  // ocultar edificios planos del estilo base
-  style.layers.filter(l => l['source-layer'] === 'building' && l.type === 'fill').forEach(l => map.setLayoutProperty(l.id, 'visibility', 'none'));
-  map.addLayer({
-    id: 'edificios-3d', type: 'fill-extrusion', source: src[0], 'source-layer': 'building', minzoom: 14,
-    paint: {
-      'fill-extrusion-color': '#3a3f4a',
-      'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
-      'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
-      'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 0.85],
-    },
-  });
+  try {
+    const style = map.getStyle();
+    if (!style || map.getLayer('edificios-3d')) return;
+    const src = Object.entries(style.sources).find(([, s]) => s.type === 'vector');
+    if (!src) return;
+    style.layers.filter(l => l['source-layer'] === 'building' && l.type === 'fill').forEach(l => map.setLayoutProperty(l.id, 'visibility', 'none'));
+    map.addLayer({
+      id: 'edificios-3d', type: 'fill-extrusion', source: src[0], 'source-layer': 'building', minzoom: 14.5,
+      paint: {
+        'fill-extrusion-color': '#252c36',
+        'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
+        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
+        'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.5, 0.7],
+      },
+    });
+  } catch (e) { console.warn('edificios 3D no disponibles', e); }
 }
 
-// centro de la vista = centro del rectangulo que contiene la red (el origen del esquema no siempre es el cruce)
 const vista = d => {
   const pts = d.enlaces.flatMap(e => e.path);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
 };
+// Polígono de una celda: el trazo desplazado ±ancho/2 (para extruir la densidad como "muro" en 3D).
+function cellPolygon(path, wm) {
+  const lat0 = path[0][1], ml = 111320, mo = 111320 * Math.cos((lat0 * Math.PI) / 180);
+  const n = path.length, L = [], R = [];
+  for (let i = 0; i < n; i++) {
+    const a = path[Math.max(0, i - 1)], b = path[Math.min(n - 1, i + 1)];
+    let dx = (b[0] - a[0]) * mo, dy = (b[1] - a[1]) * ml;
+    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    const ox = (-dy * wm) / 2 / mo, oy = (dx * wm) / 2 / ml;
+    L.push([path[i][0] + ox, path[i][1] + oy]); R.push([path[i][0] - ox, path[i][1] - oy]);
+  }
+  return [...L, ...R.reverse()];
+}
 const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? 'n/d' : Number(v).toLocaleString('es-CL', { maximumFractionDigits: d, minimumFractionDigits: d }));
 const clock = (h0, tmin) => {
   const m = Math.floor(h0 * 60 + tmin);
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 };
+const pct = (v, b) => (b ? ((v - b) / b) * 100 : null);
 
 function Kpi({ label, value, base, d = 0, unit, better = 'lower', note }) {
   const delta = base !== undefined && base !== null && value !== null && value !== undefined ? value - base : null;
@@ -73,7 +90,7 @@ function Kpi({ label, value, base, d = 0, unit, better = 'lower', note }) {
       <div className="kpi-label">{label}</div>
       <div className="kpi-value">{fmt(value, d)}<span className="kpi-unit">{unit}</span></div>
       {delta !== null && Math.abs(delta) > 1e-6 && (
-        <div className={`kpi-delta ${good ? 'up' : 'down'}`}>{delta < 0 ? '▼' : '▲'} {delta > 0 ? '+' : ''}{fmt(delta, d)} vs actual</div>
+        <div className={`kpi-delta ${good ? 'up' : 'down'}`}>{delta > 0 ? '+' : ''}{fmt(delta, d)} vs actual</div>
       )}
       {note && <div className="kpi-note">{note}</div>}
     </div>
@@ -84,11 +101,14 @@ export default function App() {
   const [index, setIndex] = useState(null);
   const [nudoId, setNudoId] = useState(null);
   const [data, setData] = useState(null);
+  const [ev, setEv] = useState(null);
   const [esc, setEsc] = useState('actual');
+  const [modo, setModo] = useState('gemelo'); // gemelo | delta | real
   const [tSec, setTSec] = useState(0);
   const [play, setPlay] = useState(false);
-  const [speed, setSpeed] = useState(120); // segundos simulados por segundo real
+  const [speed, setSpeed] = useState(120);
   const [auto3d, setAuto3d] = useState(true);
+  const [microVis, setMicroVis] = useState(true);
   const [fcd, setFcd] = useState(null);
   const [err, setErr] = useState(null);
   const mapRef = useRef(null);
@@ -104,17 +124,20 @@ export default function App() {
 
   useEffect(() => {
     if (!nudoId || !index) return;
-    const f = index.nudos.find(n => n.id === nudoId).archivo;
-    fetch(`${BASE}${f}`).then(r => r.json()).then(d => {
+    const ent = index.nudos.find(n => n.id === nudoId);
+    setEv(null);
+    if (ent.evidencia) fetch(`${BASE}${ent.evidencia}`).then(r => (r.ok ? r.json() : null)).then(setEv).catch(() => setEv(null));
+    fetch(`${BASE}${ent.archivo}`).then(r => r.json()).then(d => {
       setData(d);
       setEsc(d.escenarios.actual ? 'actual' : Object.keys(d.escenarios)[0]);
       setTSec(120 * 60);
-      mapRef.current?.flyTo({ center: vista(d), zoom: 14, pitch: 0, bearing: 0, duration: 1200, offset: [180, 0] });
-    });
+      mapRef.current?.flyTo({ center: vista(d), zoom: 14.6, pitch: 0, bearing: 0, duration: 1200, offset: [200, 0] });
+    }).catch(e => setErr(`No se pudo leer ${ent.archivo} (${e})`));
   }, [nudoId, index]);
 
   useEffect(() => {
     if (!data) return;
+    setFcd(null);
     loadFcd(BASE, data.fcd?.[esc]).then(setFcd);
   }, [data, esc]);
 
@@ -138,168 +161,256 @@ export default function App() {
   }, [data, tSec]);
   const setTi = useCallback(i => data && setTSec(data.t_min[i] * 60), [data]);
   const fr = useMemo(() => fcdRange(fcd), [fcd]);
+  const slot = data ? Math.min(95, Math.floor((data.hora_inicio * 60 + tSec / 60) / 15)) : 0;
 
   const onMoveEnd = useCallback(e => {
     if (!auto3d) return;
     const m = e.target, z = m.getZoom(), p = m.getPitch();
-    if (z >= Z3D_IN && p < 20) m.easeTo({ pitch: 60, bearing: (data?.rot_deg || 0) - 25, duration: 900 });
+    if (z >= Z3D_IN && p < 20) m.easeTo({ pitch: 55, bearing: (data?.rot_deg || 0) - 25, duration: 900 });
     else if (z < Z3D_OUT && p > 5) m.easeTo({ pitch: 0, bearing: 0, duration: 700 });
   }, [auto3d, data]);
 
   const S = data?.escenarios[esc];
   const A = data?.escenarios.actual;
+  const isBase = esc === 'actual';
+  const modoEf = modo === 'delta' && isBase ? 'gemelo' : modo;
 
   const cells = useMemo(() => {
     if (!data) return [];
     const out = [];
-    for (const e of data.enlaces) e.celdas.forEach((path, c) => out.push({ path, e, c }));
+    for (const e of data.enlaces) e.celdas.forEach((path, c) => out.push({ path, poly: cellPolygon(path, e.pistas * 3.5), e, c }));
     return out;
   }, [data]);
+
+  // razón v/vlibre media por enlace (gemelo) para colorear los tramos reales (lazos y ramales) mapeados a cada enlace
+  const linkR = useCallback((Sx, lid) => {
+    const e = data.enlaces.find(x => x.id === lid);
+    const ks = Sx.dens[lid][ti];
+    return ks.reduce((a, k) => a + ratio(k, e.kc, e.kj), 0) / ks.length;
+  }, [data, ti]);
+  const tramoEnlace = useMemo(() => {
+    const m = {};
+    for (const [lid, v] of Object.entries(ev?.enlaces || {})) for (const s of v.tramos) m[s] = lid;
+    return m;
+  }, [ev]);
 
   const failIds = useMemo(() => new Set((S?.desplazamiento || []).filter(r => !r.cumple).map(r => r.id)), [S]);
   const focusTramo = useCallback(id => {
     const e = data?.enlaces.find(x => x.id === id);
     const p = e ? e.path[Math.floor(e.path.length / 2)] : data?.origenes.find(o => o.id === id)?.pos;
-    if (p) mapRef.current?.flyTo({ center: p, zoom: 16, duration: 900, offset: [180, 0] });
+    if (p) mapRef.current?.flyTo({ center: p, zoom: 16, duration: 900, offset: [200, 0] });
   }, [data]);
-  const microOn = !!(fcd && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
+  const microOn = !!(microVis && fcd && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
+  const microZona = useMemo(() => {
+    if (!fcd?.length) return null;
+    const c = vista(data), mo = 111320 * Math.cos((c[1] * Math.PI) / 180), ds = [];
+    for (let i = 0; i < fcd.length; i += Math.max(1, Math.floor(fcd.length / 400))) for (const p of fcd[i].path) ds.push(Math.hypot((p[0] - c[0]) * mo, (p[1] - c[1]) * 111320));
+    ds.sort((a, b) => a - b);
+    return { c, r: Math.min(700, ds[Math.floor(ds.length * 0.8)] || 300) };
+  }, [fcd, data]);
+
+  const cellColor = useCallback(d => {
+    const k = S.dens[d.e.id][ti][d.c];
+    if (modoEf === 'delta') return deltaColor(ratio(k, d.e.kc, d.e.kj) - ratio(A.dens[d.e.id][ti][d.c], d.e.kc, d.e.kj));
+    if (modoEf === 'real') return [...SIN_DATO, 90];
+    return ratioColor(ratio(k, d.e.kc, d.e.kj));
+  }, [S, A, ti, modoEf]);
+
+  const muroH = useCallback(d => {
+    const k = S.dens[d.e.id][ti][d.c];
+    if (modoEf === 'delta') return (Math.abs(k - A.dens[d.e.id][ti][d.c]) / d.e.kj) * 60;
+    return Math.min(1, Math.max(0, k - d.e.kc) / (d.e.kj - d.e.kc)) * 60;
+  }, [S, A, ti, modoEf]);
+
   const layers = useMemo(() => {
     if (!data || !S) return [];
-    const L = [
-      new PathLayer({
-        id: 'casing', data: data.enlaces, getPath: e => e.path, widthUnits: 'meters',
-        getWidth: e => e.pistas * 3.5 + 6, getColor: e => (e.aledana ? [170, 150, 255, 120] : [20, 20, 24, 200]),
-        capRounded: true, jointRounded: true, widthMinPixels: 4,
-      }),
-      new PathLayer({
-        id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'meters',
-        getWidth: e => e.pistas * 3.5 + 22, getColor: [220, 60, 61, 200], widthMinPixels: 10, capRounded: true, jointRounded: true,
-        updateTriggers: { getColor: [esc] },
-      }),
-      new PathLayer({
-        id: 'celdas', data: cells, getPath: d => d.path, widthUnits: 'meters', widthMinPixels: 2.5,
-        getWidth: d => d.e.pistas * 3.5, capRounded: false, pickable: true, autoHighlight: true,
-        highlightColor: [255, 255, 255, 90],
-        getColor: d => densColor(S.dens[d.e.id][ti][d.c], d.e.kc, d.e.kj),
-        opacity: microOn ? 0.35 : 1,
-        updateTriggers: { getColor: [esc, ti, data.id] },
-      }),
-      new ColumnLayer({
-        id: 'cola-origen', data: data.origenes, getPosition: o => o.pos, diskResolution: 24, radius: 28,
-        extruded: true, pickable: true, elevationScale: 1,
-        getElevation: o => (S.cola_origen[o.id][ti] || 0) * 1.5,
-        getFillColor: o => ((S.cola_origen[o.id][ti] || 0) > 1 ? [...STATUS.critical, 220] : [120, 120, 130, 160]),
-        updateTriggers: { getElevation: [esc, ti, data.id], getFillColor: [esc, ti, data.id] },
-      }),
-      new TextLayer({
-        id: 'etiquetas', data: data.origenes.map((o, i, a) => ({ ...o, k: a.slice(0, i).filter(q => Math.hypot(q.pos[0] - o.pos[0], q.pos[1] - o.pos[1]) < 0.003).length })),
-        getPosition: o => o.pos, getText: o => o.nombre,
-        getSize: 12, getColor: [230, 230, 235], getPixelOffset: o => (o.k % 2 ? [14, 2] : [0, -18 - 15 * o.k]), getTextAnchor: o => (o.k % 2 ? 'start' : 'middle'), fontFamily: 'system-ui, sans-serif',
-        characterSet: 'auto', outlineWidth: 3, outlineColor: [20, 20, 24], fontSettings: { sdf: true },
-      }),
-    ];
-    if (fcd) {
+    const L = [];
+    // tramos reales OSM (lazos y ramales de la mariposa): contexto siempre visible
+    if (ev) {
+      L.push(new PathLayer({
+        id: 'real', data: ev.tramos, getPath: t => t.path, widthUnits: 'pixels', capRounded: true, jointRounded: true, pickable: true,
+        getWidth: t => (modoEf === 'real' ? (t.tipo.startsWith('motorway') && !t.tipo.endsWith('link') ? 6 : 4.5) : 3.5),
+        getColor: t => {
+          if (modoEf === 'real') return ratioColor(t.r?.[slot], 245);
+          const lid = tramoEnlace[t.id];
+          if (!lid) return [...SIN_DATO, 130];
+          if (modoEf === 'delta') return deltaColor(linkR(S, lid) - linkR(A, lid));
+          return ratioColor(linkR(S, lid), 220);
+        },
+        updateTriggers: { getColor: [modoEf, slot, esc, ti, data.id], getWidth: [modoEf] },
+        parameters: FLAT,
+      }));
+    }
+    L.push(new PathLayer({
+      id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'meters',
+      getWidth: e => e.pistas * 3.5 + 22, getColor: [235, 72, 72, 150], widthMinPixels: 10, capRounded: true, jointRounded: true,
+      parameters: FLAT,
+    }));
+    L.push(new PathLayer({
+      id: 'casing', data: data.enlaces, getPath: e => e.path, widthUnits: 'meters',
+      getWidth: e => e.pistas * 3.5 + 5, getColor: e => (e.aledana ? [225, 228, 235, 150] : [8, 10, 14, 220]),
+      capRounded: true, jointRounded: true, widthMinPixels: 4, parameters: FLAT,
+    }));
+    if (modoEf !== 'real') {
+      L.push(new PathLayer({
+        id: 'celdas', data: cells, getPath: d => d.path, widthUnits: 'meters', widthMinPixels: 3,
+        getWidth: d => d.e.pistas * 3.5, pickable: true, autoHighlight: true, highlightColor: [255, 255, 255, 90],
+        getColor: cellColor, opacity: microOn ? 0.4 : 1, parameters: FLAT,
+        updateTriggers: { getColor: [esc, ti, data.id, modoEf] },
+      }));
+      // muro del taco: altura proporcional a la densidad (o a su cambio en Δ), solo donde hay acumulación
+      const muros = cells.filter(d => muroH(d) > 1);
+      L.push(new SolidPolygonLayer({
+        id: 'muros', data: muros, getPolygon: d => d.poly, extruded: true, pickable: true,
+        getElevation: muroH, getFillColor: d => { const c = cellColor(d); return [c[0], c[1], c[2], 230]; },
+        opacity: microOn ? 0.35 : 0.95, material: { ambient: 0.55, diffuse: 0.6, shininess: 12 },
+        updateTriggers: { getFillColor: [esc, ti, data.id, modoEf], getElevation: [esc, ti, data.id, modoEf] },
+      }));
+    }
+    L.push(new ColumnLayer({
+      id: 'cola-origen', data: data.origenes, getPosition: o => o.pos, diskResolution: 24, radius: 26,
+      extruded: true, pickable: true,
+      getElevation: o => (S.cola_origen[o.id][ti] || 0) * 1.5,
+      getFillColor: o => ((S.cola_origen[o.id][ti] || 0) > 1 ? [235, 72, 72, 220] : [92, 110, 128, 150]),
+      updateTriggers: { getElevation: [esc, ti, data.id], getFillColor: [esc, ti, data.id] },
+    }));
+    L.push(new TextLayer({
+      id: 'etiquetas', data: data.origenes.map((o, i, a) => ({ ...o, k: a.slice(0, i).filter(q => Math.hypot(q.pos[0] - o.pos[0], q.pos[1] - o.pos[1]) < 0.003).length })),
+      getPosition: o => o.pos, getText: o => o.nombre,
+      getSize: 12, getColor: [220, 226, 232], getPixelOffset: o => (o.k % 2 ? [14, 2] : [0, -18 - 15 * o.k]), getTextAnchor: o => (o.k % 2 ? 'start' : 'middle'), fontFamily: 'Inter, system-ui, sans-serif',
+      characterSet: 'auto', outlineWidth: 3, outlineColor: [11, 15, 20], fontSettings: { sdf: true }, parameters: FLAT,
+    }));
+    if (fcd && microVis) {
+      if (microZona) {
+        L.push(new ScatterplotLayer({
+          id: 'zona-micro', data: [microZona], getPosition: z => z.c, getRadius: z => z.r, radiusUnits: 'meters',
+          stroked: true, filled: true, getFillColor: [167, 139, 250, microOn ? 18 : 8], getLineColor: [167, 139, 250, microOn ? 200 : 90],
+          lineWidthMinPixels: 1.5, parameters: FLAT,
+        }));
+        L.push(new TextLayer({
+          id: 'zona-micro-txt', data: [microZona], getPosition: z => [z.c[0], z.c[1] + z.r / 111320], getText: () => 'MICRO · SUMO (vehículo a vehículo)', characterSet: 'auto',
+          getSize: 11, getColor: [196, 181, 253], getPixelOffset: [0, -10], fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600,
+          outlineWidth: 3, outlineColor: [11, 15, 20], fontSettings: { sdf: true }, parameters: FLAT,
+        }));
+      }
       L.push(new TripsLayer({
         id: 'sumo-fcd', data: fcd, getPath: d => d.path, getTimestamps: d => d.timestamps,
-        getColor: d => TRIP_COLOR[d.tipo] || TRIP_COLOR.auto, getWidth: d => (d.tipo === 'peaton' ? 1 : 2),
-        widthUnits: 'meters', widthMinPixels: 3, trailLength: 30, currentTime: tSec, fadeTrail: true, capRounded: true,
+        getColor: d => TRIP_COLOR[d.tipo] || TRIP_COLOR.auto, getWidth: d => (d.tipo === 'peaton' ? 1 : 2.2),
+        widthUnits: 'meters', widthMinPixels: 3, trailLength: 25, currentTime: tSec, fadeTrail: true, capRounded: true,
+        parameters: FLAT,
       }));
     }
     return L;
-  }, [data, S, cells, ti, esc, fcd, tSec, microOn, failIds]);
+  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, muroH]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;
-    if (layer.id === 'celdas') {
+    if (layer.id === 'celdas' || layer.id === 'muros') {
       const { e, c } = object;
-      const k = S.dens[e.id][ti][c];
-      return { html: `<b>${e.nombre}</b><br/>Celda ${c + 1}/${e.celdas.length} · ${e.pistas} pistas · ${e.vel_kmh} km/h${e.aledana ? ' · calle aledaña' : ''}<br/>Densidad ${fmt(k, 1)} veh/km/pista (${nivel(k, e.kc, e.kj)})<br/>Fila del tramo ${fmt(S.fila_m[e.id][ti])} m`, className: 'tip' };
+      const k = S.dens[e.id][ti][c], r = ratio(k, e.kc, e.kj);
+      const ra = ratio(A.dens[e.id][ti][c], e.kc, e.kj);
+      const obs = ev?.enlaces?.[e.id]?.r?.[slot];
+      return {
+        html: `<div class="tt-tag sim">SIMULACIÓN · ${S.etiqueta}</div><b>${e.nombre}</b><br/>Celda ${c + 1}/${e.celdas.length} · ${e.pistas} pistas · ${e.vel_kmh} km/h${e.aledana ? ' · calle vecina' : ''}`
+          + `<br/>${clase(r).l}: ${fmt(r * 100)} % de la vel. libre · ${fmt(k, 1)} veh/km/pista`
+          + (isBase ? '' : `<br/>Actual: ${fmt(ra * 100)} % (${r - ra >= 0 ? '+' : ''}${fmt((r - ra) * 100)} pts)`)
+          + `<br/>Fila del tramo ${fmt(S.fila_m[e.id][ti])} m`
+          + (obs != null ? `<div class="tt-tag real">DATO REAL · Mapbox</div>${fmt(obs * 100)} % de la vel. libre a esta hora` : ''),
+        className: 'tip',
+      };
+    }
+    if (layer.id === 'real') {
+      const r = object.r?.[slot];
+      const lid = tramoEnlace[object.id];
+      return {
+        html: `<div class="tt-tag real">DATO REAL · ${object.fuente === 'tomtom' ? 'TomTom' : 'Mapbox'}</div><b>${object.nombre}</b><br/>${r != null ? `${clase(r).l}: ${fmt(r * 100)} % de la vel. libre (${fmt(r * object.ff_kmh)} km/h)` : 'Sin dato en esta franja'}<br/>${fmt(object.largo_m)} m · promedio lun–vie`
+          + (lid ? `<div class="tt-tag sim">SIMULACIÓN · ${S.etiqueta}</div>Enlace ${lid}: ${fmt(linkR(S, lid) * 100)} % de la vel. libre` : ''),
+        className: 'tip',
+      };
     }
     if (layer.id === 'cola-origen') {
-      const v = S.cola_origen[object.id][ti];
-      return { html: `<b>${object.nombre}</b><br/>Vehículos esperando para entrar: ${fmt(v)}`, className: 'tip' };
+      return { html: `<b>${object.nombre}</b><br/>Vehículos esperando para entrar: ${fmt(S.cola_origen[object.id][ti])}`, className: 'tip' };
     }
     return null;
-  }, [data, S, ti]);
+  }, [data, S, A, ti, ev, slot, isBase, tramoEnlace, linkR]);
 
   if (err) return <div className="error">{err}</div>;
-  if (!mapStyle) return <div className="error">Cargando mapa…</div>;
+  if (!mapStyle) return <div className="loading"><Logo size={40} /><span>Cargando gemelo…</span></div>;
 
   const k = S?.kpi || {}, ka = A?.kpi || {};
-  const isBase = esc === 'actual';
-  const fails = (S?.desplazamiento || []).filter(r => !r.cumple);
   const sys = s => s.serie.en_red.map((v, i) => v + s.serie.en_origen[i]);
+  const verMicro = () => {
+    if (!fr) return;
+    setMicroVis(true); setTSec(fr[0]); setSpeed(10); setPlay(true);
+    mapRef.current?.flyTo({ center: microZona?.c || vista(data), zoom: 16.4, pitch: 58, bearing: (data.rot_deg || 0) - 25, offset: [200, 0] });
+  };
+  // gemelo vs real por enlace a la hora actual (escenario actual = lo que debería parecerse a lo medido)
+  const calib = ev && A && Object.keys(ev.enlaces || {}).length ? data.enlaces.filter(e => ev.enlaces[e.id]).map(e => {
+    const g = linkR(A, e.id), o = ev.enlaces[e.id].r[slot];
+    return { id: e.id, nombre: e.nombre, g, o, d: o == null ? null : g - o };
+  }) : null;
+  const mae = calib ? calib.filter(c => c.d != null).reduce((a, c, _, arr) => a + Math.abs(c.d) / arr.length, 0) : null;
 
   return (
     <div className="app">
       <Map
         ref={mapRef}
-        initialViewState={{ longitude: data?.centro[0] ?? -70.5705, latitude: data?.centro[1] ?? -33.4035, zoom: 14, pitch: 0 }}
+        initialViewState={{ longitude: data?.centro[0] ?? -70.5714, latitude: data?.centro[1] ?? -33.3978, zoom: 14.6, pitch: 0 }}
         mapStyle={mapStyle}
-        maxPitch={70}
+        maxPitch={65}
         onLoad={e => { window.__map = e.target; addBuildings(e.target); }}
         onStyleData={e => e.target.isStyleLoaded() && addBuildings(e.target)}
         onMoveEnd={onMoveEnd}
       >
-        <NavigationControl position="top-right" visualizePitch />
+        <NavigationControl position="bottom-right" visualizePitch />
         <DeckOverlay layers={layers} getTooltip={getTooltip} />
       </Map>
 
-      {data && S && (
+      {data && S && (<>
         <aside className="panel">
-          <h1>CeroTaco</h1>
-          <div className="slogan">Cero taco trasladado</div>
-          <div className="sub">Gemelo digital de nudos viales · CTM macro + SUMO micro · punta AM</div>
-          {EVIDENCIA[nudoId] && (
-            <a className="evid" href={evidenciaHref(nudoId)}>
-              <b>Evidencia real</b> · velocidades medidas, semana 5–11 oct 2026 →
-            </a>
-          )}
+          <header className="brand">
+            <Logo size={34} />
+            <div>
+              <h1>CeroTaco</h1>
+              <div className="slogan">Cero taco trasladado</div>
+            </div>
+            <ModeBadge tipo="sim" />
+          </header>
 
           <label className="field">Nudo
             <select value={nudoId} onChange={e => setNudoId(e.target.value)}>
-              {index.nudos.map(n => <option key={n.id} value={n.id}>{n.rol === 'referencia' ? '[Referencia] ' : ''}{n.nombre}</option>)}
+              {index.nudos.map(n => <option key={n.id} value={n.id}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{n.nombre}</option>)}
             </select>
           </label>
-          <div className="seg">
-            {Object.entries(data.escenarios).map(([id, s]) => (
-              <button key={id} className={id === esc ? 'on' : ''} onClick={() => setEsc(id)}>{s.etiqueta}
-                {id !== 'actual' && s.kpi?.no_desplaza_taco != null && (s.kpi.no_desplaza_taco
-                  ? <span className="b-ok" title="No traslada el taco">✓</span> : <span className="b-bad" title="Traslada el taco">✕</span>)}</button>
-            ))}
+
+          <h2>Escenario <span className="h2-note">misma demanda</span></h2>
+          <div className="escs">
+            {Object.entries(data.escenarios).map(([id, s]) => {
+              const p = id === 'actual' ? null : pct(s.kpi.demora_total_vehh, ka.demora_total_vehh);
+              const ok = s.kpi?.no_desplaza_taco;
+              return (
+                <button key={id} className={`esc ${id === esc ? 'on' : ''}`} onClick={() => setEsc(id)}>
+                  <span className="esc-name">{s.etiqueta}</span>
+                  <span className="esc-meta">
+                    {id === 'actual' ? <span className="chip">referencia</span> : <>
+                      <span className={`num ${p < 0 ? 'good' : 'bad'}`}>{p > 0 ? '+' : ''}{fmt(p)} % demora</span>
+                      {ok != null && <span className={`chip ${ok ? 'ok' : 'bad'}`}>{ok ? 'no traslada' : 'traslada'}</span>}
+                    </>}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <NoTraslado S={S} isBase={isBase} tol={data.prueba_tol} onFocus={focusTramo} />
 
-          <div className="time">
-            <button className="play" onClick={() => setPlay(p => !p)} aria-label={play ? 'Pausar' : 'Reproducir'}>{play ? '❚❚' : '▶'}</button>
-            <input type="range" min={0} max={data.t_min[data.t_min.length - 1] * 60} step={1} value={tSec} onChange={e => setTSec(+e.target.value)} />
-            <span className="clock">{clock(data.hora_inicio, tSec / 60)}</span>
-            <select value={speed} onChange={e => setSpeed(+e.target.value)} aria-label="Velocidad">
-              <option value={10}>10x</option><option value={30}>30x</option><option value={120}>120x</option><option value={600}>600x</option>
-            </select>
-          </div>
-          <div className="live">
-            <span>En red <b>{fmt(S.serie.en_red[ti])}</b></span>
-            <span>Esperando entrar <b>{fmt(S.serie.en_origen[ti])}</b></span>
-            <span>Completados <b>{fmt(S.serie.completados[ti])}</b></span>
-          </div>
-
-          <h2>Indicadores (corrida determinista)</h2>
+          <h2>Indicadores <span className="h2-note">punta AM, determinista</span></h2>
           <div className="kpis">
-            <Kpi label="Viajes completados en punta" value={k.completados_punta} base={isBase ? null : ka.completados_punta} better="higher" />
-            <Kpi label="Viajes pendientes al cierre" value={k.pendientes_punta} base={isBase ? null : ka.pendientes_punta} note={`corte ${clock(data.hora_inicio, data.fin_punta_min)}`} />
             <Kpi label="Demora total" value={k.demora_total_vehh} base={isBase ? null : ka.demora_total_vehh} unit=" veh-h"
-              note={k.demora_total_mc_mediana != null ? `Monte Carlo: mediana ${fmt(k.demora_total_mc_mediana)} (p10 ${fmt(k.demora_total_p10)} – p90 ${fmt(k.demora_total_p90)})` : null} />
-            <Kpi label="Demora media" value={k.demora_media_min_veh} base={isBase ? null : ka.demora_media_min_veh} d={2} unit=" min/veh" />
-            <Kpi label="Demora en calles aledañas" value={k.demora_aledanas_vehh} base={isBase ? null : ka.demora_aledanas_vehh} d={1} unit=" veh-h" />
-            <div className="kpi">
-              <div className="kpi-label">¿Mueve el taco a otra calle?</div>
-              {isBase ? <div className="kpi-value muted">–</div> : k.no_desplaza_taco
-                ? <div className="kpi-value ok">✓ No</div>
-                : <div className="kpi-value bad">✕ Sí</div>}
-              {!isBase && fails.length > 0 && <div className="kpi-note">{fails.map(f => `${f.nombre}: +${fmt(f.delta_vehh, 1)} veh-h`).join(' · ')}</div>}
-            </div>
+              note={k.demora_total_mc_mediana != null ? `Monte Carlo p10–p90: ${fmt(k.demora_total_p10)}–${fmt(k.demora_total_p90)}` : null} />
+            <Kpi label="Demora en calles vecinas" value={k.demora_aledanas_vehh} base={isBase ? null : ka.demora_aledanas_vehh} d={1} unit=" veh-h" />
+            <Kpi label="Viajes completados" value={k.completados_punta} base={isBase ? null : ka.completados_punta} better="higher" />
+            <Kpi label="Viajes pendientes" value={k.pendientes_punta} base={isBase ? null : ka.pendientes_punta} note={`al cierre ${clock(data.hora_inicio, data.fin_punta_min)}`} />
           </div>
           {!isBase && (
             <div className="extra">
@@ -308,34 +419,91 @@ export default function App() {
             </div>
           )}
 
-          <h2>Vehículos en el sistema (red + esperando)</h2>
+          <h2>Vehículos en el sistema</h2>
           <Sparkline
             t={data.t_min} h0={data.hora_inicio} cursor={ti} onPick={setTi}
-            series={isBase ? [{ name: 'Actual', values: sys(A), color: 'var(--series-1)' }]
-              : [{ name: S.etiqueta, values: sys(S), color: 'var(--series-1)' }, { name: 'Actual', values: sys(A), color: 'var(--series-2)' }]}
+            series={isBase ? [{ name: 'Actual', values: sys(A), color: 'var(--sim)' }]
+              : [{ name: S.etiqueta, values: sys(S), color: 'var(--sim)' }, { name: 'Actual', values: sys(A), color: 'var(--muted)' }]}
           />
 
-          <div className="legend">
-            <span><i style={{ background: 'rgb(10,172,35)' }} />Fluido</span>
-            <span><i style={{ background: 'rgb(251,179,21)' }} />Denso</span>
-            <span><i style={{ background: 'rgb(241,138,89)' }} />Congestionado</span>
-            <span><i style={{ background: 'rgb(220,60,61)' }} />Detenido</span>
-            <span><i className="ale" />Calle aledaña</span>
-            <span><i className="tras" />Traslada taco</span>
-            <span><i className="col" />Fila fuera de red</span>
-          </div>
+          {calib && (<>
+            <h2>Gemelo vs dato real <span className="h2-note">a las {clock(data.hora_inicio, tSec / 60)}</span></h2>
+            <div className="calib-head"><ModeBadge tipo="sim" small /> escenario actual <span className="vs">vs</span> <ModeBadge tipo="real" small /> promedio lun–vie</div>
+            <table className="calib">
+              <thead><tr><th>Enlace</th><th>Gemelo</th><th>Real</th><th>Dif.</th></tr></thead>
+              <tbody>
+                {calib.map(c => (
+                  <tr key={c.id} onClick={() => focusTramo(c.id)} title={c.nombre}>
+                    <td>{c.nombre.replace(/\s*\(.*\)$/, '')}</td>
+                    <td><i style={{ background: rgb(ratioColor(c.g)) }} />{fmt(c.g * 100)} %</td>
+                    <td><i style={{ background: rgb(ratioColor(c.o)) }} />{fmt(c.o == null ? null : c.o * 100)} %</td>
+                    <td className={c.d != null && Math.abs(c.d) > 0.25 ? 'bad' : ''}>{c.d == null ? 'n/d' : `${c.d > 0 ? '+' : ''}${fmt(c.d * 100)}`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="kpi-note">% de la velocidad libre. Error medio {fmt(mae * 100)} pts. Dif. &gt; 25 pts en rojo: el gemelo no reproduce lo medido en ese enlace (ver resultados/qc_oscar/calibracion.md).</div>
+          </>)}
 
-          <label className="chk"><input type="checkbox" checked={auto3d} onChange={e => setAuto3d(e.target.checked)} /> 3D automático al acercar (edificios e inclinación)</label>
-          <div className="fcd">{mapStyle === BLANK_STYLE ? 'Mapa base no disponible (sin conexión): se muestra fondo liso. ' : ''}{fcd ? <>Trayectorias SUMO: {fcd.filter(v => v.tipo !== 'peaton').length.toLocaleString('es-CL')} vehículos y {fcd.filter(v => v.tipo === 'peaton').length.toLocaleString('es-CL')} peatones, {clock(data.hora_inicio, fr[0] / 60)}–{clock(data.hora_inicio, fr[1] / 60)}{' '}
-              {(tSec < fr[0] || tSec > fr[1]) && <button className="link" onClick={() => { setTSec(fr[0]); setSpeed(10); setPlay(true); mapRef.current?.flyTo({ center: vista(data), zoom: 16.3, pitch: 60, bearing: (data.rot_deg || 0) - 25, offset: [180, 0] }); }}>ver micro</button>}</>
-              : (data.fcd?.[esc] ? 'Cargando trayectorias SUMO…' : 'Trayectorias SUMO (micro): no disponibles para este escenario')}</div>
-
+          <a className="evid" href={evidenciaHref(nudoId)}>
+            <ModeBadge tipo="real" small /> <span>Abrir evidencia histórica completa · semana 5–11 oct 2026</span><b>→</b>
+          </a>
           <div className="warn">
-            Supuestos: {data.geometria_aproximada ? 'geometría esquemática georreferenciada a mano (no trazado real); ' : ''}
-            demandas, giros y capacidades no calibrados; ver SUPUESTOS.md.
+            Supuestos: demandas, giros y capacidades no calibrados con conteos; ver SUPUESTOS.md.
+            {mapStyle === BLANK_STYLE ? ' Mapa base no disponible (sin conexión).' : ''}
           </div>
         </aside>
-      )}
+
+        <div className="topbar">
+          <div className="seg mode" role="tablist" aria-label="Colorear el mapa por">
+            <button className={modoEf === 'gemelo' ? 'on sim' : ''} onClick={() => setModo('gemelo')}>Simulación</button>
+            <button className={modo === 'delta' ? 'on delta' : ''} disabled={isBase} title={isBase ? 'Elige una propuesta para comparar con el actual' : ''} onClick={() => setModo('delta')}>Δ vs actual</button>
+            <button className={modoEf === 'real' ? 'on real' : ''} disabled={!ev} onClick={() => setModo('real')}>Dato real</button>
+          </div>
+          <div className="seg">
+            <button className={microVis && fcd ? 'on micro' : ''} disabled={!fcd} onClick={() => (microVis && microOn ? setMicroVis(false) : verMicro())}
+              title={fcd ? 'Trayectorias SUMO vehículo a vehículo' : 'Sin trayectorias SUMO para este escenario'}>Micro SUMO</button>
+            <button className={auto3d ? 'on' : ''} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa y levanta edificios y densidad al acercar">3D auto</button>
+          </div>
+        </div>
+
+        <div className="timebar">
+          <button className="play" onClick={() => setPlay(p => !p)} aria-label={play ? 'Pausar' : 'Reproducir'}>{play ? '❚❚' : '▶'}</button>
+          <div className="clock-big">{clock(data.hora_inicio, tSec / 60)}</div>
+          <div className="tl">
+            <input type="range" min={0} max={data.t_min[data.t_min.length - 1] * 60} step={1} value={tSec} onChange={e => setTSec(+e.target.value)} aria-label="Hora" />
+            <div className="tl-ticks">{[0, 60, 120, 180, 240].filter(m => m <= data.t_min[data.t_min.length - 1]).map(m => <span key={m} style={{ left: `${(m / data.t_min[data.t_min.length - 1]) * 100}%` }}>{clock(data.hora_inicio, m)}</span>)}
+              {fr && <span className="tl-micro" style={{ left: `${(fr[0] / 60 / data.t_min[data.t_min.length - 1]) * 100}%`, width: `${((fr[1] - fr[0]) / 60 / data.t_min[data.t_min.length - 1]) * 100}%` }} title="Ventana con micro SUMO" />}
+            </div>
+          </div>
+          <div className="live">
+            <span><b>{fmt(S.serie.en_red[ti])}</b> en red</span>
+            <span><b>{fmt(S.serie.en_origen[ti])}</b> esperando</span>
+            <span><b>{fmt(S.serie.completados[ti])}</b> completados</span>
+          </div>
+          <select value={speed} onChange={e => setSpeed(+e.target.value)} aria-label="Velocidad">
+            <option value={10}>10x</option><option value={30}>30x</option><option value={120}>120x</option><option value={600}>600x</option>
+          </select>
+        </div>
+
+        <div className="legend-box">
+          {modoEf === 'delta' ? (<>
+            <div className="lg-title"><ModeBadge tipo="sim" small /> {S.etiqueta} vs actual</div>
+            <div className="lg-row"><span><i style={{ background: rgb(DELTA.mejora) }} />Mejora</span><span><i style={{ background: rgb(DELTA.igual) }} />Sin cambio</span><span><i style={{ background: rgb(DELTA.empeora) }} />Empeora</span></div>
+            <div className="lg-note">Altura 3D = cambio de densidad</div>
+          </>) : (<>
+            <div className="lg-title"><ModeBadge tipo={modoEf === 'real' ? 'real' : 'sim'} small /> % de la velocidad libre</div>
+            <div className="lg-row">{CLASES.map(c => <span key={c.l}><i style={{ background: rgb(c.c) }} />{c.l}</span>)}</div>
+            <div className="lg-note">{modoEf === 'real' ? 'Mapbox, promedio lun–vie 5–9 oct 2026, franja de 15 min' : 'Altura 3D = densidad (muro del taco) · mismos cortes que el dato real'}</div>
+          </>)}
+          <div className="lg-row lg-extra">
+            <span><i className="tras" />Traslada taco</span>
+            <span><i className="ale" />Calle vecina</span>
+            {fcd && <span><i className="mic" />Micro SUMO</span>}
+            {ev && modoEf !== 'real' && <span><i style={{ background: rgb(SIN_DATO) }} />Trazado real sin modelo</span>}
+          </div>
+        </div>
+      </>)}
     </div>
   );
 }

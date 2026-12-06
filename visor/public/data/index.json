@@ -4,13 +4,15 @@
    "id": "kennedy_manquehue",
    "nombre": "Kennedy x Manquehue Norte (punta AM, Kennedy al poniente)",
    "archivo": "kennedy_manquehue.json",
-   "rol": "principal"
+   "rol": "principal",
+   "evidencia": "evidencia_kennedy_manquehue.json"
   },
   {
    "id": "vespucio_norte_ruta5",
    "nombre": "Vespucio Norte x Ruta 5 Norte (punta AM, sentido oriente)",
    "archivo": "vespucio_norte_ruta5.json",
-   "rol": "referencia"
+   "rol": "referencia",
+   "evidencia": "evidencia_vespucio_norte_ruta5.json"
   }
  ]
 }

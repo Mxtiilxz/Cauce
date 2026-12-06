@@ -12,5 +12,5 @@ export async function loadFcd(base, file) {
   cache.set(file, p);
   return p;
 }
-export const TRIP_COLOR = { auto: [120, 200, 255], bus: [255, 220, 120], camion: [255, 140, 200], peaton: [255, 255, 255] };
+export const TRIP_COLOR = { auto: [221, 214, 254], bus: [253, 224, 140], camion: [249, 168, 212], peaton: [255, 255, 255] };
 export const fcdRange = d => d && d.length ? [Math.min(...d.map(v => v.timestamps[0])), Math.max(...d.map(v => v.timestamps[v.timestamps.length - 1]))] : null;

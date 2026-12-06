@@ -1,16 +1,29 @@
-// Estado de congestion (paleta de estado: good / warning / serious / critical)
-export const STATUS = { good: [10, 172, 35], warning: [251, 179, 21], serious: [241, 138, 89], critical: [220, 60, 61] };
-const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-// k: veh/km/pista; kc: critica; kj: congestion total
-export function densColor(k, kc, kj) {
-  if (k <= 0.5) return [90, 90, 90, 140];
-  if (k < kc * 0.7) return [...STATUS.good, 230];
-  if (k < kc) return [...lerp(STATUS.good, STATUS.warning, (k - kc * 0.7) / (kc * 0.3)), 235];
-  const t = Math.min(1, (k - kc) / (kj - kc));
-  return [...(t < 0.35 ? lerp(STATUS.warning, STATUS.serious, t / 0.35) : lerp(STATUS.serious, STATUS.critical, (t - 0.35) / 0.65)), 245];
+// Sistema visual CeroTaco compartido por el gemelo (simulación) y el visor de evidencia (dato real).
+// Escala de congestión única: razón velocidad / velocidad libre, mismos cortes que evidence/viewer (0,8 / 0,6 / 0,4).
+// "Fluido" es neutro (pizarra) para que lo que destaque sea la congestión, no el verde.
+export const CLASES = [
+  { min: 0.8, l: 'Fluido', d: '≥ 80 % vel. libre', c: [92, 110, 128] },
+  { min: 0.6, l: 'Moderado', d: '60–80 %', c: [242, 201, 76] },
+  { min: 0.4, l: 'Lento', d: '40–60 %', c: [242, 140, 64] },
+  { min: -1, l: 'Congestionado', d: '< 40 %', c: [235, 72, 72] },
+];
+export const SIN_DATO = [70, 74, 80];
+export const clase = r => CLASES.find(x => r >= x.min);
+export const ratioColor = (r, a = 235) => (r === null || r === undefined || Number.isNaN(r) ? [...SIN_DATO, 160] : [...clase(r).c, a]);
+
+// CTM triangular: v = vf si k <= kc; si no v = w (kj - k) / k con w = vf kc / (kj - kc)  =>  r = kc (kj - k) / (k (kj - kc))
+export function ratio(k, kc, kj) {
+  if (k <= kc) return 1;
+  return Math.max(0, (kc * (kj - k)) / (k * (kj - kc)));
 }
-export function nivel(k, kc, kj) {
-  if (k < kc * 0.7) return 'Fluido';
-  if (k < kc) return 'Denso';
-  return (k - kc) / (kj - kc) < 0.35 ? 'Congestionado' : 'Detenido';
+export const nivel = (k, kc, kj) => clase(ratio(k, kc, kj)).l;
+
+// Diferencia contra el escenario actual (misma demanda): verde mejora, rojo empeora, gris sin cambio.
+export const DELTA = { mejora: [52, 211, 153], empeora: [235, 72, 72], igual: [92, 110, 128] };
+export function deltaColor(dr) {
+  if (Math.abs(dr) < 0.05) return [...DELTA.igual, 170];
+  const t = Math.min(1, (Math.abs(dr) - 0.05) / 0.45);
+  const c = dr > 0 ? DELTA.mejora : DELTA.empeora;
+  return [...c, Math.round(150 + 105 * t)];
 }
+export const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;

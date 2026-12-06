@@ -33,7 +33,7 @@ def main():
     if os.path.isdir(dist):
         import shutil
         keys = [os.path.splitext(os.path.basename(c))[0] for c in CONFIGS]
-        fcd = [f for f in os.listdir(a.web) if f.startswith("fcd_") and f.endswith(".min.json")]
+        fcd = [f for f in os.listdir(a.web) if (f.startswith("fcd_") and f.endswith(".min.json")) or f.startswith("evidencia_")]
         for f in ["index.json"] + [k + ".json" for k in keys] + fcd:
             shutil.copy(os.path.join(a.web, f), dist)
         print(f"JSON copiados tambien a {dist}")
