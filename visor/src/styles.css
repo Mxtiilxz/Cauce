@@ -181,6 +181,12 @@ select { background: var(--surface-2); color: var(--text); border: 1px solid var
 .generar:disabled { opacity: .5; cursor: default; }
 .sello { margin: 8px 0; padding: 6px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .03em; background: rgba(242, 201, 76, .15); color: #f2c94c; }
 .sello.ok { background: rgba(167, 139, 250, .15); color: #c4b5fd; }
+.sello.no_soportado { background: rgba(255, 107, 107, .14); color: #ff9b9b; }
+.explorar .field.check { display: flex; flex-direction: row; justify-content: flex-start; gap: 8px; align-items: center; font-size: 12px; text-transform: none; letter-spacing: 0; cursor: pointer; margin: 4px 0 8px; }
+.explorar .field.check input { width: auto; margin: 0; }
+.explorar details { margin: 6px 0; font-size: 11px; color: #a0a7b4; }
+.explorar details summary { cursor: pointer; }
+.explorar details ul { margin: 4px 0 0 14px; padding: 0; }
 .ficha p { font-size: 13px; line-height: 1.45; margin: 6px 0; }
 .ficha h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #8a97a6; margin: 12px 0 4px; }
 .ficha ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.4; }

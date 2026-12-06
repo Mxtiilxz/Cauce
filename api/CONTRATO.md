@@ -113,3 +113,10 @@ respuesta de hasta 4,5 MB (el JSON 24 h de Kennedy pesa ~0,5 MB), disco solo esc
 (la caché vive ahí y se pierde entre instancias). Uso no comercial en Hobby.
 Respaldo en la mesa: `uvicorn servidor.index:app` en el PC de Matii. GitHub Pages sigue como respaldo estático.
 Claves: `GEMINI_API_KEY`, `GROQ_API_KEY` como variables del proyecto, nunca en el repo.
+
+## Ampliaciones (2026-12-06)
+- Entrada: `profundo: bool` (opcional). Más variantes del adaptativo y ciclos 50–120 s; si no hay cruce en el círculo, busca el más cercano (radio + 300 m). 1 a 3 min.
+- `estado: "calibrado"` + `nudo`: el círculo incluye Kennedy x Manquehue o Vespucio x Ruta 5; el visor abre ese nudo.
+- `no_soportado` trae `detalle` en lenguaje simple (qué pasa y qué hacer). Los nudos de calzadas separadas se simplifican a 3–4 brazos (`avisos`).
+- `resumen.evidencia`: `{estado: ok|sin_token|error|sin_dato, fuente, accesos:[{enlace, nombre, v_libre_kmh, v_punta_kmh, demora_s_veh, antes_vehh, despues_vehh, x, estado}]}` (Mapbox, `MAPBOX_TOKEN`).
+- `resumen.recomendacion`, `resumen.ajuste`, `variacion_pct` por escenario; `ficha.datos = {usados:[{dato, fuente}], faltan:[{dato, por_que, pedir_a}]}`.
