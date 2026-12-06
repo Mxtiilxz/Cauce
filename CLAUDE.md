@@ -20,7 +20,7 @@ Leer completo antes de tocar código. Fuente única de verdad del proyecto; `AGE
 
 ## Arquitectura
 - Macro: CTM propio en Python (`gemelo/`). Escenarios, Monte Carlo, prueba de no desplazamiento, reporte HTML.
-- Micro: SUMO (`sumo/`), red esquemática desde el YAML; escenario actual de Kennedy exportado como trayectorias (FCD) al visor. Acople CTM-SUMO por TraCI: no implementado.
+- Micro: SUMO (`sumo/`), red esquemática desde el YAML; actual y propuesta de Kennedy exportados como trayectorias (FCD) al visor; max-pressure de la propuesta por TraCI. Acople CTM-SUMO por TraCI: no implementado.
 - Visor: React + deck.gl + MapLibre (`visor/`), lee JSON precalculados en `visor/public/data/`. Zoom 2D a 3D, botón "ver micro".
 - Todo precalculado: la demo no depende de correr simulaciones en vivo.
 
@@ -42,19 +42,24 @@ python -m gemelo.sensibilidad configs/kennedy_manquehue.yaml --param origenes.O_
 ```
 En Windows usar `python` o `py`; `correr_todo.sh` requiere Git Bash o WSL.
 
-## Resultados actuales (supuestos, no calibrados)
-Kennedy x Manquehue, demora total punta AM (veh-h), determinista:
+## Resultados actuales (mejor ajuste O3, recomendación común C2; supuestos, sin conteos)
+Kennedy x Manquehue, demora total punta AM (veh-h), determinista (mediana Monte Carlo entre paréntesis):
 
 | Escenario | veh-h | Demora Manquehue | ¿Traslada taco? |
 |---|---|---|---|
-| Actual | 522 | 70 | - |
-| Solo semáforos adaptativos + metering | 316 | 78 | Sí (a Manquehue) |
-| Propuesta, misma demanda | 68 (-87 %) | 0 | No |
-| Propuesta + entrada escolar escalonada | 58 | 0 | No |
+| Actual | 432 (442) | 29 | - |
+| Solo semáforos adaptativos + metering | 459 (448) | 64 | Sí (a Manquehue norte) |
+| Propuesta AM, misma demanda | 412 (401), −5 % | 0 | No |
+| Propuesta AM + entrada escolar escalonada | 388 (381), −10 % | 0 | No |
 
-B7 (6 dic): el ensanche de la salida ahora cuenta como 2ª pista en densidad, descarga y max-pressure; por eso la propuesta baja de 333 a 68. Es el caso base del YAML (salida 20 %); con el mejor ajuste O3 (salida 10 %) la ganancia es mucho menor (ver `resultados/robustez.md`).
+Propuesta AM (C2, `docs/RECOMENDACION_COMUN.md`):
+- max-pressure acotado en ambos cruces: peso 2,5 a Manquehue y verde mínimo de 35 s;
+- bahía de detención escolar;
+- entrada escolar escalonada como complemento.
 
-Propuesta: max-pressure en ambos cruces con peso 2,5 a calles vecinas, metering en entrada a Kennedy, salida Kennedy->Manquehue a 2 pistas, bahía de detención escolar 07:15-08:15. Se mantiene en las 10 réplicas Monte Carlo.
+La propuesta elimina la fila de Manquehue sur (150 m → 0) y baja la demora en las 10 réplicas Monte Carlo (−0,3 % a −11 %). En la grilla de robustez O3 no traslada en ningún punto (`resultados/robustez_o3.md`). En SUMO (misma demanda y semilla) la demora baja 35 % (3.638 → 2.376 veh-h) sin traslado (`sumo/salidas/kennedy_manquehue/comparacion_sumo.md`).
+
+Metering y salida a 2 pistas quedan para la punta PM: con la salida en 10 %, no aportan en AM. Con los supuestos anteriores (salida 20 %, forma original, escolar 600) la propuesta con ensanche bajaba la demora 87 %; ese es el escenario "salida saturada".
 Vespucio (referencia): actual 989, solo incentivo 492, integral (+berma en punta) 2. Detalle en `docs/MODELO.md`.
 
 ## Supuestos y datos faltantes
@@ -73,7 +78,7 @@ El commit inicial es la base común; no atribuir trabajo previo a nadie en parti
 ## Quality check y convergencia
 - Métricas y parámetros: `docs/VALIDACION_METRICAS.md`. QC por integrante: `docs/QUALITY_CHECK.md` -> `resultados/qc_<nombre>.md`.
 - Protocolo y regla de convergencia a una recomendación común: `docs/COORDINACION.md`.
-- Hallazgo abierto: con punta escolar de 300 veh/h la propuesta no pasa la prueba de no traslado (fila 150 m en puente Manquehue).
+- Hallazgo R1 (punta escolar baja traslada) resuelto en C2: con verde mínimo de 35 s la propuesta no traslada con escolar de 165 a 1.058 veh/h (`resultados/robustez_o3.md`).
 
 ## Reglas de trabajo (obligatorias para personas y agentes)
 1. Una rama por persona y tarea: `<nombre>/<tarea>` (ej. `benjamin/sens-kennedy`). Nunca commit directo a `main`.

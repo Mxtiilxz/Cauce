@@ -14,14 +14,15 @@ cd visor && npm install && npm run dev     # visor 2D/3D
 ```
 Reportes en `resultados/<nudo>/reporte.html`.
 
-## Resultado Kennedy x Manquehue (misma demanda, supuestos no calibrados)
+## Resultado Kennedy x Manquehue (misma demanda, mejor ajuste a velocidades observadas; sin conteos de flujo)
 | Escenario | Demora total (veh-h) | ¿Traslada taco? |
 |---|---|---|
-| Actual | 522 | - |
-| Solo semáforos adaptativos | 316 | Sí, a Manquehue |
-| Propuesta CeroTaco | 68 (-87 %) | No |
+| Actual | 432 | - |
+| Solo semáforos adaptativos | 459 | Sí, a Manquehue norte |
+| Propuesta CeroTaco AM | 412 (−5 %) | No |
+| Propuesta + entrada escolar escalonada | 388 (−10 %) | No |
 
-Caso base del YAML (salida Kennedy→Manquehue 20 %). Con el mejor ajuste de Oscar (salida 10 %) la ganancia es mucho menor: ver `resultados/robustez.md` y la recomendación común (C2).
+La propuesta elimina la fila de Manquehue sur y no traslada el taco en ningún escenario de la grilla de robustez. La ganancia crece con la punta escolar y con el tráfico que sale a Manquehue (hasta −85 %). Ver `docs/RECOMENDACION_COMUN.md`.
 
 ## Más
 - `CLAUDE.md`: contexto, arquitectura y reglas de trabajo (también para otras IAs vía `AGENTS.md`).

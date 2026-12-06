@@ -1,11 +1,11 @@
 id,nombre,tipo,grupo,aledana,demora_vehh,fila_max_m,fila_media_m
-K_up,Kennedy expresa (oriente de Manquehue),enlace,autopista,False,3.233758939637078e-14,0.0,0.0
-K_mid,Kennedy expresa bajo Manquehue,enlace,autopista,False,0.0,0.0,0.0
-K_dn,Kennedy expresa (poniente de Manquehue),enlace,autopista,False,8.912134466977376,230.76923076923077,31.599106287902966
-R_off,Salida Kennedy a Manquehue,enlace,ramal,False,49.487626398630105,150.0,68.15352697095436
-R_on,Entrada Manquehue a Kennedy,enlace,ramal,False,0.0,0.0,0.0
+K_up,Kennedy expresa (oriente de Manquehue),enlace,autopista,False,109.93250323045618,1384.6153846153848,211.61825726141078
+K_mid,Kennedy expresa bajo Manquehue,enlace,autopista,False,73.90589497394882,400.0,111.20331950207469
+K_dn,Kennedy expresa (poniente de Manquehue),enlace,autopista,False,204.23547817437705,1500.0,540.536227258219
+R_off,Salida Kennedy a Manquehue,enlace,ramal,False,0.0,0.0,0.0
+R_on,Entrada Manquehue a Kennedy,enlace,ramal,False,0.16036399181167832,75.0,0.3112033195020747
 MQS_up,Manquehue Norte hacia el sur (acceso norte),enlace,local,True,0.0,0.0,0.0
-MQS_mid,"Manquehue sur, puente sobre Kennedy",enlace,local,True,4.042198674546348e-15,0.0,0.0
+MQS_mid,"Manquehue sur, puente sobre Kennedy",enlace,local,True,0.0,0.0,0.0
 MQS_out,Manquehue hacia el sur (salida),enlace,local,True,0.0,0.0,0.0
 MQN_up,Manquehue Norte hacia el norte (acceso sur),enlace,local,True,0.0,0.0,0.0
 MQN_mid,"Manquehue norte, puente sobre Kennedy",enlace,local,True,0.0,0.0,0.0

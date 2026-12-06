@@ -119,7 +119,9 @@ class Network:
                 fases = s["fases"]
                 self.signals[nid] = {
                     "ciclo": s["ciclo_s"], "perdido": s.get("perdido_s", 10),
-                    "fases": fases, "verde_min": s.get("verde_min_s", 12),
+                    "fases": fases,
+                    # verde minimo: el escenario puede fijarlo para sus semaforos adaptativos (C2)
+                    "verde_min": (scenario.get("verde_min_s") if nid in scenario.get("semaforos_adaptativos", []) else None) or s.get("verde_min_s", 12),
                     "split": np.array([f["split"] for f in fases], dtype=float),
                     "sat": s.get("sat_pista_vehh", 1800),
                     "t_next": 0.0,

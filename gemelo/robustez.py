@@ -124,9 +124,7 @@ def _cfg_control(cfg, c):
     else:
         sc.pop("escalonamiento", None)
     cfg["escenarios"][ESC_PROP] = sc
-    cfg["nodos"] = copy.deepcopy(cfg["nodos"])
-    for nid in sc.get("semaforos_adaptativos", []):   # verde minimo solo pesa en semaforos adaptativos
-        cfg["nodos"][nid]["semaforo"]["verde_min_s"] = c["verde_min_s"]
+    sc["verde_min_s"] = c["verde_min_s"]   # verde minimo de los semaforos adaptativos de la propuesta
     return cfg
 
 

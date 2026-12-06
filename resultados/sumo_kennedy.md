@@ -1,5 +1,9 @@
 # SUMO Kennedy x Manquehue: actual vs propuesta (B3 + B4 + B5, Benjamín)
 
+> **Actualización C2 (6 dic):** `comparacion_sumo.md` y las trayectorias del visor ahora son de la configuración C2. Es decir: mejor ajuste O3 y propuesta AM con max-pressure (peso 2,5, verde mínimo 35 s) y bahía, sin ensanche ni metering.
+> Resultado: demora total 3.638 → 2.376 veh-h (−35 %), sin traslado; Manquehue norte también mejora (54 → 34 veh-h). Ver `docs/RECOMENDACION_COMUN.md`.
+> Lo que sigue es la corrida B3 anterior, con la demanda del YAML antiguo.
+
 Fecha: dom 6 dic 2026, madrugada. Rama `benjamin/sumo-propuesta` (sobre `benjamin/robustez`, PR 8).
 Red esquemática con trazado OSM (PR 3). Demanda del YAML actual, sin la calibración O3: 21.812 vehículos, 1.000 peatones y semilla 42 en todos los escenarios.
 Tabla completa: `sumo/salidas/kennedy_manquehue/comparacion_sumo.md` (y `.json`).

@@ -1,7 +1,7 @@
 id,nombre,demora_base_vehh,demora_prop_vehh,delta_vehh,fila_max_base_m,fila_max_prop_m,delta_fila_m,cumple
-MQS_up,Manquehue Norte hacia el sur (acceso norte),34.91604333847613,0.0,-34.91604333847613,300.0,0.0,-300.0,True
-MQS_mid,"Manquehue sur, puente sobre Kennedy",35.07645426205589,4.042198674546348e-15,-35.07645426205588,150.0,0.0,-150.0,True
-MQS_out,Manquehue hacia el sur (salida),-8.084397349092695e-15,8.084397349092695e-15,1.616879469818539e-14,0.0,0.0,0.0,True
+MQS_up,Manquehue Norte hacia el sur (acceso norte),3.4620351815328063,8.084397349092695e-15,-3.4620351815327983,75.0,0.0,-75.0,True
+MQS_mid,"Manquehue sur, puente sobre Kennedy",25.649232663818786,0.0,-25.649232663818786,150.0,0.0,-150.0,True
+MQS_out,Manquehue hacia el sur (salida),0.0,0.0,0.0,0.0,0.0,0.0,True
 MQN_up,Manquehue Norte hacia el norte (acceso sur),0.0,0.0,0.0,0.0,0.0,0.0,True
 MQN_mid,"Manquehue norte, puente sobre Kennedy",0.0,0.0,0.0,0.0,0.0,0.0,True
 MQN_out,Manquehue hacia el norte (salida),0.0,0.0,0.0,0.0,0.0,0.0,True
