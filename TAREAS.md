@@ -24,8 +24,8 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 ## Benjamín (simulación micro y QC de parámetros)
 | # | P | Tarea | Estado |
 |---|---|---|---|
-| B1 | P1 | Subir estudio a `docs/investigacion/benjamin/` y correr QC (`docs/QUALITY_CHECK.md`, foco M y P) -> `resultados/qc_benjamin.md` | pendiente |
-| B2 | P1 | Resolver hallazgo R1: propuesta falla prueba con O_ESC=300 (fila 150 m en puente). Barrer `peso_aledana` o ajustar control | pendiente |
+| B1 | P1 | Subir estudio a `docs/investigacion/benjamin/` y correr QC (`docs/QUALITY_CHECK.md`, foco M y P) -> `resultados/qc_benjamin.md` | en curso (Benjamín): QC en `resultados/qc_benjamin.md`; falta subir estudio |
+| B2 | P1 | Resolver hallazgo R1: propuesta falla prueba con O_ESC=300 (fila 150 m en puente). Barrer `peso_aledana` o ajustar control | en curso (Benjamín): barrido peso × O_ESC hecho, ver QC |
 | B3 | P1 | Simulación micro Kennedy en SUMO: escenario propuesta además de actual, con comportamiento de conductores configurable (sigma, tau, detención escolar) | pendiente |
 | B4 | P2 | Exportar FCD de la propuesta al visor ("ver micro" actual vs propuesta) | pendiente |
 | B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | pendiente |
