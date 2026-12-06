@@ -1,34 +1,30 @@
 {
  "centro": [
-  -70.5714,
-  -33.3978
+  -70.5675,
+  -33.4086
  ],
- "radio_m": 400,
+ "radio_m": 300,
  "tipo_nudo": "cruce_semaforizado",
  "nodo_central": "T1",
  "enlaces": [
   {
-   "id": "E1_in",
-   "brazo": "E1",
+   "id": "E_in",
+   "brazo": "E",
    "sentido": "entra",
-   "nombre": "Av. Ejemplo Principal (oriente)",
+   "nombre": "Av. Apoquindo",
    "clase": "primary",
-   "largo_m": 380,
+   "largo_m": 300,
    "pistas": 3,
    "vel_kmh": 50,
    "principal": true,
    "coords": [
     [
-     -70.5673112,
-     -33.3978
+     -70.5642716,
+     -33.4086
     ],
     [
-     -70.5693556,
-     -33.3978
-    ],
-    [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ]
    ],
    "osm_ways": [],
@@ -38,27 +34,23 @@
    }
   },
   {
-   "id": "E1_out",
-   "brazo": "E1",
+   "id": "E_out",
+   "brazo": "E",
    "sentido": "sale",
-   "nombre": "Av. Ejemplo Principal (oriente)",
+   "nombre": "Av. Apoquindo",
    "clase": "primary",
-   "largo_m": 380,
+   "largo_m": 300,
    "pistas": 3,
    "vel_kmh": 50,
    "principal": true,
    "coords": [
     [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ],
     [
-     -70.5693556,
-     -33.3978
-    ],
-    [
-     -70.5673112,
-     -33.3978
+     -70.5642716,
+     -33.4086
     ]
    ],
    "osm_ways": [],
@@ -68,27 +60,23 @@
    }
   },
   {
-   "id": "E2_in",
-   "brazo": "E2",
+   "id": "O_in",
+   "brazo": "O",
    "sentido": "entra",
-   "nombre": "Av. Ejemplo Principal (poniente)",
+   "nombre": "Av. Apoquindo",
    "clase": "primary",
-   "largo_m": 380,
+   "largo_m": 300,
    "pistas": 3,
    "vel_kmh": 50,
    "principal": true,
    "coords": [
     [
-     -70.5754888,
-     -33.3978
+     -70.5707284,
+     -33.4086
     ],
     [
-     -70.5734444,
-     -33.3978
-    ],
-    [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ]
    ],
    "osm_ways": [],
@@ -98,27 +86,23 @@
    }
   },
   {
-   "id": "E2_out",
-   "brazo": "E2",
+   "id": "O_out",
+   "brazo": "O",
    "sentido": "sale",
-   "nombre": "Av. Ejemplo Principal (poniente)",
+   "nombre": "Av. Apoquindo",
    "clase": "primary",
-   "largo_m": 380,
+   "largo_m": 300,
    "pistas": 3,
    "vel_kmh": 50,
    "principal": true,
    "coords": [
     [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ],
     [
-     -70.5734444,
-     -33.3978
-    ],
-    [
-     -70.5754888,
-     -33.3978
+     -70.5707284,
+     -33.4086
     ]
    ],
    "osm_ways": [],
@@ -128,10 +112,10 @@
    }
   },
   {
-   "id": "E3_in",
-   "brazo": "E3",
+   "id": "N_in",
+   "brazo": "N",
    "sentido": "entra",
-   "nombre": "Calle Ejemplo Secundaria (norte)",
+   "nombre": "Av. Manquehue Sur",
    "clase": "secondary",
    "largo_m": 300,
    "pistas": 2,
@@ -139,16 +123,12 @@
    "principal": false,
    "coords": [
     [
-     -70.5714,
-     -33.3951051
+     -70.5675,
+     -33.4059051
     ],
     [
-     -70.5714,
-     -33.3964525
-    ],
-    [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ]
    ],
    "osm_ways": [],
@@ -158,10 +138,10 @@
    }
   },
   {
-   "id": "E3_out",
-   "brazo": "E3",
+   "id": "N_out",
+   "brazo": "N",
    "sentido": "sale",
-   "nombre": "Calle Ejemplo Secundaria (norte)",
+   "nombre": "Av. Manquehue Sur",
    "clase": "secondary",
    "largo_m": 300,
    "pistas": 2,
@@ -169,16 +149,12 @@
    "principal": false,
    "coords": [
     [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ],
     [
-     -70.5714,
-     -33.3964525
-    ],
-    [
-     -70.5714,
-     -33.3951051
+     -70.5675,
+     -33.4059051
     ]
    ],
    "osm_ways": [],
@@ -188,10 +164,10 @@
    }
   },
   {
-   "id": "E4_in",
-   "brazo": "E4",
+   "id": "S_in",
+   "brazo": "S",
    "sentido": "entra",
-   "nombre": "Calle Ejemplo Secundaria (sur)",
+   "nombre": "Av. Manquehue Sur",
    "clase": "secondary",
    "largo_m": 300,
    "pistas": 2,
@@ -199,16 +175,12 @@
    "principal": false,
    "coords": [
     [
-     -70.5714,
-     -33.4004949
+     -70.5675,
+     -33.4112949
     ],
     [
-     -70.5714,
-     -33.3991475
-    ],
-    [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ]
    ],
    "osm_ways": [],
@@ -218,10 +190,10 @@
    }
   },
   {
-   "id": "E4_out",
-   "brazo": "E4",
+   "id": "S_out",
+   "brazo": "S",
    "sentido": "sale",
-   "nombre": "Calle Ejemplo Secundaria (sur)",
+   "nombre": "Av. Manquehue Sur",
    "clase": "secondary",
    "largo_m": 300,
    "pistas": 2,
@@ -229,16 +201,12 @@
    "principal": false,
    "coords": [
     [
-     -70.5714,
-     -33.3978
+     -70.5675,
+     -33.4086
     ],
     [
-     -70.5714,
-     -33.3991475
-    ],
-    [
-     -70.5714,
-     -33.4004949
+     -70.5675,
+     -33.4112949
     ]
    ],
    "osm_ways": [],
@@ -253,41 +221,41 @@
    "id": "T1",
    "tipo": "semaforo",
    "coord": [
-    -70.5714,
-    -33.3978
+    -70.5675,
+    -33.4086
    ],
    "entra": [
-    "E1_in",
-    "E2_in",
-    "E3_in",
-    "E4_in"
+    "E_in",
+    "O_in",
+    "N_in",
+    "S_in"
    ],
    "sale": [
-    "E1_out",
-    "E2_out",
-    "E3_out",
-    "E4_out"
+    "E_out",
+    "O_out",
+    "N_out",
+    "S_out"
    ]
   }
  ],
  "contexto": {
   "comunas": [
-   "Ejemplo"
+   "Las Condes"
   ],
   "colegios": [
    {
     "nombre": "Colegio de ejemplo",
     "coord": [
-     -70.5709696,
-     -33.3964525
+     -70.5666391,
+     -33.4072525
     ],
-    "dist_m": 155
+    "dist_m": 170
    }
   ],
   "autopista_concesionada": null,
   "porticos": []
  },
  "supuestos": [
-  "red de ejemplo escrita a mano para probar autoconfig mientras no exista gemelo/red_osm.py (E1)"
+  "Red sintética de ejemplo para pruebas; no viene de OSM"
  ]
 }

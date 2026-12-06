@@ -35,7 +35,7 @@ class TestAutoconfig(unittest.TestCase):
         self.assertEqual(set(cfg["geo"]["trazados"]), set(cfg["enlaces"]))
         self.assertIn("actual", cfg["escenarios"])
         self.assertIn("propuesta", cfg["escenarios"])
-        self.assertIn("propuesta_escolar", cfg["escenarios"])      # la red de ejemplo tiene colegio a 155 m
+        self.assertIn("propuesta_escolar", cfg["escenarios"])      # la red de ejemplo tiene colegio a menos de 300 m
         self.assertIn("O_ESC", cfg["origenes"])
         self.assertEqual(set(cfg["medidas"]), {"semaforo_adaptativo", "bahia_escolar"})
         self.assertTrue(all("condicion" not in m for m in cfg["medidas"].values()))
@@ -75,9 +75,11 @@ class TestAutoconfig(unittest.TestCase):
 
     def test_3_brazos(self):
         red = _red()
-        red["enlaces"] = [e for e in red["enlaces"] if e["brazo"] != "E4"]
-        red["nodos"][0]["entra"] = [x for x in red["nodos"][0]["entra"] if not x.startswith("E4")]
-        red["nodos"][0]["sale"] = [x for x in red["nodos"][0]["sale"] if not x.startswith("E4")]
+        brazo = next(e["brazo"] for e in red["enlaces"] if not e["principal"])
+        eliminados = {e["id"] for e in red["enlaces"] if e["brazo"] == brazo}
+        red["enlaces"] = [e for e in red["enlaces"] if e["brazo"] != brazo]
+        red["nodos"][0]["entra"] = [x for x in red["nodos"][0]["entra"] if x not in eliminados]
+        red["nodos"][0]["sale"] = [x for x in red["nodos"][0]["sale"] if x not in eliminados]
         cfg = autoconfig.generar(red, autoconfig.cargar_catalogo(CAT))["cfg"]
         for g in cfg["nodos"]["T1"]["giros"].values():
             self.assertAlmostEqual(sum(g.values()), 1.0, places=3)

@@ -7,6 +7,9 @@ import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
 import Sparkline from './Sparkline.jsx';
 import NoTraslado from './NoTraslado.jsx';
 import { Logo, ModeBadge } from './Marca.jsx';
+import Explorar, { pedirAnalisis, dentroDeSantiago } from './Explorar.jsx';
+
+const EXPLORAR = '__explorar';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 // M3: visor de evidencia real (velocidades Mapbox/TomTom medidas, evidence/viewer), copiado a public/evidencia/.
@@ -139,19 +142,30 @@ export default function App() {
   const [cam, setCam] = useState({ z: 14.6, p: 0 });
   const mapRef = useRef(null);
   const mapStyle = useMapStyle();
+  // Explorar Santiago: círculo elegido por el usuario y respuesta de la API (api/CONTRATO.md)
+  const explorar = nudoId === EXPLORAR;
+  const [circulo, setCirculo] = useState({ c: null, r: 400 });
+  const [resExp, setResExp] = useState(null);
+  const [cargando, setCargando] = useState(false);
+  const [errExp, setErrExp] = useState(null);
+  const [presets, setPresets] = useState([]);
+  useEffect(() => {
+    fetch(`${BASE}explorar/index.json`).then(r => (r.ok ? r.json() : [])).then(setPresets).catch(() => setPresets([]));
+  }, []);
 
   useEffect(() => {
     fetch(`${BASE}index.json`).then(r => r.json()).then(ix => {
       setIndex(ix);
       const q = new URLSearchParams(location.search).get('nudo');
-      setNudoId(ix.nudos.find(n => n.id === q)?.id || ix.nudos[0].id);
+      setNudoId(q === 'explorar' ? EXPLORAR : ix.nudos.find(n => n.id === q)?.id || ix.nudos[0].id);
     }).catch(e => setErr(`No se pudo leer data/index.json (${e})`));
   }, []);
 
   useEffect(() => {
     if (!nudoId || !index) return;
-    const ent = index.nudos.find(n => n.id === nudoId);
     setEv(null);
+    if (nudoId === EXPLORAR) { setData(null); setResExp(null); setErrExp(null); return; }
+    const ent = index.nudos.find(n => n.id === nudoId);
     if (ent.evidencia) fetch(`${BASE}${ent.evidencia}`).then(r => (r.ok ? r.json() : null)).then(setEv).catch(() => setEv(null));
     const archivo = ventana === 'dia' && ent.dia ? ent.dia : ent.archivo;
     fetch(`${BASE}${archivo}`).then(r => r.json()).then(d => {
@@ -164,8 +178,8 @@ export default function App() {
   }, [nudoId, index, ventana]);
 
   useEffect(() => {
-    if (!data) return;
     setFcd(null);
+    if (!data) return;
     loadFcd(BASE, data.fcd?.[esc]).then(setFcd);
   }, [data, esc]);
 
@@ -205,6 +219,35 @@ export default function App() {
     else if (z < Z3D_OUT && p > 5) m.easeTo({ pitch: 0, bearing: 0, duration: 700 });
   }, [auto3d, data]);
 
+  const cargarResultado = useCallback(r => {
+    setResExp(r);
+    if (r?.visor) {
+      const d = r.visor;
+      setData(d);
+      setEsc(Object.keys(d.escenarios).find(k => k !== 'actual') || 'actual');
+      setTSec(d.ventana === 'dia' ? (8 - d.hora_inicio) * 3600 : 60 * 60);
+    } else setData(null);
+    const c = r?.visor ? vista(r.visor) : r?.red?.centro || circulo.c;
+    if (c) mapRef.current?.flyTo({ center: c, zoom: 15.2, pitch: 0, duration: 1200, offset: [200, 0] });
+  }, [circulo.c]);
+  const generar = useCallback(() => {
+    setCargando(true); setErrExp(null);
+    pedirAnalisis(circulo.c, circulo.r)
+      .then(r => { if (r.estado === 'error') throw new Error(r.detalle); cargarResultado(r); })
+      .catch(e => setErrExp(e.name === 'AbortError' ? 'tiempo de espera agotado' : String(e.message || e)))
+      .finally(() => setCargando(false));
+  }, [circulo, cargarResultado]);
+  const elegirPreset = useCallback(p => {
+    setCirculo({ c: [p.lon, p.lat], r: p.radio_m });
+    fetch(`${BASE}explorar/${p.archivo}`).then(r => r.json()).then(cargarResultado).catch(e => setErrExp(String(e)));
+  }, [cargarResultado]);
+  const onMapClick = useCallback(e => {
+    if (!explorar || cargando) return;
+    const c = [e.lngLat.lng, e.lngLat.lat];
+    if (!dentroDeSantiago(c)) { setErrExp('el punto está fuera de Gran Santiago'); return; }
+    setErrExp(null); setCirculo(x => ({ ...x, c }));
+  }, [explorar, cargando]);
+
   const S = data?.escenarios[esc];
   const A = data?.escenarios.actual;
   const isBase = esc === 'actual';
@@ -237,7 +280,7 @@ export default function App() {
   }, [data]);
   const microOn = !!(microVis && fcd && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
   const microZona = useMemo(() => {
-    if (!fcd?.length) return null;
+    if (!fcd?.length || !data) return null;
     const c = vista(data), mo = 111320 * Math.cos((c[1] * Math.PI) / 180), ds = [];
     for (let i = 0; i < fcd.length; i += Math.max(1, Math.floor(fcd.length / 400))) for (const p of fcd[i].path) ds.push(Math.hypot((p[0] - c[0]) * mo, (p[1] - c[1]) * 111320));
     ds.sort((a, b) => a - b);
@@ -252,7 +295,7 @@ export default function App() {
   }, [S, A, ti, modoEf]);
 
   const autos = useMemo(() => {
-    if (!fcd || !microOn || cam.z < 14.75) return [];
+    if (!fcd || !data || !microOn || cam.z < 14.75) return [];
     const cajas = cam.p && cam.z >= 16;
     const out = [], lat0 = vista(data)[1], mo = 111320 * Math.cos((lat0 * Math.PI) / 180);
     for (const v of fcd) {
@@ -280,9 +323,25 @@ export default function App() {
     return Math.min(1, Math.max(0, k - d.e.kc) / (d.e.kj - d.e.kc)) * 45;
   }, [S, A, ti, modoEf]);
 
-  const layers = useMemo(() => {
-    if (!data || !S) return [];
+  const capasExplorar = useMemo(() => {
+    if (!explorar) return [];
     const L = [];
+    const enl = !data && resExp?.red?.enlaces;
+    if (enl) L.push(new PathLayer({
+      id: 'red-osm', data: enl, getPath: e => e.coords, widthUnits: 'pixels', getWidth: e => (e.principal ? 7 : 5),
+      getColor: e => (e.principal ? [167, 139, 250, 230] : [150, 162, 178, 200]), capRounded: true, jointRounded: true, parameters: FLAT,
+    }));
+    if (circulo.c) L.push(new ScatterplotLayer({
+      id: 'circulo', data: [circulo], getPosition: d => d.c, getRadius: d => d.r, radiusUnits: 'meters', stroked: true, filled: true,
+      getFillColor: [198, 244, 50, cargando ? 30 : 14], getLineColor: [198, 244, 50, 220], lineWidthMinPixels: 2,
+      parameters: FLAT, updateTriggers: { getRadius: [circulo.r], getFillColor: [cargando] },
+    }));
+    return L;
+  }, [explorar, circulo, data, resExp, cargando]);
+
+  const layers = useMemo(() => {
+    if (!data || !S) return capasExplorar;
+    const L = [...capasExplorar];
     // tramos reales OSM: en "Dato real" todos (incluye lazos); en simulación solo los que el gemelo modela (lazos/ramales mapeados)
     if (ev) {
       const tr = modoEf === 'real' ? ev.tramos : ev.tramos.filter(t => tramoEnlace[t.id]);
@@ -393,7 +452,7 @@ export default function App() {
       }));
     }
     return L;
-  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, muroH, autos, isBase, cam]);
+  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, muroH, autos, isBase, cam, capasExplorar]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;
@@ -434,6 +493,18 @@ export default function App() {
   }, [data, S, A, ti, ev, slot, isBase, tramoEnlace, linkR]);
 
   if (err) return <div className="error">{err}</div>;
+  const selector = index && (
+    <label className="field">Nudo
+      <select value={nudoId || ''} onChange={e => setNudoId(e.target.value)}>
+        {index.nudos.map(n => <option key={n.id} value={n.id}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{n.nombre}</option>)}
+        <option value={EXPLORAR}>Explorar Santiago · cualquier cruce</option>
+      </select>
+    </label>
+  );
+  const explorarPanel = (
+    <Explorar circulo={circulo} setRadio={r => setCirculo(x => ({ ...x, r }))} onGenerar={generar} cargando={cargando}
+      error={errExp} res={resExp} presets={presets} onPreset={elegirPreset} />
+  );
   if (!mapStyle) return <div className="loading"><Logo size={40} /><span>Cargando gemelo…</span></div>;
 
   const k = S?.kpi || {}, ka = A?.kpi || {};
@@ -467,11 +538,24 @@ export default function App() {
         onStyleData={e => e.target.isStyleLoaded() && addBuildings(e.target)}
         onMove={onMove}
         onMoveEnd={onMoveEnd}
+        onClick={onMapClick}
+        cursor={explorar ? 'crosshair' : undefined}
       >
         <NavigationControl position="bottom-right" visualizePitch />
         <DeckOverlay layers={layers} getTooltip={getTooltip} />
       </Map>
 
+      {explorar && !data && (
+        <aside className="panel">
+          <header className="brand">
+            <Logo size={34} />
+            <div><h1>CeroTaco</h1><div className="slogan">Cero taco trasladado</div></div>
+            <ModeBadge tipo="sim" />
+          </header>
+          {selector}
+          {explorarPanel}
+        </aside>
+      )}
       {data && S && (<>
         <aside className="panel">
           <header className="brand">
@@ -483,11 +567,8 @@ export default function App() {
             <ModeBadge tipo="sim" />
           </header>
 
-          <label className="field">Nudo
-            <select value={nudoId} onChange={e => setNudoId(e.target.value)}>
-              {index.nudos.map(n => <option key={n.id} value={n.id}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{n.nombre}</option>)}
-            </select>
-          </label>
+          {selector}
+          {explorar && explorarPanel}
           <div className="seg ventana" role="tablist" aria-label="Ventana simulada">
             <button className={data.ventana !== 'dia' ? 'on' : ''} onClick={() => setVentana('am')}>Punta AM <small>06:30–09:30</small></button>
             <button className={data.ventana === 'dia' ? 'on' : ''} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
@@ -595,9 +676,9 @@ export default function App() {
             <div className="kpi-note">% de la velocidad libre. Error medio {fmt(mae * 100)} pts. Dif. &gt; 25 pts en rojo: el gemelo no reproduce lo medido en ese enlace (ver resultados/qc_oscar/calibracion.md).</div>
           </>)}
 
-          <a className="evid" href={evidenciaHref(nudoId)}>
+          {!explorar && <a className="evid" href={evidenciaHref(nudoId)}>
             <ModeBadge tipo="real" small /> <span>Abrir evidencia histórica completa · semana 5–11 oct 2026</span><b>→</b>
-          </a>
+          </a>}
           <div className="warn">
             Supuestos: demandas, giros y capacidades no calibrados con conteos; ver SUPUESTOS.md.
             {mapStyle === BLANK_STYLE ? ' Mapa base no disponible (sin conexión).' : ''}

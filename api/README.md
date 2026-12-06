@@ -1,0 +1,20 @@
+# API Explorar Santiago
+
+Contratos: `CONTRATO.md`. Flujo en `pipeline.py`; servidor FastAPI en `index.py`.
+
+```bash
+pip install -r requirements.txt uvicorn
+uvicorn api.index:app --reload --port 8000        # http://localhost:8000/docs
+curl -X POST localhost:8000/api/analizar -H 'Content-Type: application/json' \
+     -d '{"lon": -70.5675, "lat": -33.4086, "radio_m": 300}'
+```
+
+Sin `gemelo/red_osm.py` (E1) o `gemelo/autoconfig.py` (E2) responde `estado: "demo"` con la red de
+ejemplo (`tests/datos/red_ejemplo.json`) y el día de Kennedy precalculado. Sin claves de IA, la ficha usa
+la plantilla (`generado_por: "plantilla"`).
+
+## Vercel (Hobby, gratis)
+1. Importar el repo en vercel.com (Framework: Other). `vercel.json` ya define build del visor,
+   salida `visor/dist` y la función `api/index.py` (300 s).
+2. Settings > Environment Variables: `GEMINI_API_KEY`, `GROQ_API_KEY` (opcional `VITE_CARTO_KEY`).
+3. Deploy. Probar `https://<proyecto>.vercel.app/api/salud`.

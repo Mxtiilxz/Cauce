@@ -19,8 +19,8 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 |---|---|---|---|---|
 | E1 | P1 | Red OSM de Santiago en teselas + `gemelo/red_osm.py` (contrato 1); validar cifras del catálogo | Oscar (`oscar/red-santiago`) | pendiente |
 | E2 | P1 | `gemelo/autoconfig.py`: red -> cfg CTM + spec 24 h + escenarios del catálogo (contrato 2) | Benjamín (`benjamin/autoconfig`) | hecha (Benjamín) con red y catálogo de ejemplo (`tests/datos/`); revisar al integrar E1 y E3 |
-| E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | en curso |
-| E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso |
+| E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | hecha (Matii): ficha con cifras solo del catálogo; IA solo redacta, si inventa cifras se usa plantilla |
+| E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso (Matii): API, Vercel y visor listos en modo demo; falta integrar E1 y los precalculados (`scripts/precalcular_explorar.py`) |
 
 ## Dueños por área
 
