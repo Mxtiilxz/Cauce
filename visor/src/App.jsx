@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import Map, { useControl, NavigationControl } from 'react-map-gl/maplibre';
 import { MapboxOverlay } from '@deck.gl/mapbox';
 import { PathLayer, ColumnLayer, TextLayer, SolidPolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
-import { TripsLayer } from '@deck.gl/geo-layers';
 import { ratio, ratioColor, deltaColor, clase, CLASES, DELTA, SIN_DATO, rgb } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
 import Sparkline from './Sparkline.jsx';
@@ -44,14 +43,24 @@ function addBuildings(map) {
     if (!style || map.getLayer('edificios-3d')) return;
     const src = Object.entries(style.sources).find(([, s]) => s.type === 'vector');
     if (!src) return;
-    style.layers.filter(l => l['source-layer'] === 'building' && l.type === 'fill').forEach(l => map.setLayoutProperty(l.id, 'visibility', 'none'));
+    // mapa base con siluetas: calles en gris medio, manzanas y edificios con contorno; textos discretos
+    style.layers.forEach(l => {
+      try {
+        const sl = l['source-layer'];
+        if (l.type === 'line' && sl === 'transportation') { map.setPaintProperty(l.id, 'line-color', '#3a4452'); map.setPaintProperty(l.id, 'line-opacity', 0.95); }
+        if (l.type === 'fill' && sl === 'building') { map.setPaintProperty(l.id, 'fill-color', '#1b222c'); map.setPaintProperty(l.id, 'fill-outline-color', '#38424f'); map.setLayerZoomRange(l.id, 13, 15.2); }
+        if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#0d1116');
+        if (l.type === 'symbol') map.setPaintProperty(l.id, 'text-opacity', 0.6);
+      } catch (e) { /* capa sin esa propiedad */ }
+    });
     map.addLayer({
-      id: 'edificios-3d', type: 'fill-extrusion', source: src[0], 'source-layer': 'building', minzoom: 14.5,
+      id: 'edificios-3d', type: 'fill-extrusion', source: src[0], 'source-layer': 'building', minzoom: 15,
       paint: {
-        'fill-extrusion-color': '#252c36',
+        'fill-extrusion-color': '#2b3441',
+        'fill-extrusion-vertical-gradient': true,
         'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
-        'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.5, 0.7],
+        'fill-extrusion-opacity': 0.88,
       },
     });
   } catch (e) { console.warn('edificios 3D no disponibles', e); }
@@ -111,6 +120,7 @@ export default function App() {
   const [microVis, setMicroVis] = useState(true);
   const [fcd, setFcd] = useState(null);
   const [err, setErr] = useState(null);
+  const [cam, setCam] = useState({ z: 14.6, p: 0 });
   const mapRef = useRef(null);
   const mapStyle = useMapStyle();
 
@@ -145,9 +155,12 @@ export default function App() {
     if (!play || !data) return;
     const tEnd = data.t_min[data.t_min.length - 1] * 60;
     let raf, last = performance.now();
+    const paso = 1000 / (speed <= 30 ? 24 : 12); // micro (10x/30x) más fluido; macro basta con 12 cuadros/s
     const tick = now => {
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      setTSec(t => (t + dt * speed > tEnd ? 0 : t + dt * speed));
+      if (now - last >= paso) {
+        const dt = Math.min(0.25, (now - last) / 1000); last = now;
+        setTSec(t => (t + dt * speed > tEnd ? 0 : t + dt * speed));
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -163,6 +176,10 @@ export default function App() {
   const fr = useMemo(() => fcdRange(fcd), [fcd]);
   const slot = data ? Math.min(95, Math.floor((data.hora_inicio * 60 + tSec / 60) / 15)) : 0;
 
+  const onMove = useCallback(e => {
+    const z = Math.round(e.viewState.zoom * 4) / 4, p = e.viewState.pitch > 25 ? 1 : 0;
+    setCam(c => (c.z === z && c.p === p ? c : { z, p }));
+  }, []);
   const onMoveEnd = useCallback(e => {
     if (!auto3d) return;
     const m = e.target, z = m.getZoom(), p = m.getPitch();
@@ -216,54 +233,84 @@ export default function App() {
     return ratioColor(ratio(k, d.e.kc, d.e.kj));
   }, [S, A, ti, modoEf]);
 
+  const autos = useMemo(() => {
+    if (!fcd || !microOn || cam.z < 14.75) return [];
+    const cajas = cam.p && cam.z >= 16;
+    const out = [], lat0 = vista(data)[1], mo = 111320 * Math.cos((lat0 * Math.PI) / 180);
+    for (const v of fcd) {
+      const ts = v.timestamps;
+      if (tSec < ts[0] || tSec > ts[ts.length - 1]) continue;
+      let lo = 0, hi = ts.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= tSec) lo = m; else hi = m; }
+      const a = v.path[lo], b = v.path[Math.min(hi, v.path.length - 1)], dt = ts[hi] - ts[lo] || 1;
+      const f = Math.min(1, Math.max(0, (tSec - ts[lo]) / dt));
+      const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      const dx = (b[0] - a[0]) * mo, dy = (b[1] - a[1]) * 111320, dist = Math.hypot(dx, dy);
+      const kmh = (dist / dt) * 3.6;
+      const color = v.tipo === 'peaton' ? [255, 255, 255, 230] : kmh >= 30 ? [150, 230, 180, 255] : kmh >= 15 ? [242, 201, 76, 255] : kmh >= 5 ? [242, 140, 64, 255] : [235, 72, 72, 255];
+      const ux = dist > 0.1 ? dx / dist : 1, uy = dist > 0.1 ? dy / dist : 0;
+      const L2 = v.tipo === 'bus' ? 6 : 2.3, W2 = v.tipo === 'bus' ? 1.3 : 0.95;
+      const c = (sl, sw) => [p[0] + (ux * sl - uy * sw) / mo, p[1] + (uy * sl + ux * sw) / 111320];
+      out.push({ p, tipo: v.tipo, kmh, color, poly: cajas && v.tipo !== 'peaton' ? [c(L2, W2), c(L2, -W2), c(-L2, -W2), c(-L2, W2)] : null });
+    }
+    return out;
+  }, [fcd, microOn, tSec, data, cam]);
+
   const muroH = useCallback(d => {
     const k = S.dens[d.e.id][ti][d.c];
-    if (modoEf === 'delta') return (Math.abs(k - A.dens[d.e.id][ti][d.c]) / d.e.kj) * 60;
-    return Math.min(1, Math.max(0, k - d.e.kc) / (d.e.kj - d.e.kc)) * 60;
+    if (modoEf === 'delta') return (Math.abs(k - A.dens[d.e.id][ti][d.c]) / d.e.kj) * 45;
+    return Math.min(1, Math.max(0, k - d.e.kc) / (d.e.kj - d.e.kc)) * 45;
   }, [S, A, ti, modoEf]);
 
   const layers = useMemo(() => {
     if (!data || !S) return [];
     const L = [];
-    // tramos reales OSM (lazos y ramales de la mariposa): contexto siempre visible
+    // tramos reales OSM: en "Dato real" todos (incluye lazos); en simulación solo los que el gemelo modela (lazos/ramales mapeados)
     if (ev) {
+      const tr = modoEf === 'real' ? ev.tramos : ev.tramos.filter(t => tramoEnlace[t.id]);
       L.push(new PathLayer({
-        id: 'real', data: ev.tramos, getPath: t => t.path, widthUnits: 'pixels', capRounded: true, jointRounded: true, pickable: true,
-        getWidth: t => (modoEf === 'real' ? (t.tipo.startsWith('motorway') && !t.tipo.endsWith('link') ? 6 : 4.5) : 3.5),
+        id: 'real-halo', data: tr, getPath: t => t.path, widthUnits: 'pixels', getWidth: 11, capRounded: true, jointRounded: true,
+        getColor: modoEf === 'real' ? [56, 189, 248, 45] : [110, 122, 138, 70], updateTriggers: { getColor: [modoEf] }, parameters: FLAT,
+      }));
+      L.push(new PathLayer({
+        id: 'real', data: tr, getPath: t => t.path, widthUnits: 'pixels', capRounded: true, jointRounded: true, pickable: true,
+        getWidth: t => (t.tipo.startsWith('motorway') && !t.tipo.endsWith('link') ? 6 : 5),
         getColor: t => {
-          if (modoEf === 'real') return ratioColor(t.r?.[slot], 245);
+          if (modoEf === 'real') return ratioColor(t.r?.[slot], 250);
           const lid = tramoEnlace[t.id];
-          if (!lid) return [...SIN_DATO, 130];
           if (modoEf === 'delta') return deltaColor(linkR(S, lid) - linkR(A, lid));
-          return ratioColor(linkR(S, lid), 220);
+          return ratioColor(linkR(S, lid), 240);
         },
-        updateTriggers: { getColor: [modoEf, slot, esc, ti, data.id], getWidth: [modoEf] },
+        updateTriggers: { getColor: [modoEf, slot, esc, ti, data.id] },
         parameters: FLAT,
       }));
     }
     L.push(new PathLayer({
-      id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'meters',
-      getWidth: e => e.pistas * 3.5 + 22, getColor: [235, 72, 72, 150], widthMinPixels: 10, capRounded: true, jointRounded: true,
-      parameters: FLAT,
-    }));
-    L.push(new PathLayer({
-      id: 'casing', data: data.enlaces, getPath: e => e.path, widthUnits: 'meters',
-      getWidth: e => e.pistas * 3.5 + 5, getColor: e => (e.aledana ? [225, 228, 235, 150] : [8, 10, 14, 220]),
-      capRounded: true, jointRounded: true, widthMinPixels: 4, parameters: FLAT,
+      id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'pixels',
+      getWidth: 22, getColor: [235, 72, 72, 120], capRounded: true, jointRounded: true, parameters: FLAT,
     }));
     if (modoEf !== 'real') {
+      // calles modeladas: halo claro uniforme + borde oscuro, para que se lean sobre el mapa base atenuado
       L.push(new PathLayer({
-        id: 'celdas', data: cells, getPath: d => d.path, widthUnits: 'meters', widthMinPixels: 3,
-        getWidth: d => d.e.pistas * 3.5, pickable: true, autoHighlight: true, highlightColor: [255, 255, 255, 90],
-        getColor: cellColor, opacity: microOn ? 0.4 : 1, parameters: FLAT,
+        id: 'halo', data: data.enlaces, getPath: e => e.path, widthUnits: 'pixels', getWidth: e => (e.pistas > 1 ? 14 : 11),
+        getColor: e => (e.aledana ? [150, 162, 178, 110] : [110, 122, 138, 90]), capRounded: true, jointRounded: true, parameters: FLAT,
+      }));
+      L.push(new PathLayer({
+        id: 'casing', data: data.enlaces, getPath: e => e.path, widthUnits: 'pixels', getWidth: e => (e.pistas > 1 ? 10 : 7.5),
+        getColor: [24, 29, 37, 255], capRounded: true, jointRounded: true, parameters: FLAT,
+      }));
+      L.push(new PathLayer({
+        id: 'celdas', data: cells, getPath: d => d.path, widthUnits: 'pixels',
+        getWidth: d => (d.e.pistas > 1 ? 7 : 5), pickable: true, autoHighlight: true, highlightColor: [255, 255, 255, 90],
+        getColor: cellColor, opacity: microOn ? 0.55 : 1, parameters: FLAT,
         updateTriggers: { getColor: [esc, ti, data.id, modoEf] },
       }));
       // muro del taco: altura proporcional a la densidad (o a su cambio en Δ), solo donde hay acumulación
-      const muros = cells.filter(d => muroH(d) > 1);
-      L.push(new SolidPolygonLayer({
+      const muros = cam.p ? cells.filter(d => muroH(d) > 1) : [];
+      if (muros.length) L.push(new SolidPolygonLayer({
         id: 'muros', data: muros, getPolygon: d => d.poly, extruded: true, pickable: true,
-        getElevation: muroH, getFillColor: d => { const c = cellColor(d); return [c[0], c[1], c[2], 230]; },
-        opacity: microOn ? 0.35 : 0.95, material: { ambient: 0.55, diffuse: 0.6, shininess: 12 },
+        getElevation: muroH, getFillColor: d => { const c = cellColor(d); return [c[0], c[1], c[2], 235]; },
+        opacity: microOn ? 0.4 : 0.95, material: { ambient: 0.55, diffuse: 0.6, shininess: 12 },
         updateTriggers: { getFillColor: [esc, ti, data.id, modoEf], getElevation: [esc, ti, data.id, modoEf] },
       }));
     }
@@ -284,24 +331,43 @@ export default function App() {
       if (microZona) {
         L.push(new ScatterplotLayer({
           id: 'zona-micro', data: [microZona], getPosition: z => z.c, getRadius: z => z.r, radiusUnits: 'meters',
-          stroked: true, filled: true, getFillColor: [167, 139, 250, microOn ? 18 : 8], getLineColor: [167, 139, 250, microOn ? 200 : 90],
+          stroked: true, filled: true, getFillColor: [167, 139, 250, microOn ? 14 : 6], getLineColor: [167, 139, 250, microOn ? 200 : 90],
           lineWidthMinPixels: 1.5, parameters: FLAT,
         }));
         L.push(new TextLayer({
-          id: 'zona-micro-txt', data: [microZona], getPosition: z => [z.c[0], z.c[1] + z.r / 111320], getText: () => 'MICRO · SUMO (vehículo a vehículo)', characterSet: 'auto',
-          getSize: 11, getColor: [196, 181, 253], getPixelOffset: [0, -10], fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600,
+          id: 'zona-micro-txt', data: [microZona], getPosition: z => [z.c[0], z.c[1] - z.r / 111320], getText: () => 'ZONA MICRO · SUMO: cada punto es un auto simulado', characterSet: 'auto',
+          getSize: 11.5, getColor: [196, 181, 253], getPixelOffset: [0, 14], fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600,
           outlineWidth: 3, outlineColor: [11, 15, 20], fontSettings: { sdf: true }, parameters: FLAT,
         }));
       }
-      L.push(new TripsLayer({
-        id: 'sumo-fcd', data: fcd, getPath: d => d.path, getTimestamps: d => d.timestamps,
-        getColor: d => TRIP_COLOR[d.tipo] || TRIP_COLOR.auto, getWidth: d => (d.tipo === 'peaton' ? 1 : 2.2),
-        widthUnits: 'meters', widthMinPixels: 3, trailLength: 25, currentTime: tSec, fadeTrail: true, capRounded: true,
-        parameters: FLAT,
+      if (microOn && autos.length) {
+        // autos SUMO como objetos: caja extruida orientada según su rumbo, color = velocidad
+        if (cam.p && cam.z >= 16) L.push(new SolidPolygonLayer({
+          id: 'autos', data: autos.filter(v => v.poly), getPolygon: v => v.poly, extruded: true,
+          getElevation: v => (v.tipo === 'bus' ? 3.2 : 1.6), getFillColor: v => v.color, pickable: true,
+          material: { ambient: 0.7, diffuse: 0.5 }, updateTriggers: { getPolygon: [tSec], getFillColor: [tSec] },
+        }));
+        else L.push(new ScatterplotLayer({
+          id: 'autos-punto', data: autos, getPosition: v => v.p, getRadius: v => (v.tipo === 'peaton' ? 0.6 : 2.4), radiusUnits: 'meters',
+          radiusMinPixels: 2, radiusMaxPixels: 4, getFillColor: v => (v.tipo === 'peaton' ? [255, 255, 255, 220] : v.color),
+          updateTriggers: { getPosition: [tSec], getFillColor: [tSec] }, parameters: FLAT,
+        }));
+      }
+    }
+    if (!isBase && S.medidas_geo) {
+      const pins = S.medidas_geo.flatMap((m, i) => m.pos.map(p => ({ p, n: i + 1, m })));
+      L.push(new ScatterplotLayer({
+        id: 'medidas', data: pins, getPosition: d => [...d.p, 6], getRadius: 12, radiusUnits: 'pixels', stroked: true,
+        getFillColor: [198, 244, 50, 255], getLineColor: [11, 15, 20, 255], lineWidthUnits: 'pixels', getLineWidth: 2.5,
+        pickable: true, parameters: { depthCompare: 'always' },
+      }));
+      L.push(new TextLayer({
+        id: 'medidas-n', data: pins, getPosition: d => [...d.p, 6], getText: d => String(d.n), getSize: 13, fontWeight: 800,
+        getColor: [11, 15, 20], fontFamily: 'Inter, system-ui, sans-serif', parameters: { depthCompare: 'always' },
       }));
     }
     return L;
-  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, muroH]);
+  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, muroH, autos, isBase, cam]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;
@@ -328,6 +394,13 @@ export default function App() {
         className: 'tip',
       };
     }
+    if (layer.id === 'medidas') {
+      const m = object.m;
+      return { html: `<div class="tt-tag sim">MEDIDA ${object.n} · ${S.etiqueta}</div><b>${m.nombre}</b><br/>${m.descripcion}${m.permisos?.length ? `<br/><span style="color:#8a97a6">Permisos: ${m.permisos.join('; ')}</span>` : ''}`, className: 'tip' };
+    }
+    if (layer.id === 'autos') {
+      return { html: `<div class="tt-tag sim">MICRO · SUMO</div>${object.tipo === 'bus' ? 'Bus' : 'Auto'} a ${fmt(object.kmh)} km/h`, className: 'tip' };
+    }
     if (layer.id === 'cola-origen') {
       return { html: `<b>${object.nombre}</b><br/>Vehículos esperando para entrar: ${fmt(S.cola_origen[object.id][ti])}`, className: 'tip' };
     }
@@ -339,6 +412,11 @@ export default function App() {
 
   const k = S?.kpi || {}, ka = A?.kpi || {};
   const sys = s => s.serie.en_red.map((v, i) => v + s.serie.en_origen[i]);
+  const ver3d = () => {
+    setAuto3d(true);
+    mapRef.current?.flyTo({ center: microZona?.c || vista(data), zoom: 16.6, pitch: 62, bearing: (data.rot_deg || 0) - 35, duration: 1600, offset: [200, 40] });
+  };
+  const focusMedida = m => m.pos[0] && mapRef.current?.flyTo({ center: m.pos[0], zoom: 16.8, pitch: 50, duration: 1000, offset: [200, 0] });
   const verMicro = () => {
     if (!fr) return;
     setMicroVis(true); setTSec(fr[0]); setSpeed(10); setPlay(true);
@@ -360,6 +438,7 @@ export default function App() {
         maxPitch={65}
         onLoad={e => { window.__map = e.target; addBuildings(e.target); }}
         onStyleData={e => e.target.isStyleLoaded() && addBuildings(e.target)}
+        onMove={onMove}
         onMoveEnd={onMoveEnd}
       >
         <NavigationControl position="bottom-right" visualizePitch />
@@ -400,6 +479,21 @@ export default function App() {
                 </button>
               );
             })}
+          </div>
+
+          <div className={`prop ${isBase ? 'prop-base' : ''}`}>
+            <div className="prop-head">{isBase ? 'Situación actual' : 'Qué cambia en este escenario'}</div>
+            {isBase ? <div className="prop-msg">Sin medidas: así opera hoy el nudo con la demanda de punta AM. Es la base contra la que se compara cada propuesta.</div> : (
+              <ol className="prop-list">
+                {(S.medidas_geo || []).map((m, i) => (
+                  <li key={m.id} onClick={() => focusMedida(m)} title={m.descripcion}>
+                    <span className="pin">{i + 1}</span>
+                    <span><b>{m.nombre}</b><small>{m.descripcion}</small></span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {!isBase && <div className="prop-note">Los números están marcados en el mapa. Misma demanda que el actual.</div>}
           </div>
 
           <NoTraslado S={S} isBase={isBase} tol={data.prueba_tol} onFocus={focusTramo} />
@@ -463,7 +557,8 @@ export default function App() {
           <div className="seg">
             <button className={microVis && fcd ? 'on micro' : ''} disabled={!fcd} onClick={() => (microVis && microOn ? setMicroVis(false) : verMicro())}
               title={fcd ? 'Trayectorias SUMO vehículo a vehículo' : 'Sin trayectorias SUMO para este escenario'}>Micro SUMO</button>
-            <button className={auto3d ? 'on' : ''} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa y levanta edificios y densidad al acercar">3D auto</button>
+            <button onClick={ver3d} title="Acerca la cámara al nudo en 3D: edificios, muro del taco y autos">Ver nudo en 3D</button>
+            <button className={auto3d ? 'on' : ''} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa al acercar y lo aplana al alejar">3D auto</button>
           </div>
         </div>
 
@@ -497,10 +592,12 @@ export default function App() {
             <div className="lg-note">{modoEf === 'real' ? 'Mapbox, promedio lun–vie 5–9 oct 2026, franja de 15 min' : 'Altura 3D = densidad (muro del taco) · mismos cortes que el dato real'}</div>
           </>)}
           <div className="lg-row lg-extra">
+            {modoEf !== 'real' && <span><i className="mod" />Calle modelada (halo claro = calle vecina vigilada)</span>}
+            {!isBase && <span><i className="pinl">1</i>Medida de la propuesta</span>}
             <span><i className="tras" />Traslada taco</span>
-            <span><i className="ale" />Calle vecina</span>
-            {fcd && <span><i className="mic" />Micro SUMO</span>}
-            {ev && modoEf !== 'real' && <span><i style={{ background: rgb(SIN_DATO) }} />Trazado real sin modelo</span>}
+            {fcd && <span><i className="mic" />Zona micro SUMO</span>}
+            {microOn && <span><i style={{ background: 'rgb(150,230,180)' }} />Auto ≥30 km/h</span>}
+            {microOn && <span><i style={{ background: rgb([235, 72, 72]) }} />Auto detenido</span>}
           </div>
         </div>
       </>)}

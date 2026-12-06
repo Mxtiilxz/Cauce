@@ -1,8 +1,8 @@
 // Sistema visual CeroTaco compartido por el gemelo (simulación) y el visor de evidencia (dato real).
 // Escala de congestión única: razón velocidad / velocidad libre, mismos cortes que evidence/viewer (0,8 / 0,6 / 0,4).
-// "Fluido" es neutro (pizarra) para que lo que destaque sea la congestión, no el verde.
+// "Fluido" es verde: funcionamiento deseado. El gris queda solo para calles sin modelo / sin dato.
 export const CLASES = [
-  { min: 0.8, l: 'Fluido', d: '≥ 80 % vel. libre', c: [92, 110, 128] },
+  { min: 0.8, l: 'Fluido', d: '≥ 80 % vel. libre', c: [46, 170, 110] },
   { min: 0.6, l: 'Moderado', d: '60–80 %', c: [242, 201, 76] },
   { min: 0.4, l: 'Lento', d: '40–60 %', c: [242, 140, 64] },
   { min: -1, l: 'Congestionado', d: '< 40 %', c: [235, 72, 72] },
