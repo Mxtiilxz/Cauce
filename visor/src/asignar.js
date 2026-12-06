@@ -58,3 +58,33 @@ export function asignarTramos(ev, enlaces) {
   }
   return out;
 }
+
+// distancia media (m) de los puntos de un tramo al trazado de un enlace: ~0 si el tramo es el mismo trazado
+export function distMedia(path, epath) {
+  const mx = 111320 * Math.cos((path[0][1] * Math.PI) / 180);
+  let s = 0;
+  for (const p of path) {
+    let d = Infinity;
+    for (let j = 0; j < epath.length - 1; j++) d = Math.min(d, segInfo(p, epath[j], epath[j + 1], mx).d);
+    s += d;
+  }
+  return s / path.length;
+}
+
+// Autos en todos los tramos coloreados: cada tramo real que no coincide con el trazado de su enlace (lazos,
+// retornos, salidas) se vuelve un "enlace" de una pista con la densidad media del enlace del que hereda.
+export function tramosComoEnlaces(ev, data, asig) {
+  if (!ev || !data) return null;
+  const enlaces = [];
+  for (const t of ev.tramos) {
+    const a = asig[t.id], e = a && data.enlaces.find(x => x.id === a.lid);
+    if (!e || t.path.length < 2 || distMedia(t.path, e.path) < 12) continue;
+    enlaces.push({ id: `t_${t.id}`, lid: e.id, vel_kmh: e.vel_kmh, kc: e.kc, kj: e.kj, pistas: 1, celdas: [t.path] });
+  }
+  return { centro: data.centro, t_min: data.t_min, enlaces };
+}
+export function densTramos(red, S) {
+  const dens = {};
+  for (const e of red.enlaces) dens[e.id] = S.dens[e.lid].map(f => [f.reduce((a, b) => a + b, 0) / f.length]);
+  return { dens };
+}
