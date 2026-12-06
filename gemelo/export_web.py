@@ -220,6 +220,9 @@ def export(cfg_path, out_dir, geo_path=None):
         "t_min": [round(t, 2) for t in runs[names[0]]["ts"]["t_min"]],
         "geometria_aproximada": not all(e["id"] in trazados for e in enlaces),
         "enlaces": enlaces, "origenes": origenes, "escenarios": escenarios,
+        # criterio de la prueba de no traslado (mismo que report.displacement_test)
+        "prueba_tol": {"tolerancia_rel": 0.05, "tolerancia_vehh": 5.0, "tolerancia_fila_m": 50.0,
+                       **cfg.get("prueba_desplazamiento", {})},
         # trayectorias SUMO: {escenario: "fcd_<nudo>_<escenario>.min.json"} (reducidas para web)
         "fcd": prepare_fcd(out_dir, key),
     }

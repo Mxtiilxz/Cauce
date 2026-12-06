@@ -9,7 +9,7 @@ Vista lejana 2D con corredores coloreados por densidad por celda; al acercar (zo
 python -m gemelo.export_web configs/vespucio_norte_ruta5.yaml configs/kennedy_manquehue.yaml --out visor/public/data
 # 2. visor
 cd visor && npm install && npm run dev        # desarrollo
-npm run build                                 # sitio estático en dist/ (publicable en GitHub Pages, Netlify, S3)
+npm run build                                 # sitio estático en dist/ (GitHub Pages: .github/workflows/pages.yml)
 # Docker (desde la raíz del repo)
 docker build -f visor/Dockerfile -t gemelo-visor . && docker run -p 8080:80 gemelo-visor
 ```
