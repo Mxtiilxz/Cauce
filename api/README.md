@@ -15,6 +15,6 @@ la plantilla (`generado_por: "plantilla"`).
 
 ## Vercel (Hobby, gratis)
 1. Importar el repo en vercel.com. Vercel detecta FastAPI (`pyproject.toml` apunta a `servidor.index:app`);
-   `vercel.json` compila el visor y lo copia a `public/` (CDN en `/`). El código Python va en `servidor/`, no en `api/`: Vercel trata `api/` como funciones sueltas y la app no recibía `/api/*`.
+   `vercel.json` compila el visor en `visor/dist`; `servidor/index.py` lo sirve con `app.frontend("/", directory="visor/dist")` y Vercel lo sube a la CDN (`[tool.vercel.fastapi.static]` en `pyproject.toml`). El código Python va en `servidor/`, no en `api/`: Vercel trata `api/` como funciones sueltas y la app no recibía `/api/*`.
 2. Settings > Environment Variables: `GEMINI_API_KEY`, `GROQ_API_KEY` (opcional `VITE_CARTO_KEY`).
 3. Deploy. Probar `https://<proyecto>.vercel.app/api/salud`.
