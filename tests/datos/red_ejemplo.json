@@ -1,0 +1,261 @@
+{
+ "centro": [
+  -70.5675,
+  -33.4086
+ ],
+ "radio_m": 300,
+ "tipo_nudo": "cruce_semaforizado",
+ "nodo_central": "T1",
+ "enlaces": [
+  {
+   "id": "E_in",
+   "brazo": "E",
+   "sentido": "entra",
+   "nombre": "Av. Apoquindo",
+   "clase": "primary",
+   "largo_m": 300,
+   "pistas": 3,
+   "vel_kmh": 50,
+   "principal": true,
+   "coords": [
+    [
+     -70.5642716,
+     -33.4086
+    ],
+    [
+     -70.5675,
+     -33.4086
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "E_out",
+   "brazo": "E",
+   "sentido": "sale",
+   "nombre": "Av. Apoquindo",
+   "clase": "primary",
+   "largo_m": 300,
+   "pistas": 3,
+   "vel_kmh": 50,
+   "principal": true,
+   "coords": [
+    [
+     -70.5675,
+     -33.4086
+    ],
+    [
+     -70.5642716,
+     -33.4086
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "O_in",
+   "brazo": "O",
+   "sentido": "entra",
+   "nombre": "Av. Apoquindo",
+   "clase": "primary",
+   "largo_m": 300,
+   "pistas": 3,
+   "vel_kmh": 50,
+   "principal": true,
+   "coords": [
+    [
+     -70.5707284,
+     -33.4086
+    ],
+    [
+     -70.5675,
+     -33.4086
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "O_out",
+   "brazo": "O",
+   "sentido": "sale",
+   "nombre": "Av. Apoquindo",
+   "clase": "primary",
+   "largo_m": 300,
+   "pistas": 3,
+   "vel_kmh": 50,
+   "principal": true,
+   "coords": [
+    [
+     -70.5675,
+     -33.4086
+    ],
+    [
+     -70.5707284,
+     -33.4086
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "N_in",
+   "brazo": "N",
+   "sentido": "entra",
+   "nombre": "Av. Manquehue Sur",
+   "clase": "secondary",
+   "largo_m": 300,
+   "pistas": 2,
+   "vel_kmh": 50,
+   "principal": false,
+   "coords": [
+    [
+     -70.5675,
+     -33.4059051
+    ],
+    [
+     -70.5675,
+     -33.4086
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "N_out",
+   "brazo": "N",
+   "sentido": "sale",
+   "nombre": "Av. Manquehue Sur",
+   "clase": "secondary",
+   "largo_m": 300,
+   "pistas": 2,
+   "vel_kmh": 50,
+   "principal": false,
+   "coords": [
+    [
+     -70.5675,
+     -33.4086
+    ],
+    [
+     -70.5675,
+     -33.4059051
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "S_in",
+   "brazo": "S",
+   "sentido": "entra",
+   "nombre": "Av. Manquehue Sur",
+   "clase": "secondary",
+   "largo_m": 300,
+   "pistas": 2,
+   "vel_kmh": 50,
+   "principal": false,
+   "coords": [
+    [
+     -70.5675,
+     -33.4112949
+    ],
+    [
+     -70.5675,
+     -33.4086
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  },
+  {
+   "id": "S_out",
+   "brazo": "S",
+   "sentido": "sale",
+   "nombre": "Av. Manquehue Sur",
+   "clase": "secondary",
+   "largo_m": 300,
+   "pistas": 2,
+   "vel_kmh": 50,
+   "principal": false,
+   "coords": [
+    [
+     -70.5675,
+     -33.4086
+    ],
+    [
+     -70.5675,
+     -33.4112949
+    ]
+   ],
+   "osm_ways": [],
+   "fuente": {
+    "pistas": "clase",
+    "vel_kmh": "clase"
+   }
+  }
+ ],
+ "nodos": [
+  {
+   "id": "T1",
+   "tipo": "semaforo",
+   "coord": [
+    -70.5675,
+    -33.4086
+   ],
+   "entra": [
+    "E_in",
+    "O_in",
+    "N_in",
+    "S_in"
+   ],
+   "sale": [
+    "E_out",
+    "O_out",
+    "N_out",
+    "S_out"
+   ]
+  }
+ ],
+ "contexto": {
+  "comunas": [
+   "Las Condes"
+  ],
+  "colegios": [
+   {
+    "nombre": "Colegio de ejemplo",
+    "coord": [
+     -70.5666391,
+     -33.4072525
+    ],
+    "dist_m": 170
+   }
+  ],
+  "autopista_concesionada": null,
+  "porticos": []
+ },
+ "supuestos": [
+  "Red sintética de ejemplo para pruebas; no viene de OSM"
+ ]
+}
