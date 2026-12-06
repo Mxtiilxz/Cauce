@@ -17,8 +17,20 @@ entre uno y otro es de dónde sale cada dato, no el modelo.
 | 7. Prueba de no traslado | Misma regla: demora +5 % o 5 veh-h, o fila +50 m en calles aledañas, falla | Igual; solo se recomienda una propuesta que no traslada |
 | 8. Ficha | Costos M6, permisos y concesión en `docs/FICHA.md` | Catálogo `configs/catalogo_medidas.yaml` (cifras con fuente) redactado por IA o plantilla |
 
-Unificación en curso: el hilo de recalibración (rama `benjamin/recalibracion`) evalúa usar en Kennedy la misma
-espera de Webster que Explorar, para que ambos usen exactamente el mismo modelo.
+## Precisión frente a lo medido
+
+Detalle en `resultados/precision_modelo.md` (PR 50). Kennedy se compara con Mapbox usando la razón v / v libre por tramo:
+
+| Variante | RMSE | Sesgo |
+|---|---|---|
+| CTM sin espera de Webster | 0,287 | +0,17 |
+| CTM con espera de Webster | 0,265 | −0,01 |
+
+- La espera de Webster es lo que más acerca el modelo a lo medido en calles con semáforo, y Explorar ya la usa.
+- En Kennedy y Vespucio es opcional (`parametros.espera_semaforo`, en false) hasta que Matii decida.
+- Mover la demanda dentro de sus rangos no mejora el ajuste.
+- El límite que queda viene del diagrama triangular (no da velocidades intermedias), de la falta de conteos y de la geometría de la rotonda.
+- La recalibración no deja parámetros nuevos que Explorar deba heredar.
 
 ## Fuente de cada dato
 
