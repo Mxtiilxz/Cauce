@@ -53,6 +53,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | O4 | P1 | QC (`docs/QUALITY_CHECK.md`, foco P2, G1, V1) -> `resultados/qc_oscar.md`, incluye tabla origen-destino de punta (de paso, colegios, Apumanque) | hecha |
 | O5 | P2 | Validar geometría Kennedy x Manquehue (pistas, largos, ramales) con imagen satelital | pendiente |
 | O6 | P2 | Solicitud por Transparencia de flujos UOCT / pórticos (dejar constancia aunque no llegue a tiempo) | pendiente |
+| O7 | P1 | Validar vista "Dato real" y tabla gemelo vs real del visor (horas, tramos, cortes 80/60/40) | hecha (Oscar): evidencia bien usada (`resultados/qc_oscar/validacion_dato_real.md`). **Para Matii (visor):** la tabla sale casi toda roja porque el CTM marca 100 % sin fila; marcar rojo sólo si uno tiene taco (< 40 %) y el otro no (≥ 60 %), y usar media armónica en `linkR`. El taco fantasma en R_off/K_up se corrige en C2 |
 
 ## Comunes
 | # | P | Tarea | Responsable | Estado |
