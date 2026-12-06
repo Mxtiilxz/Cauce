@@ -66,13 +66,32 @@ def _resumen(df, base):
     return out
 
 
+def _catalogo_autoconfig(cat):
+    """configs/catalogo_medidas.yaml -> forma que lee gemelo/autoconfig.py (dict plano por medida;
+    condición de colegio como colegios: true, porque autoconfig ya filtra colegios por distancia)."""
+    out = {}
+    for mid, d in cat["medidas"].items():
+        cond = dict(d.get("condicion") or {})
+        if cond.pop("colegio_a_menos_de_m", None) is not None:
+            cond["colegios"] = True
+        out[mid] = {**d, "condicion": cond}
+    return out
+
+
+def _permisos_texto(cfg):
+    """El visor muestra permisos como lista de textos (export_web.medidas_geo)."""
+    for d in (cfg.get("medidas") or {}).values():
+        d["permisos"] = [p if isinstance(p, str) else f"{p.get('entidad')}: {p.get('tramite')}" for p in d.get("permisos") or []]
+
+
 def _simular(red, key):
     from gemelo import autoconfig, dia, export_web
     from gemelo.analista import cargar_catalogo
     from gemelo.report import displacement_test
 
-    gen = autoconfig.generar(red, cargar_catalogo())
+    gen = autoconfig.generar(red, _catalogo_autoconfig(cargar_catalogo()))
     cfg, spec = gen["cfg"], gen["spec_dia"]
+    _permisos_texto(cfg)
     c24 = dia.expandir(cfg, spec)
     runs = {n: dia.correr(c24, spec, n) for n in c24["escenarios"]}
     df = dia.resumen(c24, spec, runs)
