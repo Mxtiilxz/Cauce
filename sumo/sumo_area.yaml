@@ -14,15 +14,18 @@ kennedy_manquehue:
   # (ubicacion, volumen, horario, detencion). Reemplazar con catastro de colegios/edificios
   # (OSM amenity=school, Mineduc) y conteos en video. lane 0 = pista derecha.
   accesos:
-    colegio_mq_bajada:              # dejada de alumnos en Manquehue hacia el sur, antes del puente
-      enlace: MQS_up
-      pos_m: 350
+    # B7: "descuenta" = el acceso es parte de ese origen del CTM (no demanda extra): sus
+    # vehiculos se restan del origen en la ventana, asi SUMO y CTM tienen la misma demanda.
+    colegio_mq_bajada:              # dejada de alumnos en Manquehue al sur del enlace (colegios a < 900 m al sur, O4)
+      enlace: MQS_out               # B7: antes MQS_up (al norte); el CTM pone la zona escolar en MQS_out
+      pos_m: 300
       desde: MQS_up
       hacia: MQS_out
       veh_h: 250
-      desde_h: 7.5                  # 07:30
+      desde_h: 7.25                 # 07:15, igual que restricciones_temporales.zona_escolar del CTM
       hasta_h: 8.25                 # 08:15
       detencion_s: 40
+      descuenta: O_ESC
     colegio_mq_subida:              # dejada en Manquehue hacia el norte
       enlace: MQN_up
       pos_m: 300
@@ -32,6 +35,7 @@ kennedy_manquehue:
       desde_h: 7.5
       hasta_h: 8.25
       detencion_s: 40
+      descuenta: O_MQN
     edificios_mq_norte:             # entradas/salidas a estacionamientos de oficinas
       enlace: MQN_out
       pos_m: 250
@@ -41,6 +45,7 @@ kennedy_manquehue:
       desde_h: 7.5
       hasta_h: 9.5
       detencion_s: 8
+      descuenta: O_MQN
   # Peatones que cruzan en los semaforos de Manquehue (punta escolar). SUPUESTOS.
   peatones:
     cruce_t1_kennedy_norte:   # cruza Manquehue en el cruce norte (T1)

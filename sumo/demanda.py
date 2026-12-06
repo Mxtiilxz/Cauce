@@ -84,9 +84,27 @@ def main():
                   lcCooperative="1.0", lcSpeedGain="1.0", lcAssertive="1.0")
     total = 0
     filas = []
+    # B7: accesos que son parte de un origen del CTM (descuenta: O_x) se restan de ese origen
+    # en su ventana, para que SUMO no sume demanda que el CTM no tiene.
+    h0 = dem["hora_inicio"]
+    resta = defaultdict(float)   # (origen, bin) -> veh
+    for k, ac in (area.get("accesos") or {}).items():
+        o = ac.get("descuenta")
+        if not o:
+            continue
+        t0 = (ac["desde_h"] - h0) * 3600; t1 = (ac["hasta_h"] - h0) * 3600
+        for i in range(len(forma)):
+            solape = max(0.0, min(t1, (i + 1) * paso) - max(t0, i * paso))
+            resta[(o, i)] += ac["veh_h"] * a.escala * solape / 3600.0
     for o, od_o in cfg["origenes"].items():
-        for i, f in enumerate(forma):
+        forma_o = od_o.get("forma", forma)
+        for i, f in enumerate(forma_o):
             vol = od_o["punta_vehh"] * f * a.escala * paso / 3600.0
+            if resta.get((o, i)):
+                quita = min(vol, resta[(o, i)])
+                if quita < resta[(o, i)] - 1e-9:
+                    print(f"  AVISO: {o} bin {i} no alcanza para descontar accesos ({resta[(o, i)]:.0f} > {vol:.0f})")
+                vol -= quita
             for dest, p in od[od_o["enlace"]].items():
                 x = vol * p
                 n = int(x) + (1 if rnd.random() < x - int(x) else 0)  # redondeo estocastico
@@ -99,7 +117,6 @@ def main():
                       **{"from": fr, "to": to}, departLane="best", departSpeed="max", departPos="base")
     # Accesos locales (colegios, edificios): vehiculos que se detienen en la calzada
     # (bajada/subida de pasajeros, viraje a estacionamiento). Definidos en sumo_area.yaml.
-    h0 = dem["hora_inicio"]
     for k, ac in (area.get("accesos") or {}).items():
         if a.escenario not in ac.get("escenarios", [a.escenario]):
             continue

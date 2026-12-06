@@ -1,19 +1,19 @@
 id,nombre,tipo,grupo,aledana,demora_vehh,fila_max_m,fila_media_m
 VN_up,Vespucio Norte (Condell - Ruta 5),enlace,autopista,False,0.0,0.0,0.0
-VN_a,Vespucio Norte tras salida a Ruta 5,enlace,autopista,False,0.06700097780335959,0.0,0.0
-VN_b,Vespucio Norte tras ramal Ruta 5 Sur,enlace,autopista,False,8.084397349092695e-15,0.0,0.0
-VN_c,Vespucio Norte tras lazo Ruta 5 Norte,enlace,autopista,False,0.15727983565147347,133.33333333333334,0.5532503457814661
+VN_a,Vespucio Norte tras salida a Ruta 5,enlace,autopista,False,0.0,0.0,0.0
+VN_b,Vespucio Norte tras ramal Ruta 5 Sur,enlace,autopista,False,0.0,0.0,0.0
+VN_c,Vespucio Norte tras lazo Ruta 5 Norte,enlace,autopista,False,0.0,0.0,0.0
 VN_down,Vespucio Norte (Ruta 5 - Pedro Fontova),enlace,autopista,False,0.0,0.0,0.0
 R_off,Salida Vespucio a Ruta 5,enlace,ramal,False,0.0,0.0,0.0
-R_R5S,Ramal Ruta 5 (desde norte) a Vespucio,enlace,ramal,False,10.854698424830701,514.2857142857142,34.499110847658564
-R_R5N,Lazo Ruta 5 (desde sur) a Vespucio,enlace,ramal,False,32.83556800071627,700.0,84.95850622406638
-R_CAL,Ramal caletera a Vespucio,enlace,ramal,False,13.622530330570626,300.0,37.96680497925311
+R_R5S,Ramal Ruta 5 (desde norte) a Vespucio,enlace,ramal,False,0.0,0.0,0.0
+R_R5N,Lazo Ruta 5 (desde sur) a Vespucio,enlace,ramal,False,0.0,0.0,0.0
+R_CAL,Ramal caletera a Vespucio,enlace,ramal,False,0.0,0.0,0.0
 R5S_up,Ruta 5 Norte sentido sur,enlace,ruta5,True,0.0,0.0,0.0
 R5S_dn,Ruta 5 Norte sentido sur (al sur del enlace),enlace,ruta5,True,0.0,0.0,0.0
 R5N_up,Ruta 5 Norte sentido norte,enlace,ruta5,True,0.0,0.0,0.0
 R5N_dn,Ruta 5 Norte sentido norte (al norte del enlace),enlace,ruta5,True,0.0,0.0,0.0
 CAL_up,Caletera Vespucio,enlace,local,True,2.120246980781396,0.0,0.0
-CAL_mid,Caletera Vespucio tras cruce,enlace,local,True,0.01767849282745778,0.0,0.0
+CAL_mid,Caletera Vespucio tras cruce,enlace,local,True,0.0,0.0,0.0
 CAL_dn,Caletera Vespucio (continua),enlace,local,True,0.0,0.0,0.0
 X_up,Calle transversal (acceso),enlace,local,True,0.0,0.0,0.0
 X_dn,Calle transversal (salida),enlace,local,True,-2.021099337273174e-15,0.0,0.0

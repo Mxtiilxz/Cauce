@@ -48,12 +48,14 @@ Kennedy x Manquehue, demora total punta AM (veh-h), determinista:
 | Escenario | veh-h | Demora Manquehue | ¿Traslada taco? |
 |---|---|---|---|
 | Actual | 522 | 70 | - |
-| Solo semáforos adaptativos + metering | 461 | 110 | Sí (a Manquehue) |
-| Propuesta, misma demanda | 333 (-36 %) | 0 | No |
-| Propuesta + entrada escolar escalonada | 317 | 0 | No |
+| Solo semáforos adaptativos + metering | 316 | 78 | Sí (a Manquehue) |
+| Propuesta, misma demanda | 68 (-87 %) | 0 | No |
+| Propuesta + entrada escolar escalonada | 58 | 0 | No |
+
+B7 (6 dic): el ensanche de la salida ahora cuenta como 2ª pista en densidad, descarga y max-pressure; por eso la propuesta baja de 333 a 68. Es el caso base del YAML (salida 20 %); con el mejor ajuste O3 (salida 10 %) la ganancia es mucho menor (ver `resultados/robustez.md`).
 
 Propuesta: max-pressure en ambos cruces con peso 2,5 a calles vecinas, metering en entrada a Kennedy, salida Kennedy->Manquehue a 2 pistas, bahía de detención escolar 07:15-08:15. Se mantiene en las 10 réplicas Monte Carlo.
-Vespucio (referencia): actual 989, solo incentivo 492, integral (+berma en punta) 60. Detalle en `docs/MODELO.md`.
+Vespucio (referencia): actual 989, solo incentivo 492, integral (+berma en punta) 2. Detalle en `docs/MODELO.md`.
 
 ## Supuestos y datos faltantes
 Ver `SUPUESTOS.md` antes de presentar cifras. Lo crítico:

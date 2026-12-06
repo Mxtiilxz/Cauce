@@ -1,0 +1,23 @@
+{
+ "completados_fin_punta": 18054,
+ "completados_total": 19715,
+ "pendientes_fin_punta": 2076,
+ "pendientes_fin_simulacion": 422,
+ "insertados": 19934,
+ "cargados": 20130,
+ "demora_media_s": 264.2,
+ "espera_insercion_media_s": 528.1,
+ "peatones": 1000,
+ "demora_media_peaton_s": 108.7,
+ "fila_max_por_enlace_m": {
+  "K_up": 1497,
+  "MQS_up": 600,
+  "MQN_up": 599,
+  "MQS_out": 565,
+  "MQN_out": 392,
+  "R_off": 300,
+  "MQS_mid": 153,
+  "MQN_mid": 83
+ },
+ "nota": "pendientes = cargados - llegados (incluye fila virtual en origen); fila = max queueing_length por pista cada 60 s"
+}

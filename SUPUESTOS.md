@@ -18,7 +18,7 @@
 - Horario TBP en punta AM (07:00–09:00) para P8 y P11: no verificado en el díptico (sólo aparece el horario de otros pórticos).
 - Incentivo: 6 % de la demanda de punta se traslada a los hombros con 30 % de descuento en hombro y 10 % de recargo en punta. La elasticidad real debe estimarse.
 - Berma en punta: equivale a +25 % de capacidad en el tramo del cuello.
-- Punta escolar Kennedy x Manquehue: 600 veh/h de apoderados bajando por Manquehue, concentrados 07:15–08:15; detención en doble fila que quita 1 de 3 pistas en Manquehue al sur del enlace en ese horario. No se ubicaron colegios específicos: medir en terreno. El módulo SUMO usa la forma horaria general para este origen (sobrestima fuera de la punta escolar).
+- Punta escolar Kennedy x Manquehue: 600 veh/h de apoderados bajando por Manquehue, concentrados 07:15–08:15; detención en doble fila que quita 1 de 3 pistas en Manquehue al sur del enlace en ese horario. No se ubicaron colegios específicos: medir en terreno.
 - Ensanche de salida Kennedy→Manquehue: duplica la capacidad de descarga del ramal en el semáforo.
 - Peso 2,5 de las calles vecinas en el max-pressure: con peso 2,0 la demora baja 50 % pero Manquehue sube una celda de fila (75 m) y no pasa la prueba con tolerancia de 50 m.
 - Restricción aguas abajo en Kennedy: 5.200 veh/h hacia el nudo Vespucio / túnel.
@@ -39,8 +39,9 @@
 - Las proporciones de giro son fijas: no hay reasignación de rutas. Por eso la prueba de desplazamiento mide la fila que la medida empuja a calles vecinas modeladas, no rutas alternativas lejanas.
 - "Pendientes al cierre" (09:30) sube con el incentivo porque parte de la demanda se movió al hombro 09:00–09:30; leerlo junto a la demora.
 - La mediana Monte Carlo es mayor que el caso determinista porque la congestión crece más que proporcionalmente con la demanda.
-- [SUPUESTO] Ensanche de la salida en el CTM (`cap_mult` de `R_off`): duplica capacidad y almacenamiento en todo el largo del enlace, pero no la descarga en el semáforo (`_signal_cap` usa las pistas del YAML) y reduce a la mitad la presión que ve max-pressure (`occupancy` se normaliza por `cap_mult`). Por eso en el CTM el ensanche resta robustez (`resultados/robustez.md`, punto 6); su efecto se evalúa en SUMO.
+- [SUPUESTO] Ensanche de la salida en el CTM (`cap_mult` de `R_off`, corregido en B7): se trata como pistas efectivas = `pistas × cap_mult` en todo el largo del enlace. Cuenta en la densidad (veh/km/pista), en la descarga del semáforo y en la presión de max-pressure, que queda en n/(kj·L) como en SUMO. Antes duplicaba el almacenamiento, pero no la descarga, y el visor mostraba 266 veh/km/pista en `R_off`, sobre el tope de 140. En el CTM sigue siendo una 2ª pista en todo el largo (300 m); en SUMO es una 2ª pista en los últimos 100 m. Aplica igual a la berma de Vespucio.
 - Ramp metering en el CTM: no restringe en ningún punto de la grilla de robustez (misma demora con y sin él); el cuello activo es `D_K` o Manquehue.
+- [SUPUESTO] SUMO, detención escolar (B7): los apoderados de O_ESC se detienen en `MQS_out` a 300 m (al sur del enlace, como la zona escolar del CTM) entre 07:15 y 08:15. Esos viajes se descuentan del origen O_ESC, y los de los otros accesos se descuentan de O_MQN, para que la demanda total de SUMO (20.130 veh) sea la del CTM (20.115). Cada origen usa su propia forma horaria. Antes los apoderados se detenían en `MQS_up`, aguas arriba, y se sumaban a la demanda.
 - [SUPUESTO] SUMO propuesta (B3): ensanche de la salida = 2 pistas en los últimos 100 m; bahía escolar = detención fuera de la pista (`parking=true`) con la misma duración (40 s); semáforos con amarillo 3 s y todo rojo para completar `perdido_s`; una sola semilla (42). Metering no implementado en SUMO.
 
 ## Geometría del visor y SUMO (trazados OSM)
