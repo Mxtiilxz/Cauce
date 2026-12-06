@@ -6,6 +6,7 @@
   "scripts": { "predev": "node scripts/copiar_evidencia.mjs", "dev": "vite", "prebuild": "node scripts/copiar_evidencia.mjs", "build": "vite build", "preview": "vite preview" },
   "dependencies": {
     "@deck.gl/core": "^9.1.0",
+    "@deck.gl/extensions": "^9.1.0",
     "@deck.gl/geo-layers": "^9.1.0",
     "@deck.gl/layers": "^9.1.0",
     "@deck.gl/mapbox": "^9.1.0",

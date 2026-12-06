@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import Map, { useControl, NavigationControl } from 'react-map-gl/maplibre';
 import { MapboxOverlay } from '@deck.gl/mapbox';
+import { PathStyleExtension } from '@deck.gl/extensions';
 import { PathLayer, ColumnLayer, TextLayer, SolidPolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { ratio, ratioColor, deltaColor, clase, CLASES, DELTA, SIN_DATO, rgb } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
@@ -10,6 +11,7 @@ import NoTraslado from './NoTraslado.jsx';
 import { Logo, ModeBadge } from './Marca.jsx';
 import Explorar, { pedirAnalisis, dentroDeSantiago } from './Explorar.jsx';
 import { asignarTramos } from './asignar.js';
+import { teclado } from './teclado.js';
 
 const EXPLORAR = '__explorar';
 
@@ -404,10 +406,6 @@ export default function App() {
         parameters: FLAT,
       }));
     }
-    L.push(new PathLayer({
-      id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'pixels',
-      getWidth: 22, getColor: [235, 72, 72, 120], capRounded: true, jointRounded: true, parameters: FLAT,
-    }));
     if (cam.p && modoEf !== 'real') {
       // relieve de las calles modeladas en 3D: losa de calzada con solera (0,7 m), bajo las celdas planas
       L.push(new SolidPolygonLayer({
@@ -476,6 +474,17 @@ export default function App() {
         }));
       }
     }
+    // tramos que trasladan el taco: encima de las calles (antes quedaban tapados), bajo los pines de medidas
+    L.push(new PathLayer({
+      id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'pixels',
+      getWidth: 22, getColor: [235, 72, 72, 120], capRounded: true, jointRounded: true, parameters: FLAT,
+    }));
+    // segunda señal además del color: borde punteado sobre cada tramo que traslada el taco
+    L.push(new PathLayer({
+      id: 'traslado-trazo', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'pixels',
+      getWidth: 3, getColor: [255, 214, 214, 230], getDashArray: [3, 2], dashJustified: true,
+      extensions: [new PathStyleExtension({ dash: true })], parameters: FLAT,
+    }));
     if (!isBase && S.medidas_geo) {
       const pins = S.medidas_geo.flatMap((m, i) => m.pos.map(p => ({ p, n: i + 1, m })));
       L.push(new ScatterplotLayer({
@@ -535,7 +544,7 @@ export default function App() {
   const selector = index && (
     <label className="field">Nudo
       <select value={nudoId || ''} onChange={e => setNudoId(e.target.value)}>
-        {index.nudos.map(n => <option key={n.id} value={n.id}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{n.nombre}</option>)}
+        {index.nudos.map(n => <option key={n.id} value={n.id} title={n.nombre}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{n.nombre.split(' (')[0]}</option>)}
         <option value={EXPLORAR}>Explorar Santiago · cualquier cruce</option>
       </select>
     </label>
@@ -606,20 +615,20 @@ export default function App() {
             <button className="plegar" onClick={() => setPanelAbierto(v => !v)} aria-expanded={panelAbierto}
               title={panelAbierto ? 'Plegar panel: más mapa' : 'Abrir panel'}>{panelAbierto ? '‹' : '›'}</button>
           </header>
-          <div className="seg mode" role="tablist" aria-label="Colorear el mapa por">
-            <button className={modoEf === 'gemelo' ? 'on sim' : ''} onClick={() => setModo('gemelo')}><i className="dot sim" />Simulación</button>
-            <button className={modo === 'delta' ? 'on delta' : ''} disabled={isBase} title={isBase ? 'Elige una propuesta para comparar con el actual' : 'Cambio de velocidad vs el escenario actual'} onClick={() => setModo('delta')}>Δ vs actual</button>
-            <button className={modoEf === 'real' ? 'on real' : ''} disabled={!ev} onClick={() => setModo('real')}><i className="dot real" />Dato real</button>
+          <div className="seg mode" role="group" aria-label="Colorear el mapa por">
+            <button className={modoEf === 'gemelo' ? 'on sim' : ''} aria-pressed={modoEf === 'gemelo'} onClick={() => setModo('gemelo')}><i className="dot sim" />Simulación</button>
+            <button className={modo === 'delta' ? 'on delta' : ''} aria-pressed={modo === 'delta'} disabled={isBase} title={isBase ? 'Elige una propuesta para comparar con el actual' : 'Cambio de velocidad vs el escenario actual'} onClick={() => setModo('delta')}>Δ vs actual</button>
+            <button className={modoEf === 'real' ? 'on real' : ''} aria-pressed={modoEf === 'real'} disabled={!ev} onClick={() => setModo('real')}><i className="dot real" />Dato real</button>
           </div>
-          {!panelAbierto && <div className="min-resumen" onClick={() => setPanelAbierto(true)}>
+          {!panelAbierto && <div className="min-resumen" onClick={() => setPanelAbierto(true)} {...teclado(() => setPanelAbierto(true))} aria-label="Abrir panel">
             <b>{S.etiqueta}</b>{!isBase && <span className={`num ${pct(k.demora_total_vehh, ka.demora_total_vehh) < 0 ? 'good' : 'bad'}`}> {fmt(pct(k.demora_total_vehh, ka.demora_total_vehh))} % demora</span>}
           </div>}
           {panelAbierto && <>
           {selector}
           {explorar && explorarPanel}
-          <div className="seg ventana" role="tablist" aria-label="Ventana simulada">
-            <button className={data.ventana !== 'dia' ? 'on' : ''} onClick={() => setVentana('am')}>Punta AM <small>06:30–09:30</small></button>
-            <button className={data.ventana === 'dia' ? 'on' : ''} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
+          <div className="seg ventana" role="group" aria-label="Ventana simulada">
+            <button className={data.ventana !== 'dia' ? 'on' : ''} aria-pressed={data.ventana !== 'dia'} onClick={() => setVentana('am')}>Punta AM <small>06:30–09:30</small></button>
+            <button className={data.ventana === 'dia' ? 'on' : ''} aria-pressed={data.ventana === 'dia'} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
               onClick={() => setVentana('dia')} title="Mismo gemelo de 00:00 a 24:00: incluye la punta PM">Día completo <small>24 h</small></button>
           </div>
 
@@ -629,7 +638,7 @@ export default function App() {
               const p = id === 'actual' ? null : pct(s.kpi.demora_total_vehh, ka.demora_total_vehh);
               const ok = s.kpi?.no_desplaza_taco;
               return (
-                <button key={id} className={`esc ${id === esc ? 'on' : ''}`} onClick={() => setEsc(id)}>
+                <button key={id} className={`esc ${id === esc ? 'on' : ''}`} aria-pressed={id === esc} onClick={() => setEsc(id)}>
                   <span className="esc-name">{s.etiqueta}</span>
                   <span className="esc-meta">
                     {id === 'actual' ? <span className="chip">referencia</span> : <>
@@ -648,7 +657,7 @@ export default function App() {
             {isBase ? <div className="prop-msg">Sin medidas: así opera hoy el nudo con la demanda de {data.ventana === 'dia' ? 'un día hábil completo' : 'punta AM'}. Es la base contra la que se compara cada propuesta.</div> : (
               <ol className="prop-list">
                 {(S.medidas_geo || []).map((m, i) => (
-                  <li key={m.id} onClick={() => focusMedida(m)} title={m.descripcion}>
+                  <li key={m.id} onClick={() => focusMedida(m)} {...teclado(() => focusMedida(m))} title={m.descripcion}>
                     <span className="pin">{i + 1}</span>
                     <span><b>{m.nombre}</b><small>{m.descripcion}</small></span>
                   </li>
@@ -686,7 +695,7 @@ export default function App() {
                   if (!x) return null;
                   const dv = b && b.demora_total_vehh >= 5 ? pct(x.demora_total_vehh, b.demora_total_vehh) : null;
                   return (
-                    <tr key={p.id} onClick={() => setTSec((p.desde_h - data.hora_inicio) * 3600)} title={x.calles_con_traslado ? `Traslado en: ${x.calles_con_traslado}` : ''}>
+                    <tr key={p.id} onClick={() => setTSec((p.desde_h - data.hora_inicio) * 3600)} {...teclado(() => setTSec((p.desde_h - data.hora_inicio) * 3600))} title={x.calles_con_traslado ? `Traslado en: ${x.calles_con_traslado}` : ''}>
                       <td>{p.id.replace('_', ' ')} <small>{clock(0, p.desde_h * 60)}–{clock(0, p.hasta_h * 60)}</small></td>
                       <td>{fmt(Math.max(0, x.demora_total_vehh))} veh-h</td>
                       {!isBase && <td className={dv != null && dv > 0 ? 'bad' : ''}>{dv == null ? '–' : `${dv > 0 ? '+' : ''}${fmt(dv)} %`}</td>}
@@ -713,7 +722,7 @@ export default function App() {
               <thead><tr><th>Enlace</th><th>Gemelo</th><th>Real</th><th>Dif.</th></tr></thead>
               <tbody>
                 {calib.map(c => (
-                  <tr key={c.id} onClick={() => focusTramo(c.id)} title={c.nombre}>
+                  <tr key={c.id} onClick={() => focusTramo(c.id)} {...teclado(() => focusTramo(c.id))} title={c.nombre}>
                     <td>{c.nombre.replace(/\s*\(.*\)$/, '')}</td>
                     <td><i style={{ background: rgb(ratioColor(c.g)) }} />{fmt(c.g * 100)} %</td>
                     <td><i style={{ background: rgb(ratioColor(c.o)) }} />{fmt(c.o == null ? null : c.o * 100)} %</td>
@@ -737,19 +746,22 @@ export default function App() {
 
         <div className="topbar">
           <div className="seg">
-            <button className={microVis && fcd ? 'on micro' : ''} disabled={!fcd} onClick={() => (microVis && microOn ? setMicroVis(false) : verMicro())}
+            <button className={microVis && fcd ? 'on micro' : ''} aria-pressed={!!(microVis && fcd)} disabled={!fcd} onClick={() => (microVis && microOn ? setMicroVis(false) : verMicro())}
               title={fcd ? 'Trayectorias SUMO vehículo a vehículo' : 'Sin trayectorias SUMO para este escenario'}>Micro SUMO</button>
             <button onClick={ver3d} title="Acerca la cámara al nudo en 3D: relieve, edificios y autos">Ver nudo en 3D</button>
-            <button className={auto3d ? 'on' : ''} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa al acercar y lo aplana al alejar">3D auto</button>
+            <button className={auto3d ? 'on' : ''} aria-pressed={auto3d} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa al acercar y lo aplana al alejar">3D auto</button>
           </div>
         </div>
 
         <div className="timebar">
-          <button className="play" onClick={() => setPlay(p => !p)} aria-label={play ? 'Pausar' : 'Reproducir'}>{play ? '❚❚' : '▶'}</button>
+          <button className="play" onClick={() => setPlay(p => !p)} aria-label={play ? 'Pausar' : 'Reproducir'}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">{play ? <><rect x="3" y="2" width="3.6" height="12" rx="1" /><rect x="9.4" y="2" width="3.6" height="12" rx="1" /></> : <path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9.6-5.8a.8.8 0 0 0 0-1.4L5.2 1.5A.8.8 0 0 0 4 2.2z" />}</svg>
+          </button>
           <div className="clock-big">{clock(data.hora_inicio, tSec / 60)}</div>
           <div className="tl">
             <input type="range" min={0} max={data.t_min[data.t_min.length - 1] * 60} step={1} value={tSec} onChange={e => setTSec(+e.target.value)} aria-label="Hora" />
             <div className="tl-ticks">{Array.from({ length: Math.floor(data.t_min[data.t_min.length - 1] / (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)) + 1 }, (_, i) => i * (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)).map(m => <span key={m} style={{ left: `${(m / data.t_min[data.t_min.length - 1]) * 100}%` }}>{clock(data.hora_inicio, m)}</span>)}
+              {data.fin_punta_min && data.fin_punta_min < data.t_min[data.t_min.length - 1] && <span className="tl-vaciado" aria-hidden="true" style={{ left: `${(data.fin_punta_min / data.t_min[data.t_min.length - 1]) * 100}%`, right: 0 }} title="Después del cierre de la punta: vaciado de la red" ><em>vaciado</em></span>}
               {fr && <span className="tl-micro" style={{ left: `${(fr[0] / 60 / data.t_min[data.t_min.length - 1]) * 100}%`, width: `${((fr[1] - fr[0]) / 60 / data.t_min[data.t_min.length - 1]) * 100}%` }} title="Ventana con micro SUMO" />}
             </div>
           </div>
