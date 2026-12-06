@@ -1,0 +1,282 @@
+{
+ "b7_actual": {
+  "escenario": "b7_actual",
+  "cargados": 20130,
+  "completados_fin_punta": 18054,
+  "pendientes_fin_punta": 2076,
+  "pendientes_fin_simulacion": 422,
+  "veh_h_en_sistema": 5504,
+  "demora_red_vehh": 1447,
+  "demora_origen_vehh": 2892,
+  "demora_total_vehh": 4339,
+  "enlaces": {
+   "K_up": {
+    "demora_vehh": 579.8,
+    "fila_max_m": 1497,
+    "aledana": false
+   },
+   "K_mid": {
+    "demora_vehh": 5.9,
+    "fila_max_m": 0,
+    "aledana": false
+   },
+   "K_dn": {
+    "demora_vehh": 4.5,
+    "fila_max_m": 0,
+    "aledana": false
+   },
+   "R_off": {
+    "demora_vehh": 127.5,
+    "fila_max_m": 300,
+    "aledana": false
+   },
+   "R_on": {
+    "demora_vehh": 2.4,
+    "fila_max_m": 0,
+    "aledana": false
+   },
+   "MQS_up": {
+    "demora_vehh": 513.0,
+    "fila_max_m": 600,
+    "aledana": true
+   },
+   "MQS_mid": {
+    "demora_vehh": 135.6,
+    "fila_max_m": 153,
+    "aledana": true
+   },
+   "MQS_out": {
+    "demora_vehh": 30.8,
+    "fila_max_m": 565,
+    "aledana": true
+   },
+   "MQN_up": {
+    "demora_vehh": 49.5,
+    "fila_max_m": 599,
+    "aledana": true
+   },
+   "MQN_mid": {
+    "demora_vehh": 25.8,
+    "fila_max_m": 83,
+    "aledana": true
+   },
+   "MQN_out": {
+    "demora_vehh": 7.7,
+    "fila_max_m": 392,
+    "aledana": true
+   }
+  },
+  "origenes": {
+   "AC_colegio": {
+    "demora_vehh": 113.4,
+    "aledana": true
+   },
+   "AC_edificios": {
+    "demora_vehh": 0.4,
+    "aledana": true
+   },
+   "O_ESC": {
+    "demora_vehh": 88.4,
+    "aledana": true
+   },
+   "O_K": {
+    "demora_vehh": 817.3,
+    "aledana": false
+   },
+   "O_MQN": {
+    "demora_vehh": 0.2,
+    "aledana": true
+   },
+   "O_MQS": {
+    "demora_vehh": 1872.7,
+    "aledana": true
+   }
+  }
+ },
+ "b7_propuesta": {
+  "escenario": "b7_propuesta",
+  "cargados": 20130,
+  "completados_fin_punta": 19029,
+  "pendientes_fin_punta": 1101,
+  "pendientes_fin_simulacion": 0,
+  "veh_h_en_sistema": 4127,
+  "demora_red_vehh": 1401,
+  "demora_origen_vehh": 2077,
+  "demora_total_vehh": 3478,
+  "enlaces": {
+   "K_up": {
+    "demora_vehh": 573.0,
+    "fila_max_m": 1500,
+    "aledana": false
+   },
+   "K_mid": {
+    "demora_vehh": 6.1,
+    "fila_max_m": 0,
+    "aledana": false
+   },
+   "K_dn": {
+    "demora_vehh": 4.6,
+    "fila_max_m": 0,
+    "aledana": false
+   },
+   "R_off": {
+    "demora_vehh": 123.9,
+    "fila_max_m": 184,
+    "aledana": false
+   },
+   "R_on": {
+    "demora_vehh": 2.5,
+    "fila_max_m": 0,
+    "aledana": false
+   },
+   "MQS_up": {
+    "demora_vehh": 334.7,
+    "fila_max_m": 600,
+    "aledana": true
+   },
+   "MQS_mid": {
+    "demora_vehh": 92.7,
+    "fila_max_m": 154,
+    "aledana": true
+   },
+   "MQS_out": {
+    "demora_vehh": 3.6,
+    "fila_max_m": 0,
+    "aledana": true
+   },
+   "MQN_up": {
+    "demora_vehh": 226.0,
+    "fila_max_m": 376,
+    "aledana": true
+   },
+   "MQN_mid": {
+    "demora_vehh": 12.5,
+    "fila_max_m": 83,
+    "aledana": true
+   },
+   "MQN_out": {
+    "demora_vehh": 7.7,
+    "fila_max_m": 397,
+    "aledana": true
+   }
+  },
+  "origenes": {
+   "AC_colegio": {
+    "demora_vehh": 52.7,
+    "aledana": true
+   },
+   "AC_edificios": {
+    "demora_vehh": 0.0,
+    "aledana": true
+   },
+   "O_ESC": {
+    "demora_vehh": 30.7,
+    "aledana": true
+   },
+   "O_K": {
+    "demora_vehh": 1189.0,
+    "aledana": false
+   },
+   "O_MQN": {
+    "demora_vehh": 0.2,
+    "aledana": true
+   },
+   "O_MQS": {
+    "demora_vehh": 804.2,
+    "aledana": true
+   }
+  },
+  "prueba_no_traslado": [
+   {
+    "id": "MQS_up",
+    "demora_base_vehh": 513.0,
+    "demora_prop_vehh": 334.7,
+    "delta_vehh": -178.3,
+    "delta_fila_m": 0,
+    "cumple": true
+   },
+   {
+    "id": "MQS_mid",
+    "demora_base_vehh": 135.6,
+    "demora_prop_vehh": 92.7,
+    "delta_vehh": -42.9,
+    "delta_fila_m": 1,
+    "cumple": true
+   },
+   {
+    "id": "MQS_out",
+    "demora_base_vehh": 30.8,
+    "demora_prop_vehh": 3.6,
+    "delta_vehh": -27.2,
+    "delta_fila_m": -565,
+    "cumple": true
+   },
+   {
+    "id": "MQN_up",
+    "demora_base_vehh": 49.5,
+    "demora_prop_vehh": 226.0,
+    "delta_vehh": 176.5,
+    "delta_fila_m": -223,
+    "cumple": false
+   },
+   {
+    "id": "MQN_mid",
+    "demora_base_vehh": 25.8,
+    "demora_prop_vehh": 12.5,
+    "delta_vehh": -13.3,
+    "delta_fila_m": 0,
+    "cumple": true
+   },
+   {
+    "id": "MQN_out",
+    "demora_base_vehh": 7.7,
+    "demora_prop_vehh": 7.7,
+    "delta_vehh": 0.0,
+    "delta_fila_m": 5,
+    "cumple": true
+   },
+   {
+    "id": "AC_colegio",
+    "demora_base_vehh": 113.4,
+    "demora_prop_vehh": 52.7,
+    "delta_vehh": -60.7,
+    "delta_fila_m": 0,
+    "cumple": true
+   },
+   {
+    "id": "AC_edificios",
+    "demora_base_vehh": 0.4,
+    "demora_prop_vehh": 0.0,
+    "delta_vehh": -0.4,
+    "delta_fila_m": 0,
+    "cumple": true
+   },
+   {
+    "id": "O_ESC",
+    "demora_base_vehh": 88.4,
+    "demora_prop_vehh": 30.7,
+    "delta_vehh": -57.7,
+    "delta_fila_m": 0,
+    "cumple": true
+   },
+   {
+    "id": "O_MQN",
+    "demora_base_vehh": 0.2,
+    "demora_prop_vehh": 0.2,
+    "delta_vehh": 0.0,
+    "delta_fila_m": 0,
+    "cumple": true
+   },
+   {
+    "id": "O_MQS",
+    "demora_base_vehh": 1872.7,
+    "demora_prop_vehh": 804.2,
+    "delta_vehh": -1068.5,
+    "delta_fila_m": 0,
+    "cumple": true
+   }
+  ],
+  "no_traslada": false,
+  "delta_demora_total_pct": -19.8
+ }
+}

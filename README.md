@@ -18,8 +18,10 @@ Reportes en `resultados/<nudo>/reporte.html`.
 | Escenario | Demora total (veh-h) | ¿Traslada taco? |
 |---|---|---|
 | Actual | 522 | - |
-| Solo semáforos adaptativos | 461 | Sí, a Manquehue |
-| Propuesta CeroTaco | 333 (-36 %) | No |
+| Solo semáforos adaptativos | 316 | Sí, a Manquehue |
+| Propuesta CeroTaco | 68 (-87 %) | No |
+
+Caso base del YAML (salida Kennedy→Manquehue 20 %). Con el mejor ajuste de Oscar (salida 10 %) la ganancia es mucho menor: ver `resultados/robustez.md` y la recomendación común (C2).
 
 ## Más
 - `CLAUDE.md`: contexto, arquitectura y reglas de trabajo (también para otras IAs vía `AGENTS.md`).

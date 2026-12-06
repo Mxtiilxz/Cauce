@@ -4,7 +4,7 @@ R5S_dn,Ruta 5 Norte sentido sur (al sur del enlace),0.0,0.0,0.0,0.0,0.0,0.0,True
 R5N_up,Ruta 5 Norte sentido norte,3.233758939637078e-14,0.0,-3.233758939637078e-14,0.0,0.0,0.0,True
 R5N_dn,Ruta 5 Norte sentido norte (al norte del enlace),8.084397349092695e-15,0.0,-8.084397349092695e-15,0.0,0.0,0.0,True
 CAL_up,Caletera Vespucio,0.0,2.120246980781396,2.120246980781396,0.0,0.0,0.0,True
-CAL_mid,Caletera Vespucio tras cruce,0.0,0.01767849282745778,0.01767849282745778,0.0,0.0,0.0,True
+CAL_mid,Caletera Vespucio tras cruce,0.0,0.0,0.0,0.0,0.0,0.0,True
 CAL_dn,Caletera Vespucio (continua),0.0,0.0,0.0,0.0,0.0,0.0,True
 X_up,Calle transversal (acceso),-4.042198674546348e-15,0.0,4.042198674546348e-15,0.0,0.0,0.0,True
 X_dn,Calle transversal (salida),0.0,-2.021099337273174e-15,-2.021099337273174e-15,0.0,0.0,0.0,True

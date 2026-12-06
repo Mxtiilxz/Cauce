@@ -1,9 +1,9 @@
 id,nombre,demora_base_vehh,demora_prop_vehh,delta_vehh,fila_max_base_m,fila_max_prop_m,delta_fila_m,cumple
-MQS_up,Manquehue Norte hacia el sur (acceso norte),34.91604333847613,62.17883590029909,27.262792561822963,300.0,450.0,150.0,False
-MQS_mid,"Manquehue sur, puente sobre Kennedy",35.07645426205589,36.72230455838356,1.6458502963276729,150.0,150.0,0.0,True
-MQS_out,Manquehue hacia el sur (salida),-8.084397349092695e-15,8.084397349092695e-15,1.616879469818539e-14,0.0,0.0,0.0,True
-MQN_up,Manquehue Norte hacia el norte (acceso sur),0.0,8.339747825458657,8.339747825458657,0.0,75.0,75.0,False
-MQN_mid,"Manquehue norte, puente sobre Kennedy",0.0,2.229323486514603,2.229323486514603,0.0,75.0,75.0,False
+MQS_up,Manquehue Norte hacia el sur (acceso norte),34.91604333847613,33.374350212042806,-1.541693126433323,300.0,225.0,-75.0,True
+MQS_mid,"Manquehue sur, puente sobre Kennedy",35.07645426205589,33.36368393802759,-1.7127703240282983,150.0,150.0,0.0,True
+MQS_out,Manquehue hacia el sur (salida),-8.084397349092695e-15,0.0,8.084397349092695e-15,0.0,0.0,0.0,True
+MQN_up,Manquehue Norte hacia el norte (acceso sur),0.0,8.504775618031134,8.504775618031134,0.0,75.0,75.0,False
+MQN_mid,"Manquehue norte, puente sobre Kennedy",0.0,2.5023945722756555,2.5023945722756555,0.0,75.0,75.0,False
 MQN_out,Manquehue hacia el norte (salida),0.0,8.084397349092695e-15,8.084397349092695e-15,0.0,0.0,0.0,True
 O_MQS,Manquehue desde el norte (fila aguas arriba),0.0,0.0,0.0,0.0,0.0,0.0,True
 O_MQN,Manquehue desde el sur (fila aguas arriba),0.0,0.0,0.0,0.0,0.0,0.0,True

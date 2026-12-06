@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <routes>
   <vType id="auto" vClass="passenger" length="4.5" minGap="2.5" accel="2.6" decel="4.5" sigma="0.5" tau="1.0" speedDev="0.1" lcCooperative="1.0" lcSpeedGain="1.0" lcAssertive="1.0" />
-  <flow id="O_ESC_K_dn_0" type="auto" begin="0" end="900" number="31" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_0" type="auto" begin="0" end="900" number="58" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_0" type="auto" begin="0" end="900" number="5" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_0" type="auto" begin="0" end="900" number="10" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_0" type="auto" begin="0" end="900" number="601" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_0" type="auto" begin="0" end="900" number="72" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_0" type="auto" begin="0" end="900" number="46" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
@@ -10,8 +10,8 @@
   <flow id="O_MQN_MQN_out_0" type="auto" begin="0" end="900" number="157" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_0" type="auto" begin="0" end="900" number="94" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_0" type="auto" begin="0" end="900" number="175" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_1" type="auto" begin="900" end="1800" number="37" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_1" type="auto" begin="900" end="1800" number="68" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_1" type="auto" begin="900" end="1800" number="16" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_1" type="auto" begin="900" end="1800" number="29" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_1" type="auto" begin="900" end="1800" number="701" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_1" type="auto" begin="900" end="1800" number="84" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_1" type="auto" begin="900" end="1800" number="55" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
@@ -19,8 +19,8 @@
   <flow id="O_MQN_MQN_out_1" type="auto" begin="900" end="1800" number="184" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_1" type="auto" begin="900" end="1800" number="111" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_1" type="auto" begin="900" end="1800" number="205" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_2" type="auto" begin="1800" end="2700" number="42" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_2" type="auto" begin="1800" end="2700" number="78" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_2" type="auto" begin="1800" end="2700" number="37" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_2" type="auto" begin="1800" end="2700" number="68" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_2" type="auto" begin="1800" end="2700" number="802" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_2" type="auto" begin="1800" end="2700" number="96" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_2" type="auto" begin="1800" end="2700" number="62" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
@@ -28,8 +28,8 @@
   <flow id="O_MQN_MQN_out_2" type="auto" begin="1800" end="2700" number="210" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_2" type="auto" begin="1800" end="2700" number="126" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_2" type="auto" begin="1800" end="2700" number="234" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_3" type="auto" begin="2700" end="3600" number="48" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_3" type="auto" begin="2700" end="3600" number="87" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_3" type="auto" begin="2700" end="3600" number="31" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_3" type="auto" begin="2700" end="3600" number="56" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_3" type="auto" begin="2700" end="3600" number="902" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_3" type="auto" begin="2700" end="3600" number="108" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_3" type="auto" begin="2700" end="3600" number="70" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
@@ -37,91 +37,89 @@
   <flow id="O_MQN_MQN_out_3" type="auto" begin="2700" end="3600" number="236" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_3" type="auto" begin="2700" end="3600" number="142" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_3" type="auto" begin="2700" end="3600" number="264" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="AC_colegio_mq_bajada" type="auto" begin="2700" end="6300" number="250" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base">
+    <stop lane="MQS_out_1" startPos="285" endPos="300" duration="40" parking="false" />
+  </flow>
   <personFlow id="PE_cruce_t1_kennedy_norte" begin="2700" end="7200" number="500">
     <personTrip from="MQS_up" to="MQN_out" />
   </personFlow>
   <personFlow id="PE_cruce_t2_kennedy_sur" begin="2700" end="7200" number="500">
     <personTrip from="MQN_up" to="MQS_out" />
   </personFlow>
-  <flow id="O_ESC_K_dn_4" type="auto" begin="3600" end="4500" number="52" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_4" type="auto" begin="3600" end="4500" number="97" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_4" type="auto" begin="3600" end="4500" number="30" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_4" type="auto" begin="3600" end="4500" number="57" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_4" type="auto" begin="3600" end="4500" number="1002" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_4" type="auto" begin="3600" end="4500" number="120" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_4" type="auto" begin="3600" end="4500" number="78" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_4" type="auto" begin="3600" end="4500" number="112" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_4" type="auto" begin="3600" end="4500" number="263" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_4" type="auto" begin="3600" end="4500" number="75" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_4" type="auto" begin="3600" end="4500" number="175" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_4" type="auto" begin="3600" end="4500" number="157" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_4" type="auto" begin="3600" end="4500" number="292" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="AC_colegio_mq_bajada" type="auto" begin="3600" end="6300" number="188" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base">
-    <stop lane="MQS_up_1" startPos="335" endPos="350" duration="40" parking="false" />
-  </flow>
   <flow id="AC_colegio_mq_subida" type="auto" begin="3600" end="6300" number="150" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base">
     <stop lane="MQN_up_1" startPos="285" endPos="300" duration="40" parking="false" />
   </flow>
   <flow id="AC_edificios_mq_norte" type="auto" begin="3600" end="10800" number="600" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base">
     <stop lane="MQN_out_1" startPos="235" endPos="250" duration="8" parking="false" />
   </flow>
-  <flow id="O_ESC_K_dn_5" type="auto" begin="4500" end="5400" number="52" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_5" type="auto" begin="4500" end="5400" number="97" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_5" type="auto" begin="4500" end="5400" number="20" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_5" type="auto" begin="4500" end="5400" number="37" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_5" type="auto" begin="4500" end="5400" number="1002" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_5" type="auto" begin="4500" end="5400" number="120" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_5" type="auto" begin="4500" end="5400" number="78" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_5" type="auto" begin="4500" end="5400" number="113" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_5" type="auto" begin="4500" end="5400" number="263" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_5" type="auto" begin="4500" end="5400" number="75" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_5" type="auto" begin="4500" end="5400" number="175" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_5" type="auto" begin="4500" end="5400" number="158" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_5" type="auto" begin="4500" end="5400" number="292" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_6" type="auto" begin="5400" end="6300" number="52" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_6" type="auto" begin="5400" end="6300" number="97" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_6" type="auto" begin="5400" end="6300" number="1002" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_6" type="auto" begin="5400" end="6300" number="120" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_6" type="auto" begin="5400" end="6300" number="78" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_6" type="auto" begin="5400" end="6300" number="113" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_6" type="auto" begin="5400" end="6300" number="262" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_6" type="auto" begin="5400" end="6300" number="75" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_6" type="auto" begin="5400" end="6300" number="175" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_6" type="auto" begin="5400" end="6300" number="157" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_6" type="auto" begin="5400" end="6300" number="292" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_7" type="auto" begin="6300" end="7200" number="50" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_7" type="auto" begin="6300" end="7200" number="93" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_7" type="auto" begin="6300" end="7200" number="5" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_7" type="auto" begin="6300" end="7200" number="10" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_7" type="auto" begin="6300" end="7200" number="952" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_7" type="auto" begin="6300" end="7200" number="114" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_7" type="auto" begin="6300" end="7200" number="74" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_7" type="auto" begin="6300" end="7200" number="106" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_7" type="auto" begin="6300" end="7200" number="249" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_7" type="auto" begin="6300" end="7200" number="84" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_7" type="auto" begin="6300" end="7200" number="197" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_7" type="auto" begin="6300" end="7200" number="150" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_7" type="auto" begin="6300" end="7200" number="278" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_8" type="auto" begin="7200" end="8100" number="44" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_8" type="auto" begin="7200" end="8100" number="83" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_8" type="auto" begin="7200" end="8100" number="2" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_8" type="auto" begin="7200" end="8100" number="5" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_8" type="auto" begin="7200" end="8100" number="852" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_8" type="auto" begin="7200" end="8100" number="102" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_8" type="auto" begin="7200" end="8100" number="66" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_8" type="auto" begin="7200" end="8100" number="96" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_8" type="auto" begin="7200" end="8100" number="223" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_8" type="auto" begin="7200" end="8100" number="73" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_8" type="auto" begin="7200" end="8100" number="171" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_8" type="auto" begin="7200" end="8100" number="134" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_8" type="auto" begin="7200" end="8100" number="248" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_9" type="auto" begin="8100" end="9000" number="37" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_9" type="auto" begin="8100" end="9000" number="68" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_9" type="auto" begin="8100" end="9000" number="3" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_9" type="auto" begin="8100" end="9000" number="5" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_9" type="auto" begin="8100" end="9000" number="701" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_9" type="auto" begin="8100" end="9000" number="84" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_9" type="auto" begin="8100" end="9000" number="55" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_9" type="auto" begin="8100" end="9000" number="79" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_9" type="auto" begin="8100" end="9000" number="183" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_9" type="auto" begin="8100" end="9000" number="56" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_9" type="auto" begin="8100" end="9000" number="131" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_9" type="auto" begin="8100" end="9000" number="110" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_9" type="auto" begin="8100" end="9000" number="205" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_10" type="auto" begin="9000" end="9900" number="32" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_10" type="auto" begin="9000" end="9900" number="58" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_10" type="auto" begin="9000" end="9900" number="3" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_10" type="auto" begin="9000" end="9900" number="5" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_10" type="auto" begin="9000" end="9900" number="601" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_10" type="auto" begin="9000" end="9900" number="72" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_10" type="auto" begin="9000" end="9900" number="47" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_10" type="auto" begin="9000" end="9900" number="67" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_10" type="auto" begin="9000" end="9900" number="157" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_10" type="auto" begin="9000" end="9900" number="45" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_10" type="auto" begin="9000" end="9900" number="105" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_10" type="auto" begin="9000" end="9900" number="95" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_10" type="auto" begin="9000" end="9900" number="176" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_K_dn_11" type="auto" begin="9900" end="10800" number="26" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_ESC_MQS_out_11" type="auto" begin="9900" end="10800" number="49" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_K_dn_11" type="auto" begin="9900" end="10800" number="3" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_ESC_MQS_out_11" type="auto" begin="9900" end="10800" number="5" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_K_dn_11" type="auto" begin="9900" end="10800" number="501" from="K_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQN_out_11" type="auto" begin="9900" end="10800" number="60" from="K_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_K_MQS_out_11" type="auto" begin="9900" end="10800" number="39" from="K_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_K_dn_11" type="auto" begin="9900" end="10800" number="56" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
-  <flow id="O_MQN_MQN_out_11" type="auto" begin="9900" end="10800" number="132" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_K_dn_11" type="auto" begin="9900" end="10800" number="33" from="MQN_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="O_MQN_MQN_out_11" type="auto" begin="9900" end="10800" number="79" from="MQN_up" to="MQN_out" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_K_dn_11" type="auto" begin="9900" end="10800" number="79" from="MQS_up" to="K_dn" departLane="best" departSpeed="max" departPos="base" />
   <flow id="O_MQS_MQS_out_11" type="auto" begin="9900" end="10800" number="146" from="MQS_up" to="MQS_out" departLane="best" departSpeed="max" departPos="base" />
 </routes>

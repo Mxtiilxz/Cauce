@@ -49,16 +49,16 @@ Demora total en la punta AM, determinista (mediana Monte Carlo entre paréntesis
 | Solo incentivo tarifario | 492 (582) | No |
 | Metering + semáforo adaptativo | 1.068 (1.309) | No |
 | Metering + semáforo + incentivo | 526 (678) | No |
-| Integral (+ berma en punta) | 60 (64) | No |
+| Integral (+ berma en punta) | 2 (2) | No |
 
 | Kennedy x Manquehue (con punta escolar) | veh-h | Demora en Manquehue | Desplaza taco |
 |---|---|---|---|
 | Actual | 522 (640) | 70 | – |
-| Solo semáforos adaptativos + metering | 461 (555) | 110 | Sí |
-| Propuesta, misma demanda | 333 (407) | 0 | No |
-| Propuesta + entrada escolar escalonada (complemento) | 317 (381) | 0 | No |
+| Solo semáforos adaptativos + metering | 316 (433) | 78 | Sí |
+| Propuesta, misma demanda | 68 (117) | 0 | No |
+| Propuesta + entrada escolar escalonada (complemento) | 58 (112) | 0 | No |
 
-Propuesta Kennedy (misma demanda): semáforos max-pressure en ambos cruces del diamante con protección de calles vecinas (la fila en Manquehue pesa 2,5 veces), metering en la entrada a Kennedy, ensanche de la salida Kennedy→Manquehue a 2 pistas y bahía de detención escolar que libera la pista ocupada por apoderados (07:15–08:15). Baja la demora total 36 % y deja Manquehue sin fila adicional, también en las 10 réplicas Monte Carlo. Los semáforos adaptativos solos mejoran la expresa pero empujan la fila a Manquehue: la prueba lo detecta.
+Propuesta Kennedy (misma demanda): semáforos max-pressure en ambos cruces del diamante con protección de calles vecinas (la fila en Manquehue pesa 2,5 veces), metering en la entrada a Kennedy, ensanche de la salida Kennedy→Manquehue a 2 pistas y bahía de detención escolar que libera la pista ocupada por apoderados (07:15–08:15). Baja la demora total 87 % en el caso base del YAML (entre 59 % y 90 % en las réplicas) y deja Manquehue sin fila adicional, también en las 10 réplicas Monte Carlo. Los semáforos adaptativos solos mejoran la expresa pero empujan la fila a Manquehue: la prueba lo detecta.
 
 Lectura Vespucio (referencia): el metering solo no alcanza porque los ramales guardan pocos vehículos; el beneficio viene de bajar la demanda de punta (incentivo) y de sumar capacidad en el cuello (berma).
 

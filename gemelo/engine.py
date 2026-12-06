@@ -66,7 +66,9 @@ class Link:
         return float(self.n.sum() / (self.N * self.cap_mult * self.nc))
 
     def density_vehkm_lane(self, cells=slice(None)):
-        return float(self.n[cells].mean() / self.Lc * 1000 / self.lanes)
+        # por pista EFECTIVA (pistas x cap_mult): con un ensanche (cap_mult 2) la densidad
+        # se reparte en las pistas nuevas y no supera dens_jam (B7)
+        return float(self.n[cells].mean() / self.Lc * 1000 / (self.lanes * self.cap_mult))
 
 
 class Network:
@@ -155,10 +157,10 @@ class Network:
                     L = self.links[lid]
                     # proteccion de calles vecinas: la presion de entradas aledanas pesa mas
                     w = s["peso_enlace"].get(lid, s["peso_aledana"] if L.aledana else 1.0)
-                    p += L.occupancy() * L.lanes * w
+                    p += L.occupancy() * L.lanes * L.cap_mult * w   # pistas efectivas (B7)
                 for lid in f.get("salidas", []):
                     L = self.links[lid]
-                    p -= L.occupancy() * L.lanes
+                    p -= L.occupancy() * L.lanes * L.cap_mult
                 pres.append(max(p, 0.0) + 1e-3)
             pres = np.array(pres)
             usable = s["ciclo"] - s["perdido"]
@@ -174,7 +176,8 @@ class Network:
             if lid in f["entradas"]:
                 L = self.links[lid]
                 gratio = sp * usable / s["ciclo"]
-                return L.lanes * s["sat"] / 3600 * self.dt * gratio
+                # descarga por pistas efectivas: el ensanche agrega pistas en la linea de detencion (B7)
+                return L.lanes * L.cap_mult * s["sat"] / 3600 * self.dt * gratio
         return None
 
     def _update_meters(self):
@@ -192,7 +195,7 @@ class Network:
                 # (caida de capacidad) y liberaria; aqui se fuerza restriccion.
                 U = self.links[m["cuello"]]
                 du = U.density_vehkm_lane(slice(max(0, U.nc - 2), U.nc))
-                kc = U.kc * U.cap_mult * 1000 / U.lanes
+                kc = U.kc * 1000 / U.lanes   # du ya es por pista efectiva
                 if du > kc * 1.05:
                     r = r - m["K"] * (du - kc)
             r = min(max(r, m["r_min"]), m["r_max"])

@@ -31,7 +31,7 @@ class RecNetwork(Network):
         if self.t >= self._next:
             self._next += REC_S
             for lid, L in self.links.items():
-                self.cell_rec[lid].append(np.round(L.n / L.Lc * 1000 / L.lanes, 1).tolist())
+                self.cell_rec[lid].append(np.round(L.n / L.Lc * 1000 / (L.lanes * L.cap_mult), 1).tolist())
             for oid, s in self.sources.items():
                 self.src_rec[oid].append(round(float(s["buffer"]), 1))
 
