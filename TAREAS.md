@@ -1,5 +1,15 @@
 # Tareas
 
+> **Agentes: revisen su asignación actualizada y reorienten su trabajo** (rebalance 6 dic, 23:35).
+
+## Asignación actualizada (6 dic, 23:35)
+| Persona | Tareas |
+|---|---|
+| Matii | M1 panel de no traslado, M2 publicar visor, M8 pruebas de la app y entrega |
+| Benjamín | B2 hallazgo R1, B3 SUMO propuesta, M6 costos (salida a 2 pistas y bahía escolar), C2 recomendación común (09:00) |
+| Oscar | O3 calibración, O4 QC, M3 enlazar visor de evidencia, C3 ficha final con datos calibrados |
+| Todos | C6 pitch de 3 min y video de respaldo: Oscar problema y evidencia, Benjamín solución y validación, Matii demo |
+
 Entrega: dom 6 dic 13:00. Estado: pendiente / en curso / hecha. P1 = necesaria para la demo, P2 = suma puntos, P3 = si sobra tiempo.
 El commit inicial es la base común del equipo; las tareas de abajo parten desde ahí.
 
@@ -16,11 +26,12 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 |---|---|---|---|
 | M1 | P1 | Visor: panel de prueba de no traslado por calle (cumple / no cumple) y Δ vs actual | pendiente |
 | M2 | P1 | Publicar visor estático (GitHub Pages) y link de respaldo | pendiente |
-| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | pendiente |
+| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | pendiente (Oscar) |
 | M4 | P1 | Guion de demo 3 min y pitch: evidencia real -> solo semáforos traslada -> propuesta sin traslado | pendiente |
 | M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
-| M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas` | pendiente |
+| M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas`, foco salida a 2 pistas y bahía escolar | pendiente (Benjamín) |
 | M7 | P1 | Visor y red SUMO sobre trazado real OSM (`gemelo/trazados_osm.py`, `configs/trazados/`) | hecha |
+| M8 | P1 | Pruebas de la app (flujo completo en PC limpio) y entrega 13:00 | pendiente |
 
 ## Benjamín (simulación micro y QC de parámetros)
 | # | P | Tarea | Estado |
@@ -46,7 +57,8 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | # | P | Tarea | Responsable | Estado |
 |---|---|---|---|---|
 | C1 | P1 | Verificar `python -m gemelo.todo` y `npm run build` en cada PC | Todos | pendiente |
-| C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Todos | pendiente |
-| C3 | P1 | Pitch: problema, propuesta, resultados, costos/permisos/concesión | Todos | pendiente |
+| C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Benjamín | pendiente |
+| C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | pendiente |
+| C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | pendiente |
 | C4 | P3 | Reto opcional El Cortijo | - | pendiente |
 | C5 | P3 | Acople CTM-SUMO por TraCI | - | pendiente |
