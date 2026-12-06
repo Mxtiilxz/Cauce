@@ -20,6 +20,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | M4 | P1 | Guion de demo 3 min y pitch: evidencia real -> solo semáforos traslada -> propuesta sin traslado | pendiente |
 | M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
 | M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas` | pendiente |
+| M7 | P1 | Visor y red SUMO sobre trazado real OSM (`gemelo/trazados_osm.py`, `configs/trazados/`) | hecha |
 
 ## Benjamín (simulación micro y QC de parámetros)
 | # | P | Tarea | Estado |

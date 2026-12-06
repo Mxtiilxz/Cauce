@@ -29,7 +29,7 @@ El entorno de Claude no tiene acceso a openstreetmap.org/overpass. En un PC con 
 - `edgedata_actual.xml` (cada 5 min, para comparar con CTM), `summary`, `tripinfo`, `queue`.
 
 ## Supuestos
-- Red esquemática: topología, largos, pistas y velocidades del YAML; georreferencia (centro, rotación, escala) tomada de `../configs/geo_nudos.yaml`, la misma del visor, aproximada a mano y NO verificada. Dibujo no a escala real (los largos sí).
+- Red esquemática: topología, largos, pistas y velocidades del YAML. Si existe `../configs/trazados/<caso>.json` (OSM real, `python -m gemelo.trazados_osm`), cada edge sigue esa polilínea y los nodos quedan en el promedio de los extremos de sus enlaces; si no, georreferencia a mano de `geo_nudos.yaml`. Largo de cada edge = `largo_m` del YAML.
 - 100% autos, Krauss sigma 0.5, tau 1 s. Teleporte tras 300 s bloqueado.
 - Pista de aceleración de 250 m en entradas de ramal (red esquemática).
 - Semáforos: ciclo del YAML, reparto por defecto de SUMO (no los splits del YAML).

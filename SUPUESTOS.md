@@ -30,3 +30,8 @@
 - Las proporciones de giro son fijas: no hay reasignación de rutas. Por eso la prueba de desplazamiento mide la fila que la medida empuja a calles vecinas modeladas, no rutas alternativas lejanas.
 - "Pendientes al cierre" (09:30) sube con el incentivo porque parte de la demanda se movió al hombro 09:00–09:30; leerlo junto a la demora.
 - La mediana Monte Carlo es mayor que el caso determinista porque la congestión crece más que proporcionalmente con la demanda.
+
+## Geometría del visor y SUMO (trazados OSM)
+- Polilíneas tomadas de OSM (Overpass, `evidence/raw/osm/`, descarga de Oscar). Cada enlace se dibuja sobre su calzada real y se recorta al `largo_m` del YAML: el dibujo calza con la calle, el modelo no cambia.
+- Kennedy: N1/N2 (salida y entrada) ubicados a 200 m del puente de Manquehue sobre la expresa (SUPUESTO). R_off se dibuja por la lateral poniente; R_on por la lateral oriente en sentido contrario (el CTM la modela al sur, la entrada real a Kennedy poniente está al norte). Cruces T1/T2 = lateral poniente y lateral oriente con Manquehue.
+- Vespucio: transversal del CTM dibujada sobre Av. Eduardo Frei Montalva (SUPUESTO). La caletera oriente está cortada bajo la Ruta 5 en OSM: ese tramo va en recta. Ramales por camino más corto en OSM; R_CAL y R_R5S dibujan más largo que el modelo.

@@ -1,22 +1,22 @@
 {
- "completados_fin_punta": 19562,
- "completados_total": 20376,
- "pendientes_fin_punta": 814,
+ "completados_fin_punta": 20964,
+ "completados_total": 21812,
+ "pendientes_fin_punta": 848,
  "pendientes_fin_simulacion": 0,
- "insertados": 20376,
- "cargados": 20376,
+ "insertados": 21812,
+ "cargados": 21812,
  "demora_media_s": 162.3,
- "espera_insercion_media_s": 235.7,
+ "espera_insercion_media_s": 213.6,
  "peatones": 1000,
- "demora_media_peaton_s": 166.9,
+ "demora_media_peaton_s": 119.5,
  "fila_max_por_enlace_m": {
-  "K_up": 1494,
-  "MQN_up": 600,
+  "K_up": 1500,
   "MQS_up": 600,
-  "MQN_out": 562,
+  "MQN_up": 600,
+  "MQN_out": 565,
   "R_off": 300,
   "MQN_mid": 146,
-  "MQS_mid": 83
+  "MQS_mid": 123
  },
  "nota": "pendientes = cargados - llegados (incluye fila virtual en origen); fila = max queueing_length por pista cada 60 s"
 }

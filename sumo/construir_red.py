@@ -5,7 +5,7 @@ Modo esquematico (YAML): python construir_red.py --config ../configs/vespucio_no
 El modo esquematico usa la topologia del CTM (mismos IDs de enlace) para que la demanda
 y el acople CTM-SUMO funcionen sin mapeo. Largos, pistas y velocidades salen del YAML.
 """
-import argparse, csv, subprocess
+import argparse, csv, json, subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from comun import cargar_config, dir_salida, nombre_caso, local_a_geo, AQUI
@@ -56,11 +56,25 @@ def red_esquematica(cfg, area, out):
     ends, xy = topologia(cfg)
     usados = {n for p in ends.values() for n in p}
     sem = {n for n, d in cfg["nodos"].items() if "semaforo" in d}
+    # Trazados reales OSM (gemelo/trazados_osm.py): nodos = promedio de los extremos de sus
+    # enlaces y cada edge sigue la polilinea real. Largos siguen saliendo del YAML.
+    tr_f = AQUI.parent / "configs" / "trazados" / f"{nombre_caso_actual}.json"
+    trazados = json.load(open(tr_f, encoding="utf-8"))["trazados"] if tr_f.exists() else {}
+    geo_nodo = {}
+    if trazados and all(e in trazados for e in cfg["enlaces"]):
+        ext = {}
+        for e, (a, b) in ends.items():
+            ext.setdefault(a, []).append(trazados[e][0])
+            ext.setdefault(b, []).append(trazados[e][-1])
+        geo_nodo = {n: (sum(p[0] for p in v) / len(v), sum(p[1] for p in v) / len(v)) for n, v in ext.items()}
     nod = ET.Element("nodes")
     for n in sorted(usados):
-        x, y = xy[n]
-        xr, yr = x * math.cos(rot) - y * math.sin(rot), x * math.sin(rot) + y * math.cos(rot)
-        lon, lat = local_a_geo(xr * esc, yr * esc, lat0, lon0)
+        if n in geo_nodo:
+            lon, lat = geo_nodo[n]
+        else:
+            x, y = xy[n]
+            xr, yr = x * math.cos(rot) - y * math.sin(rot), x * math.sin(rot) + y * math.cos(rot)
+            lon, lat = local_a_geo(xr * esc, yr * esc, lat0, lon0)
         ET.SubElement(nod, "node", id=n, x=f"{lon:.7f}", y=f"{lat:.7f}",
                       type="traffic_light" if n in sem else "priority")
     # Pista de aceleracion: si un ramal entra a un nodo cuya salida es troncal, la salida
@@ -78,6 +92,13 @@ def red_esquematica(cfg, area, out):
         el = ET.SubElement(edg, "edge", id=e, **{"from": a, "to": b}, numLanes=str(n),
                            speed=f"{d['vel_kmh'] / 3.6:.2f}", length=str(d["largo_m"]),
                            priority=str(PRIORIDAD.get(d.get("grupo"), 7)), name=d.get("nombre", e))
+        if geo_nodo:
+            pa, pb = geo_nodo[a], geo_nodo[b]
+            # puntos interiores a >25 m de los nodos: cerca del nodo manda la posicion promedio
+            # (calzadas de ida y vuelta separadas) y un punto pegado invierte el angulo de llegada
+            lejos = lambda p, q: math.hypot((p[0] - q[0]) * 93_000, (p[1] - q[1]) * 111_320) > 25
+            forma = [pa] + [tuple(p) for p in trazados[e][1:-1] if lejos(p, pa) and lejos(p, pb)] + [pb]
+            el.set("shape", " ".join(f"{x:.7f},{y:.7f}" for x, y in forma))
         if e in acel:
             pos = int(min(LARGO_ACEL, 0.6 * d["largo_m"]))
             ET.SubElement(el, "split", pos=str(pos), lanes=" ".join(str(i) for i in range(1, n)))

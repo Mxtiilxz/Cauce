@@ -151,8 +151,15 @@ def export(cfg_path, out_dir, geo_path=None):
         g = (yaml.safe_load(fh) or {}).get(key) or cfg.get("geo")
     if not g:
         raise SystemExit(f"Falta georreferencia para {key} en {geo_path}")
+    trazados = dict(g.get("trazados") or {})
+    # Trazados reales desde OSM (gemelo/trazados_osm.py): reemplazan al esquema y fijan el centro
+    tr_path = os.path.join(os.path.dirname(os.path.abspath(cfg_path)), "trazados", f"{key}.json")
+    if os.path.exists(tr_path):
+        with open(tr_path, encoding="utf-8") as fh:
+            tr = json.load(fh)
+        trazados = {**tr["trazados"], **trazados}
+        g = {**g, "centro": tr["centro"]}
     tf, mlon, mlat = geo_transform(g)
-    trazados = g.get("trazados") or {}
     par = cfg.get("parametros", {})
     kc_lane = par.get("cap_pista_vehh", 2000)  # veh/h/pista
     kj = par.get("dens_jam_vehkm_pista", 140)
@@ -183,7 +190,7 @@ def export(cfg_path, out_dir, geo_path=None):
     origenes = []
     for oid, oc in cfg["origenes"].items():
         xy = cfg.get("origen_xy", {}).get(oid)
-        pos = tf(*xy) if xy else enlaces[[e["id"] for e in enlaces].index(oc["enlace"])]["path"][0]
+        pos = tf(*xy) if xy and oc["enlace"] not in trazados else enlaces[[e["id"] for e in enlaces].index(oc["enlace"])]["path"][0]
         origenes.append({"id": oid, "nombre": oc.get("nombre", oid), "enlace": oc["enlace"],
                          "aledana": bool(net0.sources[oid]["aledana"]),
                          "pos": pos})
@@ -211,7 +218,7 @@ def export(cfg_path, out_dir, geo_path=None):
         "id": key, "nombre": cfg.get("nombre", key), "centro": g["centro"], "rot_deg": g.get("rot_deg", 0),
         "hora_inicio": dem["hora_inicio"], "fin_punta_min": dem.get("fin_punta_min"),
         "t_min": [round(t, 2) for t in runs[names[0]]["ts"]["t_min"]],
-        "geometria_aproximada": not bool(trazados),
+        "geometria_aproximada": not all(e["id"] in trazados for e in enlaces),
         "enlaces": enlaces, "origenes": origenes, "escenarios": escenarios,
         # trayectorias SUMO: {escenario: "fcd_<nudo>_<escenario>.min.json"} (reducidas para web)
         "fcd": prepare_fcd(out_dir, key),
