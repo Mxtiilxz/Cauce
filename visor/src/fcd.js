@@ -8,7 +8,11 @@ const cache = new Map();
 export async function loadFcd(base, file) {
   if (!file) return null;
   if (cache.has(file)) return cache.get(file);
-  const p = fetch(`${base}${file}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  // Respaldo: la copia de GitHub Pages (CDN, sin límite de 4,5 MB) si el servidor no lo entrega.
+  const PAGES = 'https://mxtiilxz.github.io/cerotaco/data/';
+  const get = u => fetch(u).then(r => (r.ok ? r.json() : null));
+  const p = get(`${base}${file}`).catch(() => null)
+    .then(d => d || (base === PAGES ? null : get(`${PAGES}${file}`).catch(() => null)));
   cache.set(file, p);
   return p;
 }

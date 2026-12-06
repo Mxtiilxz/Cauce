@@ -19,11 +19,15 @@ if os.path.exists(_env):
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
 from servidor import pipeline
 
 app = FastAPI(title="CeroTaco API", version="0.1.0")
+# gzip: los FCD de SUMO pesan 5-6 MB y la función de Vercel no responde más de 4,5 MB; comprimidos ~0,8 MB.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:4173", "https://mxtiilxz.github.io"],
@@ -65,9 +69,9 @@ def analizar(c: Circulo):
         return {"estado": "error", "detalle": f"{type(e).__name__}: {e}"}
 
 
-# Visor estático en la raíz del mismo dominio (receta de Vercel para FastAPI): app.frontend con la ruta literal
-# "visor/dist" (relativa a la raíz del repo, desde donde corre uvicorn y la función). Vercel lo detecta al
-# compilar y lo sube a la CDN (pyproject: [tool.vercel.fastapi.static] cdn = true por el middleware CORS), así
-# que los JSON de más de 4,5 MB (FCD SUMO) no pasan por la función. Las rutas /api/* tienen prioridad.
-# Antes: la copia a public/ hecha en el build no llegaba a la CDN (todo daba 404 y el visor quedaba en negro).
-app.frontend("/", directory="visor/dist", check_dir=False)
+# Visor estático en la raíz del mismo dominio: public/ (copia del build en Vercel) o visor/dist (local).
+# Es el montaje que funcionó en producción (PR 32). Va al final: /api/* tiene prioridad.
+for _d in (os.path.join(RAIZ, "public"), os.path.join(RAIZ, "visor", "dist")):
+    if os.path.isfile(os.path.join(_d, "index.html")):
+        app.mount("/", StaticFiles(directory=_d, html=True), name="visor")
+        break

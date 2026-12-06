@@ -8,18 +8,12 @@ dependencies = [
     "pandas>=2.0",
     "matplotlib>=3.8",
     "pyyaml>=6.0",
-    "fastapi>=0.165",
+    "fastapi>=0.110",
     "pydantic>=2.5",
 ]
 
 [tool.vercel]
 entrypoint = "servidor.index:app"
-
-# El visor (app.frontend en servidor/index.py) va a la CDN aunque haya middleware (CORS) y no se empaqueta
-# en la función (53 MB; la función no responde archivos de más de 4,5 MB).
-[tool.vercel.fastapi.static]
-cdn = true
-exclude = true
 
 # No empaquetar el repo (varias carpetas de nivel superior): solo instalar dependencias.
 [tool.uv]
