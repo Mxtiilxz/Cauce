@@ -1,0 +1,10 @@
+id,nombre,demora_base_vehh,demora_prop_vehh,delta_vehh,fila_max_base_m,fila_max_prop_m,delta_fila_m,cumple
+MQS_up,Manquehue Norte hacia el sur (acceso norte),34.91604333847613,0.0,-34.91604333847613,300.0,0.0,-300.0,True
+MQS_mid,"Manquehue sur, puente sobre Kennedy",35.07645426205589,0.0,-35.07645426205589,150.0,0.0,-150.0,True
+MQS_out,Manquehue hacia el sur (salida),-8.084397349092695e-15,8.084397349092695e-15,1.616879469818539e-14,0.0,0.0,0.0,True
+MQN_up,Manquehue Norte hacia el norte (acceso sur),0.0,0.0,0.0,0.0,0.0,0.0,True
+MQN_mid,"Manquehue norte, puente sobre Kennedy",0.0,0.0,0.0,0.0,0.0,0.0,True
+MQN_out,Manquehue hacia el norte (salida),0.0,0.0,0.0,0.0,0.0,0.0,True
+O_MQS,Manquehue desde el norte (fila aguas arriba),0.0,0.0,0.0,0.0,0.0,0.0,True
+O_MQN,Manquehue desde el sur (fila aguas arriba),0.0,0.0,0.0,0.0,0.0,0.0,True
+O_ESC,Apoderados punta escolar (bajan por Manquehue hacia el sur) (fila aguas arriba),0.0,0.0,0.0,0.0,0.0,0.0,True
