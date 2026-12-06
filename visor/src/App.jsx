@@ -563,9 +563,9 @@ export default function App() {
     <label className="field">Cruce
       <select value={nudoId || ''} onChange={e => setNudoId(e.target.value)}>
         <optgroup label="Cruces guardados">
-          {index.nudos.map(n => <option key={n.id} value={n.id} title={n.nombre}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{nombreCorto(n)}</option>)}
+          {index.nudos.map(n => <option key={n.id} value={n.id} title={n.nombre}>{nombreCorto(n)}</option>)}
         </optgroup>
-        <option value={EXPLORAR}>Explorar Santiago · cualquier cruce</option>
+        <option value={EXPLORAR}>Explorar otro cruce de Santiago</option>
       </select>
     </label>
   );
@@ -636,9 +636,9 @@ export default function App() {
               title={panelAbierto ? 'Plegar panel: más mapa' : 'Abrir panel'}>{panelAbierto ? '‹' : '›'}</button>
           </header>
           <div className="seg mode" role="group" aria-label="Colorear el mapa por">
-            <button className={modoEf === 'gemelo' ? 'on sim' : ''} aria-pressed={modoEf === 'gemelo'} onClick={() => setModo('gemelo')}><i className="dot sim" />Simulación</button>
-            <button className={modo === 'delta' ? 'on delta' : ''} aria-pressed={modo === 'delta'} disabled={isBase} title={isBase ? 'Elige una propuesta para comparar con el actual' : 'Cambio de velocidad vs el escenario actual'} onClick={() => setModo('delta')}>Δ vs actual</button>
-            <button className={modoEf === 'real' ? 'on real' : ''} aria-pressed={modoEf === 'real'} disabled={!ev} onClick={() => setModo('real')}><i className="dot real" />Dato real</button>
+            <button className={modoEf === 'gemelo' ? 'on sim' : ''} aria-pressed={modoEf === 'gemelo'} onClick={() => setModo('gemelo')} title="Velocidad simulada en cada calle"><i className="dot sim" />Simulación</button>
+            {!isBase && <button className={modo === 'delta' ? 'on delta' : ''} aria-pressed={modo === 'delta'} onClick={() => setModo('delta')} title="Verde: la calle mejora con la propuesta; rojo: empeora">Comparar con hoy</button>}
+            {ev && <button className={modoEf === 'real' ? 'on real' : ''} aria-pressed={modoEf === 'real'} onClick={() => setModo('real')} title="Velocidades medidas (Mapbox), promedio de días hábiles"><i className="dot real" />Medido hoy</button>}
           </div>
           {!panelAbierto && <div className="min-resumen" onClick={() => setPanelAbierto(true)} {...teclado(() => setPanelAbierto(true))} aria-label="Abrir panel">
             <b>{S.etiqueta}</b>{!isBase && <span className={`num ${pct(k.demora_total_vehh, ka.demora_total_vehh) < 0 ? 'good' : 'bad'}`}> {fmt(pct(k.demora_total_vehh, ka.demora_total_vehh))} % demora</span>}
@@ -771,8 +771,6 @@ export default function App() {
 
         <div className="topbar">
           <div className="seg">
-            <button className={microVis && fcd ? 'on micro' : ''} aria-pressed={!!(microVis && fcd)} disabled={!fcd} onClick={() => (microVis && microOn ? setMicroVis(false) : verMicro())}
-              title={fcd ? 'Trayectorias SUMO vehículo a vehículo' : 'Sin trayectorias SUMO para este escenario'}>Micro SUMO</button>
             <button onClick={ver3d} title="Acerca la cámara al cruce en 3D: edificios y cada auto simulado">Ver en 3D</button>
             <button className={auto3d ? 'on' : ''} aria-pressed={auto3d} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa al acercar y lo aplana al alejar">Inclinar al acercar</button>
           </div>
@@ -786,7 +784,7 @@ export default function App() {
           <div className="tl">
             <input type="range" min={0} max={data.t_min[data.t_min.length - 1] * 60} step={1} value={tSec} onChange={e => setTSec(+e.target.value)} aria-label="Hora" />
             <div className="tl-ticks">{Array.from({ length: Math.floor(data.t_min[data.t_min.length - 1] / (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)) + 1 }, (_, i) => i * (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)).map(m => <span key={m} style={{ left: `${(m / data.t_min[data.t_min.length - 1]) * 100}%` }}>{clock(data.hora_inicio, m)}</span>)}
-              {data.fin_punta_min && data.fin_punta_min < data.t_min[data.t_min.length - 1] && <span className="tl-vaciado" aria-hidden="true" style={{ left: `${(data.fin_punta_min / data.t_min[data.t_min.length - 1]) * 100}%`, right: 0 }} title="Después del cierre de la punta: vaciado de la red" ><em>vaciado</em></span>}
+              {data.fin_punta_min && data.fin_punta_min < data.t_min[data.t_min.length - 1] && <span className="tl-vaciado" aria-hidden="true" style={{ left: `${(data.fin_punta_min / data.t_min[data.t_min.length - 1]) * 100}%`, right: 0 }} title="Después del cierre de la punta: los autos que quedan terminan de salir" ><em>vaciado</em></span>}
               {fr && <span className="tl-micro" style={{ left: `${(fr[0] / 60 / data.t_min[data.t_min.length - 1]) * 100}%`, width: `${((fr[1] - fr[0]) / 60 / data.t_min[data.t_min.length - 1]) * 100}%` }} title="Vista detallada" />}
             </div>
           </div>
