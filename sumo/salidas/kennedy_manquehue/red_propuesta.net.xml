@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-05T23:43:07.224645-04:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-06T02:49:50.054215-04:00 by Eclipse SUMO netconvert 1.29.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -48,12 +48,12 @@
         <lane id=":K_dn.250_0_2" index="2" disallow="pedestrian" speed="22.22" length="8.00" shape="1116.50,560.93 1109.32,557.40"/>
     </edge>
     <edge id=":N1_0" function="internal">
-        <lane id=":N1_0_0" index="0" disallow="pedestrian" speed="18.05" length="32.47" shape="1695.71,842.44 1686.46,838.65 1678.82,835.95 1671.93,833.92 1664.96,832.15"/>
+        <lane id=":N1_0_0" index="0" disallow="pedestrian" speed="18.05" length="29.18" shape="1678.23,834.87 1669.65,831.28 1663.09,828.84 1657.21,827.04 1650.69,825.37"/>
     </edge>
     <edge id=":N1_1" function="internal">
-        <lane id=":N1_1_0" index="0" disallow="pedestrian" speed="22.22" length="32.49" shape="1695.71,842.44 1666.30,828.38"/>
-        <lane id=":N1_1_1" index="1" disallow="pedestrian" speed="22.22" length="32.49" shape="1696.98,839.50 1667.67,825.49"/>
-        <lane id=":N1_1_2" index="2" disallow="pedestrian" speed="22.22" length="32.49" shape="1698.25,836.57 1669.05,822.60"/>
+        <lane id=":N1_1_0" index="0" disallow="pedestrian" speed="22.22" length="29.26" shape="1678.23,834.87 1652.03,821.60"/>
+        <lane id=":N1_1_1" index="1" disallow="pedestrian" speed="22.22" length="29.26" shape="1679.50,831.94 1653.40,818.71"/>
+        <lane id=":N1_1_2" index="2" disallow="pedestrian" speed="22.22" length="29.26" shape="1680.77,829.00 1654.77,815.82"/>
     </edge>
     <edge id=":N2_0" function="internal">
         <lane id=":N2_0_0" index="0" disallow="pedestrian" speed="22.22" length="12.69" shape="1344.36,675.44 1332.91,670.02"/>
@@ -63,56 +63,49 @@
     <edge id=":N2_3" function="internal">
         <lane id=":N2_3_0" index="0" disallow="pedestrian" speed="8.94" length="17.11" shape="1343.05,661.58 1339.60,667.28 1336.53,671.07 1333.85,672.95 1331.55,672.92"/>
     </edge>
-    <edge id=":R_off.200_0" function="internal">
-        <lane id=":R_off.200_0_0" index="0" disallow="pedestrian" speed="13.89" length="8.40" shape="1574.09,801.84 1566.53,799.24"/>
-        <lane id=":R_off.200_0_1" index="1" disallow="pedestrian" speed="13.89" length="8.40" shape="1574.09,801.84 1571.94,800.53 1570.84,798.99 1569.74,797.47 1567.57,796.21"/>
-    </edge>
-    <edge id=":R_off.200_w0" function="walkingarea">
-        <lane id=":R_off.200_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="2.00" shape="1566.01,800.75 1565.37,802.64 1572.91,805.24 1573.60,803.37"/>
-    </edge>
     <edge id=":T1_0" function="internal">
-        <lane id=":T1_0_0" index="0" disallow="pedestrian" speed="6.35" length="5.28" shape="1520.52,783.48 1517.88,782.99 1515.84,783.50 1515.51,783.86"/>
+        <lane id=":T1_0_0" index="0" disallow="pedestrian" speed="6.35" length="5.28" shape="1521.08,780.29 1518.44,779.79 1516.40,780.31 1516.06,780.67"/>
     </edge>
     <edge id=":T1_1" function="internal">
-        <lane id=":T1_1_0" index="0" disallow="pedestrian" speed="9.66" length="20.66" shape="1521.56,780.46 1513.40,777.46 1507.71,774.90 1504.48,772.77 1503.71,771.07"/>
-        <lane id=":T1_1_1" index="1" disallow="pedestrian" speed="8.95" length="17.60" shape="1521.56,780.46 1514.73,777.91 1509.99,775.65 1507.34,773.69 1506.77,772.02"/>
+        <lane id=":T1_1_0" index="0" disallow="pedestrian" speed="9.55" length="20.17" shape="1521.08,780.29 1513.13,777.37 1507.59,774.86 1504.45,772.76 1503.71,771.07"/>
+        <lane id=":T1_1_1" index="1" disallow="pedestrian" speed="8.83" length="17.11" shape="1521.08,780.29 1514.46,777.82 1509.87,775.61 1507.31,773.68 1506.77,772.02"/>
     </edge>
     <edge id=":T1_9" function="internal">
-        <lane id=":T1_9_0" index="0" disallow="pedestrian" speed="6.35" length="4.29" shape="1515.51,783.86 1514.41,785.03 1513.57,787.58"/>
+        <lane id=":T1_9_0" index="0" disallow="pedestrian" speed="6.35" length="4.29" shape="1516.06,780.67 1514.96,781.84 1514.13,784.39"/>
     </edge>
     <edge id=":T1_3" function="internal">
-        <lane id=":T1_3_0" index="0" disallow="pedestrian" speed="13.89" length="13.37" shape="1515.94,774.85 1514.92,778.55 1514.46,781.14 1514.14,783.77 1513.57,787.58"/>
-        <lane id=":T1_3_1" index="1" disallow="pedestrian" speed="13.89" length="13.37" shape="1512.88,773.90 1511.83,777.72 1511.34,780.39 1511.01,783.09 1510.42,787.02"/>
-        <lane id=":T1_3_2" index="2" disallow="pedestrian" speed="13.89" length="13.37" shape="1509.82,772.96 1508.74,776.89 1508.23,779.63 1507.88,782.42 1507.27,786.46"/>
+        <lane id=":T1_3_0" index="0" disallow="pedestrian" speed="13.89" length="10.13" shape="1515.94,774.85 1515.17,777.62 1514.81,779.56 1514.56,781.53 1514.13,784.39"/>
+        <lane id=":T1_3_1" index="1" disallow="pedestrian" speed="13.89" length="10.13" shape="1512.88,773.90 1512.08,776.79 1511.70,778.81 1511.43,780.86 1510.98,783.83"/>
+        <lane id=":T1_3_2" index="2" disallow="pedestrian" speed="13.89" length="10.13" shape="1509.82,772.96 1508.99,775.96 1508.58,778.06 1508.30,780.19 1507.83,783.27"/>
     </edge>
     <edge id=":T1_6" function="internal">
-        <lane id=":T1_6_0" index="0" disallow="pedestrian" speed="13.89" length="14.63" shape="1496.26,784.50 1500.65,770.13"/>
-        <lane id=":T1_6_1" index="1" disallow="pedestrian" speed="13.89" length="14.63" shape="1499.44,785.06 1503.71,771.07"/>
-        <lane id=":T1_6_2" index="2" disallow="pedestrian" speed="13.89" length="14.63" shape="1502.61,785.63 1506.77,772.02"/>
+        <lane id=":T1_6_0" index="0" disallow="pedestrian" speed="13.89" length="11.38" shape="1497.21,781.39 1500.65,770.13"/>
+        <lane id=":T1_6_1" index="1" disallow="pedestrian" speed="13.89" length="11.38" shape="1500.38,781.95 1503.71,771.07"/>
+        <lane id=":T1_6_2" index="2" disallow="pedestrian" speed="13.89" length="11.38" shape="1503.56,782.52 1506.77,772.02"/>
     </edge>
-    <edge id=":T1_c0" function="crossing" crossingEdges="R_off.200">
-        <lane id=":T1_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="1520.18,778.30 1518.11,784.35" outlineShape="1522.07,778.94 1520.00,785.00 1519.97,785.09 1520.00,785.00 1518.73,784.69 1517.64,784.69 1516.73,785.01 1516.02,785.64 1515.93,785.80 1516.22,783.70 1518.29,777.65 1518.44,777.22 1519.26,777.75 1520.51,778.35"/>
+    <edge id=":T1_c0" function="crossing" crossingEdges="R_off">
+        <lane id=":T1_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="1519.70,778.13 1518.67,781.16" outlineShape="1521.59,778.78 1520.56,781.81 1519.28,781.49 1518.19,781.50 1517.29,781.82 1516.58,782.45 1516.49,782.61 1516.77,780.51 1517.81,777.48 1518.45,775.62 1517.47,775.32 1517.42,775.93 1517.67,776.53 1518.21,777.11 1519.05,777.68 1520.17,778.23"/>
     </edge>
     <edge id=":T1_c1" function="crossing" crossingEdges="MQS_mid MQN_mid">
-        <lane id=":T1_c1_0" index="0" allow="pedestrian" speed="2.78" length="19.20" width="4.00" shape="1498.53,771.57 1516.88,777.23" outlineShape="1499.12,769.66 1517.47,775.32 1517.44,775.93 1517.73,776.54 1518.33,777.15 1519.26,777.75 1516.29,779.14 1497.94,773.48"/>
+        <lane id=":T1_c1_0" index="0" allow="pedestrian" speed="2.78" length="19.20" width="4.00" shape="1498.53,771.57 1516.88,777.23" outlineShape="1499.12,769.66 1517.47,775.32 1517.42,775.93 1517.67,776.53 1518.21,777.11 1519.05,777.68 1519.18,777.74 1516.29,779.14 1497.94,773.48"/>
     </edge>
     <edge id=":T1_c2" function="crossing" crossingEdges="MQS_up">
-        <lane id=":T1_c2_0" index="0" allow="pedestrian" speed="2.78" length="9.63" width="4.00" shape="1504.72,784.18 1495.32,782.12" outlineShape="1504.39,786.16 1494.79,784.05 1495.74,780.16 1505.15,782.23 1504.29,786.13 1505.15,782.23"/>
+        <lane id=":T1_c2_0" index="0" allow="pedestrian" speed="2.78" length="9.63" width="4.00" shape="1505.67,781.07 1496.26,779.01" outlineShape="1505.24,783.03 1495.83,780.97 1494.89,776.66 1493.67,780.64 1495.59,781.23 1495.83,780.97 1496.69,777.06 1506.10,779.12 1506.90,779.29 1506.25,783.00"/>
     </edge>
     <edge id=":T1_c3" function="crossing" crossingEdges="MQN_out">
-        <lane id=":T1_c3_0" index="0" allow="pedestrian" speed="2.78" length="9.60" width="4.00" shape="1515.49,785.89 1506.04,784.21" outlineShape="1515.24,787.87 1505.59,786.16 1506.39,782.24 1505.69,786.18 1506.39,782.24 1515.84,783.92 1517.81,784.69 1517.64,784.69 1516.73,785.01 1516.02,785.64 1515.49,786.59"/>
+        <lane id=":T1_c3_0" index="0" allow="pedestrian" speed="2.78" length="9.60" width="4.00" shape="1516.05,782.70 1506.59,781.03" outlineShape="1515.80,784.68 1506.15,782.98 1506.94,779.06 1506.25,783.00 1506.94,779.06 1516.40,780.73 1518.37,781.50 1518.19,781.50 1517.29,781.82 1516.58,782.45 1516.05,783.40"/>
     </edge>
     <edge id=":T1_w0" function="walkingarea">
-        <lane id=":T1_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.33" width="4.00" shape="1515.15,787.87 1517.12,788.21 1519.35,786.89 1520.00,785.00 1518.73,784.69 1517.64,784.69 1516.73,785.01 1516.02,785.64 1515.49,786.59"/>
+        <lane id=":T1_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.33" width="4.00" shape="1515.70,784.67 1517.67,785.02 1519.91,783.70 1520.56,781.81 1519.28,781.49 1518.19,781.50 1517.29,781.82 1516.58,782.45 1516.05,783.40"/>
     </edge>
     <edge id=":T1_w1" function="walkingarea">
-        <lane id=":T1_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.97" width="4.00" shape="1522.07,778.94 1519.38,775.91 1517.47,775.32 1517.44,775.93 1517.73,776.54 1518.33,777.15 1519.26,777.75 1520.51,778.35"/>
+        <lane id=":T1_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.67" width="4.00" shape="1521.59,778.78 1519.38,775.91 1517.47,775.32 1517.42,775.93 1517.67,776.53 1518.21,777.11 1519.05,777.68 1520.17,778.23"/>
     </edge>
     <edge id=":T1_w2" function="walkingarea">
-        <lane id=":T1_w2_0" index="0" allow="pedestrian" speed="2.78" length="9.59" width="4.00" shape="1497.94,773.48 1499.12,769.66 1497.21,769.07 1492.73,783.74 1494.64,784.33 1494.89,784.07 1495.74,780.16"/>
+        <lane id=":T1_w2_0" index="0" allow="pedestrian" speed="2.78" length="7.44" width="4.00" shape="1497.94,773.48 1499.12,769.66 1497.21,769.07 1493.67,780.64 1495.59,781.23 1495.83,780.97 1496.69,777.06"/>
     </edge>
     <edge id=":T1_w3" function="walkingarea">
-        <lane id=":T1_w3_0" index="0" allow="pedestrian" speed="2.78" length="1.32" width="4.00" shape="1506.39,782.24 1505.69,786.18 1504.29,786.13 1505.15,782.23"/>
+        <lane id=":T1_w3_0" index="0" allow="pedestrian" speed="2.78" length="0.93" width="4.00" shape="1506.94,779.06 1506.25,783.00 1505.24,783.03 1506.10,779.12"/>
     </edge>
     <edge id=":T2_0" function="internal">
         <lane id=":T2_0_0" index="0" disallow="pedestrian" speed="13.89" length="8.27" shape="1535.52,711.79 1532.97,719.64"/>
@@ -167,14 +160,14 @@
         <lane id="K_dn.250_2" index="2" disallow="pedestrian" speed="22.22" length="1246.00" shape="1109.32,557.40 953.53,480.90 676.79,334.38 382.23,181.09 265.55,100.09 213.25,72.18 131.18,38.45 76.54,20.89 -0.39,1.55"/>
     </edge>
     <edge id="K_mid" from="N1" to="N2" name="Kennedy expresa bajo Manquehue" priority="13" length="400.00">
-        <lane id="K_mid_0" index="0" disallow="pedestrian" speed="22.22" length="400.00" shape="1666.30,828.38 1344.36,675.44"/>
-        <lane id="K_mid_1" index="1" disallow="pedestrian" speed="22.22" length="400.00" shape="1667.67,825.49 1345.74,672.55"/>
-        <lane id="K_mid_2" index="2" disallow="pedestrian" speed="22.22" length="400.00" shape="1669.05,822.60 1347.11,669.66"/>
+        <lane id="K_mid_0" index="0" disallow="pedestrian" speed="22.22" length="400.00" shape="1652.03,821.60 1344.36,675.44"/>
+        <lane id="K_mid_1" index="1" disallow="pedestrian" speed="22.22" length="400.00" shape="1653.40,818.71 1345.74,672.55"/>
+        <lane id="K_mid_2" index="2" disallow="pedestrian" speed="22.22" length="400.00" shape="1654.77,815.82 1347.11,669.66"/>
     </edge>
     <edge id="K_up" from="O_K" to="N1" name="Kennedy expresa (oriente de Manquehue)" priority="13" length="1500.00">
-        <lane id="K_up_0" index="0" disallow="pedestrian" speed="22.22" length="1500.00" shape="3074.68,1439.34 1695.71,842.44"/>
-        <lane id="K_up_1" index="1" disallow="pedestrian" speed="22.22" length="1500.00" shape="3075.95,1436.41 1696.98,839.50"/>
-        <lane id="K_up_2" index="2" disallow="pedestrian" speed="22.22" length="1500.00" shape="3077.22,1433.47 1698.25,836.57"/>
+        <lane id="K_up_0" index="0" disallow="pedestrian" speed="22.22" length="1500.00" shape="3074.68,1439.34 1678.23,834.87"/>
+        <lane id="K_up_1" index="1" disallow="pedestrian" speed="22.22" length="1500.00" shape="3075.95,1436.41 1679.50,831.94"/>
+        <lane id="K_up_2" index="2" disallow="pedestrian" speed="22.22" length="1500.00" shape="3077.22,1433.47 1680.77,829.00"/>
     </edge>
     <edge id="MQN_mid" from="T2" to="T1" name="Manquehue norte, puente sobre Kennedy" priority="7" length="150.00">
         <lane id="MQN_mid_0" index="0" allow="pedestrian" speed="13.89" length="150.00" width="2.00" shape="1535.45,720.41 1518.42,775.61"/>
@@ -183,10 +176,10 @@
         <lane id="MQN_mid_3" index="3" disallow="pedestrian" speed="13.89" length="150.00" shape="1526.85,717.75 1509.82,772.96"/>
     </edge>
     <edge id="MQN_out" from="T1" to="D_MQN" name="Manquehue hacia el norte (salida)" priority="7" length="600.00" shape="1507.81,774.06 1486.28,897.55 1461.73,1003.65 1432.55,1168.90 1418.09,1302.88 1412.97,1364.55">
-        <lane id="MQN_out_0" index="0" allow="pedestrian" speed="13.89" length="600.00" width="2.00" shape="1516.13,788.04 1496.67,899.66 1472.12,1005.77 1443.05,1170.39 1428.64,1303.89 1423.53,1365.43"/>
-        <lane id="MQN_out_1" index="1" disallow="pedestrian" speed="13.89" length="600.00" shape="1513.57,787.58 1494.12,899.14 1469.57,1005.25 1440.47,1170.03 1426.05,1303.64 1420.94,1365.21"/>
-        <lane id="MQN_out_2" index="2" disallow="pedestrian" speed="13.89" length="600.00" shape="1510.42,787.02 1490.99,898.50 1466.43,1004.61 1437.30,1169.58 1422.87,1303.34 1417.75,1364.95"/>
-        <lane id="MQN_out_3" index="3" disallow="pedestrian" speed="13.89" length="600.00" shape="1507.27,786.46 1487.85,897.87 1463.30,1003.97 1434.13,1169.13 1419.68,1303.03 1414.56,1364.68"/>
+        <lane id="MQN_out_0" index="0" allow="pedestrian" speed="13.89" length="600.00" width="2.00" shape="1516.69,784.85 1496.67,899.66 1472.12,1005.77 1443.05,1170.39 1428.64,1303.89 1423.53,1365.43"/>
+        <lane id="MQN_out_1" index="1" disallow="pedestrian" speed="13.89" length="600.00" shape="1514.13,784.39 1494.12,899.14 1469.57,1005.25 1440.47,1170.03 1426.05,1303.64 1420.94,1365.21"/>
+        <lane id="MQN_out_2" index="2" disallow="pedestrian" speed="13.89" length="600.00" shape="1510.98,783.83 1490.99,898.50 1466.43,1004.61 1437.30,1169.58 1422.87,1303.34 1417.75,1364.95"/>
+        <lane id="MQN_out_3" index="3" disallow="pedestrian" speed="13.89" length="600.00" shape="1507.83,783.27 1487.85,897.87 1463.30,1003.97 1434.13,1169.13 1419.68,1303.03 1414.56,1364.68"/>
     </edge>
     <edge id="MQN_up" from="O_MQN" to="T2" name="Manquehue Norte hacia el norte (acceso sur)" priority="7" length="600.00" shape="1718.83,145.58 1637.19,400.40 1526.94,712.05">
         <lane id="MQN_up_0" index="0" allow="pedestrian" speed="13.89" length="600.00" width="2.00" shape="1728.92,148.81 1647.24,403.79 1538.00,712.57"/>
@@ -207,19 +200,14 @@
         <lane id="MQS_out_3" index="3" disallow="pedestrian" speed="13.89" length="600.00" shape="1526.26,708.88 1571.88,564.08 1611.37,429.37 1701.67,140.23"/>
     </edge>
     <edge id="MQS_up" from="O_ESC" to="T1" name="Manquehue Norte hacia el sur (acceso norte)" priority="7" length="600.00" shape="1400.22,1360.57 1412.15,1211.53 1428.69,1100.83 1495.52,814.34 1507.81,774.06">
-        <lane id="MQS_up_0" index="0" allow="pedestrian" speed="13.89" length="600.00" width="2.00" shape="1389.65,1359.72 1401.61,1210.32 1418.27,1098.84 1485.28,811.59 1493.68,784.04"/>
-        <lane id="MQS_up_1" index="1" disallow="pedestrian" speed="13.89" length="600.00" shape="1392.25,1359.93 1404.20,1210.62 1420.83,1099.33 1487.79,812.26 1496.26,784.50"/>
-        <lane id="MQS_up_2" index="2" disallow="pedestrian" speed="13.89" length="600.00" shape="1395.44,1360.19 1407.38,1210.98 1423.97,1099.93 1490.88,813.09 1499.44,785.06"/>
-        <lane id="MQS_up_3" index="3" disallow="pedestrian" speed="13.89" length="600.00" shape="1398.63,1360.44 1410.56,1211.35 1427.12,1100.53 1493.97,813.92 1502.61,785.63"/>
+        <lane id="MQS_up_0" index="0" allow="pedestrian" speed="13.89" length="600.00" width="2.00" shape="1389.65,1359.72 1401.61,1210.32 1418.27,1098.84 1485.28,811.59 1494.63,780.93"/>
+        <lane id="MQS_up_1" index="1" disallow="pedestrian" speed="13.89" length="600.00" shape="1392.25,1359.93 1404.20,1210.62 1420.83,1099.33 1487.79,812.26 1497.21,781.39"/>
+        <lane id="MQS_up_2" index="2" disallow="pedestrian" speed="13.89" length="600.00" shape="1395.44,1360.19 1407.38,1210.98 1423.97,1099.93 1490.88,813.09 1500.38,781.95"/>
+        <lane id="MQS_up_3" index="3" disallow="pedestrian" speed="13.89" length="600.00" shape="1398.63,1360.44 1410.56,1211.35 1427.12,1100.53 1493.97,813.92 1503.56,782.52"/>
     </edge>
-    <edge id="R_off" from="N1" to="R_off.200" name="Salida Kennedy a Manquehue" priority="9" length="179.56" shape="1700.26,839.13 1639.96,824.39 1573.91,800.07 1570.83,799.02">
-        <lane id="R_off_0" index="0" allow="pedestrian" speed="13.89" length="179.56" width="2.00" shape="1664.34,834.67 1638.73,828.41 1573.26,804.30"/>
-        <lane id="R_off_1" index="1" disallow="pedestrian" speed="13.89" length="179.56" shape="1664.96,832.15 1639.49,825.92 1574.09,801.84"/>
-    </edge>
-    <edge id="R_off.200" from="R_off.200" to="T1" name="Salida Kennedy a Manquehue" priority="9" length="85.47">
-        <lane id="R_off.200_0" index="0" allow="pedestrian" speed="13.89" length="85.47" width="2.00" shape="1565.69,801.70 1519.68,785.94"/>
-        <lane id="R_off.200_1" index="1" disallow="pedestrian" speed="13.89" length="85.47" shape="1566.53,799.24 1520.52,783.48"/>
-        <lane id="R_off.200_2" index="2" disallow="pedestrian" speed="13.89" length="85.47" shape="1567.57,796.21 1521.56,780.46"/>
+    <edge id="R_off" from="N1" to="T1" name="Salida Kennedy a Manquehue" priority="9" length="300.00" shape="1701.02,836.02 1640.90,821.33 1575.01,797.06 1507.81,774.06">
+        <lane id="R_off_0" index="0" allow="pedestrian" speed="13.89" length="300.00" width="2.00" shape="1650.07,827.89 1639.67,825.35 1573.60,801.02 1520.23,782.75"/>
+        <lane id="R_off_1" index="1" disallow="pedestrian" speed="13.89" length="300.00" shape="1650.69,825.37 1640.43,822.86 1574.47,798.57 1521.08,780.29"/>
     </edge>
     <edge id="R_on" from="T2" to="N2" name="Entrada Manquehue a Kennedy" priority="9" length="300.00" shape="1526.94,712.05 1403.93,658.13 1357.45,631.99 1339.70,664.37">
         <lane id="R_on_0" index="0" allow="pedestrian" speed="13.89" length="300.00" width="2.00" shape="1513.13,710.58 1402.05,661.89 1359.09,637.73 1345.33,662.83"/>
@@ -250,7 +238,7 @@
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="N1" type="priority" x="1701.02" y="836.02" incLanes="K_up_0 K_up_1 K_up_2" intLanes=":N1_0_0 :N1_1_0 :N1_1_1 :N1_1_2" shape="1695.07,843.91 1698.89,835.10 1669.73,821.16 1665.61,829.83 1665.34,830.59 1664.11,835.65 1670.78,837.14 1675.78,838.06 1679.91,838.82 1683.97,839.78 1688.75,841.35">
+    <junction id="N1" type="priority" x="1701.02" y="836.02" incLanes="K_up_0 K_up_1 K_up_2" intLanes=":N1_0_0 :N1_1_0 :N1_1_1 :N1_1_2" shape="1677.60,836.34 1681.41,827.53 1655.46,814.38 1651.34,823.05 1651.07,823.81 1649.83,828.87 1655.82,830.21 1660.31,831.05 1664.00,831.74 1667.64,832.62 1671.93,834.04">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>
@@ -265,11 +253,7 @@
     <junction id="O_ESC" type="dead_end" x="1400.22" y="1360.57" incLanes="" intLanes="" shape="1400.22,1360.57 1388.66,1359.64"/>
     <junction id="O_K" type="dead_end" x="3077.86" y="1432.00" incLanes="" intLanes="" shape="3077.86,1432.00 3074.05,1440.81"/>
     <junction id="O_MQN" type="dead_end" x="1718.83" y="145.58" incLanes="" intLanes="" shape="1718.83,145.58 1729.88,149.12"/>
-    <junction id="R_off.200" type="priority" x="1571.87" y="795.99" incLanes="R_off_0 R_off_1" intLanes=":R_off.200_0_0 :R_off.200_0_1" shape="1572.93,805.25 1574.61,800.33 1572.03,798.52 1571.36,797.48 1570.69,796.44 1569.70,795.49 1568.09,794.69 1565.37,802.64">
-        <request index="0" response="00" foes="00" cont="0"/>
-        <request index="1" response="00" foes="00" cont="0"/>
-    </junction>
-    <junction id="T1" type="traffic_light" x="1507.81" y="774.06" incLanes="R_off.200_0 R_off.200_1 R_off.200_2 MQN_mid_0 MQN_mid_1 MQN_mid_2 MQN_mid_3 MQS_up_0 MQS_up_1 MQS_up_2 MQS_up_3 :T1_w1_0 :T1_w2_0 :T1_w3_0 :T1_w0_0" intLanes=":T1_9_0 :T1_1_0 :T1_1_1 :T1_3_0 :T1_3_1 :T1_3_2 :T1_6_0 :T1_6_1 :T1_6_2 :T1_c0_0 :T1_c1_0 :T1_c2_0 :T1_c3_0" shape="1519.35,786.89 1522.07,778.94 1520.31,778.11 1519.76,777.62 1519.42,777.09 1519.29,776.52 1519.38,775.91 1497.21,769.07 1492.69,783.86 1517.12,788.21 1517.52,787.19 1517.85,786.90 1518.26,786.75 1518.77,786.75">
+    <junction id="T1" type="traffic_light" x="1507.81" y="774.06" incLanes="R_off_0 R_off_1 MQN_mid_0 MQN_mid_1 MQN_mid_2 MQN_mid_3 MQS_up_0 MQS_up_1 MQS_up_2 MQS_up_3 :T1_w1_0 :T1_w2_0 :T1_w3_0 :T1_w0_0" intLanes=":T1_9_0 :T1_1_0 :T1_1_1 :T1_3_0 :T1_3_1 :T1_3_2 :T1_6_0 :T1_6_1 :T1_6_2 :T1_c0_0 :T1_c1_0 :T1_c2_0 :T1_c3_0" shape="1519.91,783.70 1521.59,778.78 1520.10,778.03 1519.64,777.58 1519.36,777.08 1519.28,776.52 1519.38,775.91 1497.21,769.07 1493.64,780.76 1517.67,785.02 1518.08,784.00 1518.40,783.70 1518.82,783.56 1519.32,783.55">
         <request index="0"  response="1001000111000" foes="1001000111000" cont="1"/>
         <request index="1"  response="0011111111000" foes="0011111111000" cont="0"/>
         <request index="2"  response="0011111111000" foes="0011111111000" cont="0"/>
@@ -298,7 +282,7 @@
         <request index="10" response="00000000000" foes="00011110111" cont="0"/>
     </junction>
 
-    <junction id=":T1_9_0" type="internal" x="1515.51" y="783.86" incLanes=":T1_0_0" intLanes=":T1_3_0 :T1_3_1 :T1_3_2 :T1_c0_0 :T1_c3_0"/>
+    <junction id=":T1_9_0" type="internal" x="1516.06" y="780.67" incLanes=":T1_0_0" intLanes=":T1_3_0 :T1_3_1 :T1_3_2 :T1_c0_0 :T1_c3_0"/>
     <junction id=":T2_8_0" type="internal" x="1528.08" y="711.19" incLanes=":T2_3_0 MQS_mid_1 MQS_mid_2 MQS_mid_3" intLanes=":T2_4_0 :T2_5_0 :T2_5_1 :T2_5_2 :T2_c0_0 :T2_c1_0"/>
     <junction id=":T2_9_0" type="internal" x="1517.39" y="710.82" incLanes=":T2_4_0" intLanes=":T2_3_0 :T2_c1_0 :T2_c2_0"/>
 
@@ -326,11 +310,9 @@
     <connection from="MQS_up" to="MQS_mid" fromLane="1" toLane="1" via=":T1_6_0" tl="T1" linkIndex="6" dir="s" state="o"/>
     <connection from="MQS_up" to="MQS_mid" fromLane="2" toLane="2" via=":T1_6_1" tl="T1" linkIndex="7" dir="s" state="o"/>
     <connection from="MQS_up" to="MQS_mid" fromLane="3" toLane="3" via=":T1_6_2" tl="T1" linkIndex="8" dir="s" state="o"/>
-    <connection from="R_off" to="R_off.200" fromLane="1" toLane="1" via=":R_off.200_0_0" dir="s" state="M"/>
-    <connection from="R_off" to="R_off.200" fromLane="1" toLane="2" via=":R_off.200_0_1" dir="s" state="M"/>
-    <connection from="R_off.200" to="MQN_out" fromLane="1" toLane="1" via=":T1_0_0" tl="T1" linkIndex="0" dir="r" state="o"/>
-    <connection from="R_off.200" to="MQS_mid" fromLane="2" toLane="2" via=":T1_1_0" tl="T1" linkIndex="1" dir="l" state="o"/>
-    <connection from="R_off.200" to="MQS_mid" fromLane="2" toLane="3" via=":T1_1_1" tl="T1" linkIndex="2" dir="l" state="o"/>
+    <connection from="R_off" to="MQN_out" fromLane="1" toLane="1" via=":T1_0_0" tl="T1" linkIndex="0" dir="r" state="o"/>
+    <connection from="R_off" to="MQS_mid" fromLane="1" toLane="2" via=":T1_1_0" tl="T1" linkIndex="1" dir="l" state="o"/>
+    <connection from="R_off" to="MQS_mid" fromLane="1" toLane="3" via=":T1_1_1" tl="T1" linkIndex="2" dir="l" state="o"/>
     <connection from="R_on" to="K_dn" fromLane="1" toLane="0" via=":N2_3_0" dir="l" state="M"/>
 
     <connection from=":K_dn.250_0" to="K_dn.250" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -344,8 +326,6 @@
     <connection from=":N2_0" to="K_dn" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":N2_0" to="K_dn" fromLane="2" toLane="3" dir="s" state="M"/>
     <connection from=":N2_3" to="K_dn" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":R_off.200_0" to="R_off.200" fromLane="0" toLane="1" dir="s" state="M"/>
-    <connection from=":R_off.200_0" to="R_off.200" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":T1_0" to="MQN_out" fromLane="0" toLane="1" via=":T1_9_0" dir="r" state="m"/>
     <connection from=":T1_9" to="MQN_out" fromLane="0" toLane="1" dir="r" state="m"/>
     <connection from=":T1_1" to="MQS_mid" fromLane="0" toLane="2" dir="l" state="M"/>
@@ -367,15 +347,13 @@
     <connection from=":T2_5" to="MQS_out" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":T2_5" to="MQS_out" fromLane="2" toLane="3" dir="s" state="M"/>
 
-    <connection from=":R_off.200_w0" to="R_off.200" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="R_off" to=":R_off.200_w0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_c0" to=":T1_w0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_c1" to=":T1_w1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_c2" to=":T1_w2" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_c3" to=":T1_w3" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_w0" to=":T1_c3" fromLane="0" toLane="0" tl="T1" linkIndex="12" dir="s" state="M"/>
     <connection from=":T1_w0" to="MQN_out" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="R_off.200" to=":T1_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="R_off" to=":T1_w0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_w1" to=":T1_c0" fromLane="0" toLane="0" tl="T1" linkIndex="9" dir="s" state="M"/>
     <connection from="MQN_mid" to=":T1_w1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":T1_w2" to=":T1_c1" fromLane="0" toLane="0" tl="T1" linkIndex="10" dir="s" state="M"/>

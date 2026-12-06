@@ -13,7 +13,9 @@ parametros:
 demanda:
   hora_inicio: 6.5
   intervalo_min: 15
-  forma: [0.60, 0.70, 0.80, 0.90, 1.00, 1.00, 1.00, 0.95, 0.85, 0.70, 0.60, 0.50]
+  # C2: forma corrida 2 franjas (punta 07:45-08:30), mejor ajuste O3 de Oscar a velocidades observadas
+  # (antes [0.60, 0.70, 0.80, 0.90, 1.00, 1.00, 1.00, 0.95, 0.85, 0.70, 0.60, 0.50])
+  forma: [0.50, 0.60, 0.70, 0.80, 0.90, 1.00, 1.00, 1.00, 1.00, 0.95, 0.85, 0.70]
   fin_punta_min: 180
   vaciado_min: 60
   cv_ruido: 0.08
@@ -31,12 +33,14 @@ enlaces:
   MQN_mid:  {nombre: "Manquehue norte, puente sobre Kennedy", largo_m: 150, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
   MQN_out:  {nombre: "Manquehue hacia el norte (salida)", largo_m: 600, pistas: 3, vel_kmh: 50, grupo: local, aledana: true}
 origenes:
-  O_K:   {enlace: K_up,   punta_vehh: 4800, nombre: "Kennedy desde el oriente", aledana: false, grupo: autopista}
+  O_K:   {enlace: K_up,   punta_vehh: 4800,   # C2: rango 4.400-4.800 (O3)
+           nombre: "Kennedy desde el oriente", aledana: false, grupo: autopista}
   O_MQS: {enlace: MQS_up, punta_vehh: 1800, nombre: "Manquehue desde el norte", grupo: local}
   O_MQN: {enlace: MQN_up, punta_vehh: 1500, nombre: "Manquehue desde el sur", grupo: local}
-  # Punta escolar: apoderados que bajan por Manquehue a dejar alumnos (SUPUESTO de volumen y horario)
-  O_ESC: {enlace: MQS_up, punta_vehh: 600, nombre: "Apoderados punta escolar (bajan por Manquehue hacia el sur)", grupo: local,
-          forma: [0.10, 0.30, 0.70, 1.00, 1.00, 0.80, 0.30, 0.10, 0.05, 0.05, 0.05, 0.05]}
+  # Punta escolar: apoderados que bajan por Manquehue a dejar alumnos. C2: 484 veh/h (rango 165-1.058),
+  # matricula MINEDUC x factores sin fuente (O4, Oscar); forma corrida a la punta observada 07:45-08:15 (O3)
+  O_ESC: {enlace: MQS_up, punta_vehh: 484, nombre: "Apoderados punta escolar (bajan por Manquehue hacia el sur)", grupo: local,
+          forma: [0.05, 0.05, 0.10, 0.30, 0.70, 1.00, 1.00, 0.80, 0.30, 0.10, 0.05, 0.05]}
 
 # Detencion en doble fila / bajada de alumnos frente a colegios en Manquehue al sur del enlace:
 # se pierde 1 de 3 pistas entre 07:15 y 08:15 (SUPUESTO; ubicar colegios reales y medir).
@@ -45,7 +49,7 @@ restricciones_temporales:
 
 prueba_desplazamiento: {tolerancia_rel: 0.05, tolerancia_vehh: 5, tolerancia_fila_m: 50}
 nodos:
-  N1: {tipo: nodo, entra: [K_up], sale: [K_mid, R_off], giros: {K_up: {K_mid: 0.8, R_off: 0.2}}, fifo: 0.3}
+  N1: {tipo: nodo, entra: [K_up], sale: [K_mid, R_off], giros: {K_up: {K_mid: 0.9, R_off: 0.1}}, fifo: 0.3}   # C2: salida 0,10 (O3; antes 0,20; rango 0,10-0,15)
   N2: {tipo: nodo, entra: [K_mid, R_on], sale: [K_dn]}
   T1:
     tipo: nodo
@@ -147,25 +151,25 @@ escenarios:
     medidas: [ramp_metering, semaforo_adaptativo]
     ramp_metering: *metering
     semaforos_adaptativos: [T1, T2]
+  # C2: propuesta AM orientada a Manquehue sur. Metering y ensanche de la salida quedan para la punta PM
+  # (en el mejor ajuste O3 no aportan en AM y el metering empeora: resultados/robustez_o3.md).
   propuesta:
     etiqueta: "Propuesta (misma demanda)"
-    medidas: [ramp_metering, semaforo_adaptativo, ensanche_salida, bahia_escolar]
-    ramp_metering: *metering
+    medidas: [semaforo_adaptativo, bahia_escolar]
     semaforos_adaptativos: [T1, T2]
-    cap_mult: {R_off: 2.0}
     anular_restricciones: [zona_escolar]
     peso_aledana: 2.5        # max-pressure con proteccion de Manquehue (pesa 2,5x la fila en calles vecinas)
+    verde_min_s: 35          # max-pressure acotado: cada fase entre 39 % y 61 % del verde (B2 sobre O3)
   propuesta_escalonada:
     etiqueta: "Propuesta + entrada escolar escalonada (complemento)"
-    medidas: [ramp_metering, semaforo_adaptativo, ensanche_salida, bahia_escolar, escalonamiento_escolar]
-    ramp_metering: *metering
+    medidas: [semaforo_adaptativo, bahia_escolar, escalonamiento_escolar]
     semaforos_adaptativos: [T1, T2]
-    cap_mult: {R_off: 2.0}
     anular_restricciones: [zona_escolar]
     peso_aledana: 2.5        # max-pressure con proteccion de Manquehue (pesa 2,5x la fila en calles vecinas)
-    escalonamiento:
+    verde_min_s: 35
+    escalonamiento:          # bins de la punta escolar corrida (07:45-08:15) y hombros +-30 min
       origenes: [O_ESC]
-      bins_punta: [3, 4]
-      bins_hombro: [1, 7]
+      bins_punta: [5, 6]
+      bins_hombro: [3, 8]
       fraccion_traslado: 0.30
       fraccion_cambio_modal: 0.0

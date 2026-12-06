@@ -95,6 +95,7 @@ class MaxPressure:
         self.cfg = cfg
         self.peso = esc.get("peso_aledana", 1.0)
         self.peso_enlace = esc.get("peso_enlace") or {}
+        self.verde_min = esc.get("verde_min_s")   # override del escenario, igual que el CTM
         self.kj = cfg["parametros"]["dens_jam_vehkm_pista"] / 1000.0
         self.links, cruces = _leer_red(net)
         self.cruces = {nid: {c: e for c, e in cruces.items() if c.startswith(f":{nid}_")}
@@ -129,7 +130,7 @@ class MaxPressure:
                     p -= self._n_rel(e)
                 pres.append(max(p, 0.0) + 1e-3)
             usable = sem["ciclo_s"] - sem.get("perdido_s", 10)
-            gmin = sem.get("verde_min_s", 12)
+            gmin = self.verde_min or sem.get("verde_min_s", 12)
             extra = usable - gmin * len(pres)
             verdes = [gmin + extra * p / sum(pres) for p in pres]
             fases = fases_sumo(sem, self.links[nid], self.cruces[nid], verdes)

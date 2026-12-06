@@ -59,7 +59,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | # | P | Tarea | Responsable | Estado |
 |---|---|---|---|---|
 | C1 | P1 | Verificar `python -m gemelo.todo` y `npm run build` en cada PC | Todos | pendiente |
-| C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Benjamín | pendiente |
+| C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Benjamín | hecha: `docs/RECOMENDACION_COMUN.md` (mejor ajuste O3, propuesta AM en Manquehue sur, metering y ensanche para PM) |
 | C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | pendiente |
 | C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | pendiente |
 | C4 | P3 | Reto opcional El Cortijo | - | pendiente |

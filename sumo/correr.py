@@ -120,8 +120,7 @@ def main():
     if a.peso_mqn:
         esc["peso_enlace"] = {"MQN_up": a.peso_mqn, "MQN_mid": a.peso_mqn}
     if a.verde_min is not None:
-        for nid in esc.get("semaforos_adaptativos", []):
-            cfg["nodos"][nid]["semaforo"]["verde_min_s"] = a.verde_min
+        esc["verde_min_s"] = a.verde_min
     e = a.variante or a.escenario    # nombre de las salidas
     red = out / (a.red or f"red_{a.escenario}.net.xml")
     if not red.exists():

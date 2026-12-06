@@ -53,12 +53,12 @@ Demora total en la punta AM, determinista (mediana Monte Carlo entre paréntesis
 
 | Kennedy x Manquehue (con punta escolar) | veh-h | Demora en Manquehue | Desplaza taco |
 |---|---|---|---|
-| Actual | 522 (640) | 70 | – |
-| Solo semáforos adaptativos + metering | 316 (433) | 78 | Sí |
-| Propuesta, misma demanda | 68 (117) | 0 | No |
-| Propuesta + entrada escolar escalonada (complemento) | 58 (112) | 0 | No |
+| Actual | 432 (442) | 29 | – |
+| Solo semáforos adaptativos + metering | 459 (448) | 64 | Sí |
+| Propuesta AM, misma demanda | 412 (401) | 0 | No |
+| Propuesta AM + entrada escolar escalonada (complemento) | 388 (381) | 0 | No |
 
-Propuesta Kennedy (misma demanda): semáforos max-pressure en ambos cruces del diamante con protección de calles vecinas (la fila en Manquehue pesa 2,5 veces), metering en la entrada a Kennedy, ensanche de la salida Kennedy→Manquehue a 2 pistas y bahía de detención escolar que libera la pista ocupada por apoderados (07:15–08:15). Baja la demora total 87 % en el caso base del YAML (entre 59 % y 90 % en las réplicas) y deja Manquehue sin fila adicional, también en las 10 réplicas Monte Carlo. Los semáforos adaptativos solos mejoran la expresa pero empujan la fila a Manquehue: la prueba lo detecta.
+Propuesta Kennedy AM (misma demanda, recomendación común C2): semáforos max-pressure acotados en ambos cruces del diamante (la fila en Manquehue pesa 2,5 veces y cada fase tiene al menos 35 s de verde) y bahía de detención escolar. Con el mejor ajuste O3 (salida 10 %, forma corrida, escolar 484) baja la demora 5 % y elimina la fila de Manquehue sur; con la entrada escalonada, 10 %. No traslada el taco en ningún punto de la grilla de robustez (`resultados/robustez_o3.md`). Metering y salida a 2 pistas quedan para la punta PM. Los semáforos adaptativos sin acotar (verde mínimo 15 s) y con metering empujan la fila a Manquehue norte: la prueba lo detecta.
 
 Lectura Vespucio (referencia): el metering solo no alcanza porque los ramales guardan pocos vehículos; el beneficio viene de bajar la demanda de punta (incentivo) y de sumar capacidad en el cuello (berma).
 
