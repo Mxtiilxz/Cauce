@@ -165,6 +165,7 @@ export default function App() {
   }, []);
   const [panelAbierto, setPanelAbierto] = useState(() => window.innerWidth > 900);
   const [tSec, setTSec] = useState(0);
+  const costoCuadro = useRef(20);
   const [play, setPlay] = useState(false);
   const [speed, setSpeed] = useState(120);
   const [auto3d, setAuto3d] = useState(true);
@@ -235,11 +236,17 @@ export default function App() {
     if (!play || !data) return;
     const [t0, tEnd] = rango;
     let raf, last = performance.now();
-    const paso = 1000 / (speed <= 30 ? 24 : 12); // micro (10x/30x) más fluido; macro basta con 12 cuadros/s
+    // cuadros/s adaptativos: cada avance del reloj se mide (cálculo de autos + dibujo, hasta el cuadro siguiente)
+    // y el siguiente se agenda según ese costo: 60/s en un equipo con GPU, menos en uno lento, sin bajar la
+    // resolución ni dejar la interfaz trabada.
+    let pend = 0;
     const tick = now => {
+      if (pend) { costoCuadro.current = costoCuadro.current * 0.8 + (now - pend) * 0.2; pend = 0; }
+      const paso = Math.min(83, Math.max(15, costoCuadro.current * 1.6));
       if (now - last >= paso) {
-        const dt = Math.min(0.25, (now - last) / 1000); last = now;
+        const dt = Math.min(0.25, (now - last) / 1000); last = now; pend = now;
         setTSec(t => (t + dt * speed > tEnd || t < t0 ? t0 : t + dt * speed));
+        window.__cuadros = (window.__cuadros || 0) + 1;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -472,7 +479,8 @@ export default function App() {
         out.push({ p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], ux: dist > 0.1 ? dx / dist : 1, uy: dist > 0.1 ? dy / dist : 0, tipo: v.tipo, kmh: (dist / dt) * 3.6 });
       }
     }
-    return ajustarACalles([...out, ...ctm], ejeReal, ejeEsquema, colorCalle, mo, cajas);
+    const res = ajustarACalles([...out, ...ctm], ejeReal, ejeEsquema, colorCalle, mo, cajas);
+    return res;
   }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam, redTr, Str, celdasTr, recTr, ejeReal, ejeEsquema, colorCalle]);
 
 
@@ -492,7 +500,7 @@ export default function App() {
     return L;
   }, [explorar, circulo, data, resExp, cargando]);
 
-  const layers = useMemo(() => {
+  const capasBase = useMemo(() => {
     if (!data || !S) return capasExplorar;
     const L = [...capasExplorar];
     // tramos reales OSM (lazos, retornos, salidas) en todas las vistas: dato real o estado heredado del enlace del gemelo
@@ -569,21 +577,35 @@ export default function App() {
         }));
       }
     }
+    return L;
+  }, [data, S, A, ev, cells, ti, esc, fcd, microOn, microVis, microZona, modoEf, slot, tramoEnlace, linkR, cellColor, cam.p, capasExplorar]);
+
+  // Autos: única capa que cambia en cada cuadro. Va aparte para que deck.gl no reconstruya el resto de las capas
+  // 24 veces por segundo. Sin picking mientras corre la animación (el picking redibuja un búfer extra por cuadro).
+  const capasAutos = useMemo(() => {
+    if (!data || !S || !autos.length) return [];
+    const L = [];
     if (autos.length) {
       {
         // autos (SUMO en la zona y ventana micro, CTM en el resto) como objetos: caja orientada según su rumbo, color = velocidad
         if (cam.p && cam.z >= 16) L.push(new SolidPolygonLayer({
           id: 'autos', data: autos.filter(v => v.poly), getPolygon: v => v.poly, extruded: true,
-          getElevation: v => (v.tipo === 'bus' ? 3.2 : 1.6), getFillColor: v => v.color, pickable: true,
-          material: { ambient: 0.7, diffuse: 0.5 }, updateTriggers: { getPolygon: [tSec], getFillColor: [tSec] },
+          getElevation: v => (v.tipo === 'bus' ? 3.2 : 1.6), getFillColor: v => v.color, pickable: !play,
+          material: { ambient: 0.7, diffuse: 0.5 },
         }));
         else L.push(new ScatterplotLayer({
           id: 'autos-punto', data: autos, getPosition: v => v.p, getRadius: v => (v.tipo === 'peaton' ? 0.6 : 2.4), radiusUnits: 'meters',
           radiusMinPixels: 2, radiusMaxPixels: 4, getFillColor: v => (v.tipo === 'peaton' ? [255, 255, 255, 220] : v.color),
-          updateTriggers: { getPosition: [tSec], getFillColor: [tSec] }, parameters: FLAT,
+          parameters: FLAT,
         }));
       }
     }
+    return L;
+  }, [data, S, autos, cam.p, cam.z, play]);
+
+  const capasSup = useMemo(() => {
+    if (!data || !S) return [];
+    const L = [];
     // tramos que trasladan el taco: encima de las calles (antes quedaban tapados), bajo los pines de medidas
     L.push(new PathLayer({
       id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'pixels',
@@ -621,7 +643,8 @@ export default function App() {
       }));
     }
     return L;
-  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, autos, isBase, cam, capasExplorar, colegios, medidas]);
+  }, [data, S, failIds, colegios, cam.z, isBase, medidas]);
+  const layers = useMemo(() => [...capasBase, ...capasAutos, ...capasSup], [capasBase, capasAutos, capasSup]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;

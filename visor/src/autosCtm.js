@@ -99,7 +99,7 @@ export function grillaEje(lineas) {
       const n = Math.ceil(L / 4);
       for (let k = 0; k <= n; k++) {
         const x = a[0] * mo + (dx * k) / n, y = a[1] * 111320 + (dy * k) / n;
-        const key = `${Math.floor(x / 10)},${Math.floor(y / 10)}`;
+        const key = Math.floor(x / 10) * 1048576 + Math.floor(y / 10);
         if (!g.has(key)) g.set(key, []);
         g.get(key).push([x, y, dx / L, dy / L, ref, vel]);
       }
@@ -110,7 +110,7 @@ export function grillaEje(lineas) {
     const x = p[0] * mo, y = p[1] * 111320, ix = Math.floor(x / 10), iy = Math.floor(y / 10);
     let best = null, bd = r;
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
-      for (const q of g.get(`${ix + dx},${iy + dy}`) || []) {
+      for (const q of g.get((ix + dx) * 1048576 + iy + dy) || []) {
         const d = Math.hypot(q[0] - x, q[1] - y);
         if (d < bd) { bd = d; best = q; }
       }
@@ -144,10 +144,10 @@ export function ajustarACalles(lista, ejeReal, ejeEsquema, colorCalle, mo, cajas
       const x = p[0] * mo, y = p[1] * 111320, ix = Math.floor(x / r), iy = Math.floor(y / r);
       let choca = false;
       for (let dx = -1; dx <= 1 && !choca; dx++) for (let dy = -1; dy <= 1 && !choca; dy++) {
-        for (const q of g.get(`${ix + dx},${iy + dy}`) || []) if (Math.hypot(q[0] - x, q[1] - y) < r) { choca = true; break; }
+        for (const q of g.get((ix + dx) * 1048576 + iy + dy) || []) if (Math.hypot(q[0] - x, q[1] - y) < r) { choca = true; break; }
       }
       if (choca) continue;
-      const k = `${ix},${iy}`;
+      const k = ix * 1048576 + iy;
       if (!g.has(k)) g.set(k, []);
       g.get(k).push([x, y]);
     }
