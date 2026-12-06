@@ -13,6 +13,15 @@
 Entrega: dom 6 dic 13:00. Estado: pendiente / en curso / hecha. P1 = necesaria para la demo, P2 = suma puntos, P3 = si sobra tiempo.
 El commit inicial es la base común del equipo; las tareas de abajo parten desde ahí.
 
+## Explorar Santiago (simular en cualquier punto, 6 dic 03:50)
+Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFVgFFmn. Congelar código a las 11:00; la demo principal sigue siendo Kennedy calibrado.
+| # | P | Tarea | Responsable | Estado |
+|---|---|---|---|---|
+| E1 | P1 | Red OSM de Santiago en teselas + `gemelo/red_osm.py` (contrato 1); validar cifras del catálogo | Oscar (`oscar/red-santiago`) | pendiente |
+| E2 | P1 | `gemelo/autoconfig.py`: red -> cfg CTM + spec 24 h + escenarios del catálogo (contrato 2) | Benjamín (`benjamin/autoconfig`) | pendiente |
+| E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | en curso |
+| E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso |
+
 ## Dueños por área
 
 | Área | Carpetas | Dueño | Apoyo |
