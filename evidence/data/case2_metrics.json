@@ -1,0 +1,937 @@
+{
+ "case": "case2",
+ "slots": 672,
+ "first_slot": "2026-10-05T00:00",
+ "last_slot": "2026-10-11T23:45",
+ "movements": {
+  "KW->KE": {
+   "label": "Kennedy expresa · lado poniente → Kennedy expresa · lado oriente",
+   "length_m": 1780,
+   "freeflow_min": 1.18,
+   "peak": {
+    "slot": "2026-10-06T17:45",
+    "day": "Martes",
+    "hour": "17:45",
+    "tt_min": 1.38,
+    "tti": 1.17,
+    "extra_min": 0.2
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.759,
+    "shared_length_m": 1780,
+    "peak_tti": 1.14,
+    "peak_tti_mapbox_same_segments": 1.18
+   }
+  },
+  "KW->LE": {
+   "label": "Kennedy expresa · lado poniente → Kennedy lateral · lado oriente",
+   "length_m": 1799,
+   "freeflow_min": 2.18,
+   "peak": {
+    "slot": "2026-10-07T07:30",
+    "day": "Miércoles",
+    "hour": "07:30",
+    "tt_min": 2.85,
+    "tti": 1.31,
+    "extra_min": 0.67
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "KW->MS": {
+   "label": "Kennedy expresa · lado poniente → Manquehue Sur",
+   "length_m": 1652,
+   "freeflow_min": 2.43,
+   "peak": {
+    "slot": "2026-10-08T18:00",
+    "day": "Jueves",
+    "hour": "18:00",
+    "tt_min": 4.33,
+    "tti": 1.78,
+    "extra_min": 1.9
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 8.0,
+    "Martes": 8.25,
+    "Miércoles": 8.0,
+    "Jueves": 8.25,
+    "Viernes": 7.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.054,
+    "shared_length_m": 769,
+    "peak_tti": 1.42,
+    "peak_tti_mapbox_same_segments": 1.27
+   }
+  },
+  "KW->MN": {
+   "label": "Kennedy expresa · lado poniente → Manquehue Norte",
+   "length_m": 2190,
+   "freeflow_min": 3.03,
+   "peak": {
+    "slot": "2026-10-06T18:00",
+    "day": "Martes",
+    "hour": "18:00",
+    "tt_min": 4.44,
+    "tti": 1.46,
+    "extra_min": 1.41
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "KE->KW": {
+   "label": "Kennedy expresa · lado oriente → Kennedy expresa · lado poniente",
+   "length_m": 1841,
+   "freeflow_min": 1.15,
+   "peak": {
+    "slot": "2026-10-05T08:30",
+    "day": "Lunes",
+    "hour": "08:30",
+    "tt_min": 2.0,
+    "tti": 1.75,
+    "extra_min": 0.86
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 1.25,
+    "Martes": 1.25,
+    "Miércoles": 1.25,
+    "Jueves": 1.25,
+    "Viernes": 1.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.661,
+    "shared_length_m": 1841,
+    "peak_tti": 1.4,
+    "peak_tti_mapbox_same_segments": 1.75
+   }
+  },
+  "KE->LW": {
+   "label": "Kennedy expresa · lado oriente → Kennedy lateral · lado poniente",
+   "length_m": 1797,
+   "freeflow_min": 1.99,
+   "peak": {
+    "slot": "2026-10-08T08:15",
+    "day": "Jueves",
+    "hour": "08:15",
+    "tt_min": 3.37,
+    "tti": 1.69,
+    "extra_min": 1.38
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 3.75,
+    "Martes": 3.75,
+    "Miércoles": 3.75,
+    "Jueves": 3.75,
+    "Viernes": 4.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "KE->MS": {
+   "label": "Kennedy expresa · lado oriente → Manquehue Sur",
+   "length_m": 2027,
+   "freeflow_min": 2.58,
+   "peak": {
+    "slot": "2026-10-08T18:00",
+    "day": "Jueves",
+    "hour": "18:00",
+    "tt_min": 5.1,
+    "tti": 1.98,
+    "extra_min": 2.52
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 9.75,
+    "Martes": 10.0,
+    "Miércoles": 10.0,
+    "Jueves": 10.0,
+    "Viernes": 10.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "KE->MN": {
+   "label": "Kennedy expresa · lado oriente → Manquehue Norte",
+   "length_m": 1847,
+   "freeflow_min": 2.46,
+   "peak": {
+    "slot": "2026-10-05T16:30",
+    "day": "Lunes",
+    "hour": "16:30",
+    "tt_min": 3.66,
+    "tti": 1.49,
+    "extra_min": 1.21
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.871,
+    "shared_length_m": 1825,
+    "peak_tti": 1.73,
+    "peak_tti_mapbox_same_segments": 1.48
+   }
+  },
+  "LW->KE": {
+   "label": "Kennedy lateral · lado poniente → Kennedy expresa · lado oriente",
+   "length_m": 1784,
+   "freeflow_min": 1.86,
+   "peak": {
+    "slot": "2026-10-06T13:45",
+    "day": "Martes",
+    "hour": "13:45",
+    "tt_min": 2.67,
+    "tti": 1.43,
+    "extra_min": 0.8
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "LW->LE": {
+   "label": "Kennedy lateral · lado poniente → Kennedy lateral · lado oriente",
+   "length_m": 1800,
+   "freeflow_min": 2.38,
+   "peak": {
+    "slot": "2026-10-06T18:15",
+    "day": "Martes",
+    "hour": "18:15",
+    "tt_min": 3.33,
+    "tti": 1.4,
+    "extra_min": 0.95
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.839,
+    "shared_length_m": 1800,
+    "peak_tti": 1.76,
+    "peak_tti_mapbox_same_segments": 1.42
+   }
+  },
+  "LW->MS": {
+   "label": "Kennedy lateral · lado poniente → Manquehue Sur",
+   "length_m": 1654,
+   "freeflow_min": 2.63,
+   "peak": {
+    "slot": "2026-10-08T18:00",
+    "day": "Jueves",
+    "hour": "18:00",
+    "tt_min": 4.91,
+    "tti": 1.86,
+    "extra_min": 2.27
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 10.25,
+    "Martes": 10.0,
+    "Miércoles": 10.25,
+    "Jueves": 10.25,
+    "Viernes": 10.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.869,
+    "shared_length_m": 771,
+    "peak_tti": 1.8,
+    "peak_tti_mapbox_same_segments": 1.63
+   }
+  },
+  "LW->MN": {
+   "label": "Kennedy lateral · lado poniente → Manquehue Norte",
+   "length_m": 2191,
+   "freeflow_min": 3.23,
+   "peak": {
+    "slot": "2026-10-06T18:00",
+    "day": "Martes",
+    "hour": "18:00",
+    "tt_min": 5.02,
+    "tti": 1.55,
+    "extra_min": 1.79
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 2.25,
+    "Martes": 2.25,
+    "Miércoles": 2.25,
+    "Jueves": 2.25,
+    "Viernes": 2.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "LE->KW": {
+   "label": "Kennedy lateral · lado oriente → Kennedy expresa · lado poniente",
+   "length_m": 1832,
+   "freeflow_min": 1.42,
+   "peak": {
+    "slot": "2026-10-05T08:30",
+    "day": "Lunes",
+    "hour": "08:30",
+    "tt_min": 2.44,
+    "tti": 1.73,
+    "extra_min": 1.03
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 1.0,
+    "Martes": 1.0,
+    "Miércoles": 1.0,
+    "Jueves": 1.0,
+    "Viernes": 1.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "LE->LW": {
+   "label": "Kennedy lateral · lado oriente → Kennedy lateral · lado poniente",
+   "length_m": 1786,
+   "freeflow_min": 2.42,
+   "peak": {
+    "slot": "2026-10-06T08:15",
+    "day": "Martes",
+    "hour": "08:15",
+    "tt_min": 4.06,
+    "tti": 1.68,
+    "extra_min": 1.64
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 3.25,
+    "Martes": 3.25,
+    "Miércoles": 3.25,
+    "Jueves": 3.25,
+    "Viernes": 3.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.865,
+    "shared_length_m": 1786,
+    "peak_tti": 2.18,
+    "peak_tti_mapbox_same_segments": 1.68
+   }
+  },
+  "LE->MS": {
+   "label": "Kennedy lateral · lado oriente → Manquehue Sur",
+   "length_m": 2017,
+   "freeflow_min": 3.01,
+   "peak": {
+    "slot": "2026-10-08T18:00",
+    "day": "Jueves",
+    "hour": "18:00",
+    "tt_min": 5.58,
+    "tti": 1.86,
+    "extra_min": 2.58
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 7.5,
+    "Martes": 7.25,
+    "Miércoles": 7.25,
+    "Jueves": 7.75,
+    "Viernes": 7.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "LE->MN": {
+   "label": "Kennedy lateral · lado oriente → Manquehue Norte",
+   "length_m": 1837,
+   "freeflow_min": 2.88,
+   "peak": {
+    "slot": "2026-10-06T16:30",
+    "day": "Martes",
+    "hour": "16:30",
+    "tt_min": 4.14,
+    "tti": 1.44,
+    "extra_min": 1.26
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.917,
+    "shared_length_m": 1814,
+    "peak_tti": 1.9,
+    "peak_tti_mapbox_same_segments": 1.43
+   }
+  },
+  "MS->KW": {
+   "label": "Manquehue Sur → Kennedy expresa · lado poniente",
+   "length_m": 2047,
+   "freeflow_min": 2.88,
+   "peak": {
+    "slot": "2026-10-09T18:15",
+    "day": "Viernes",
+    "hour": "18:15",
+    "tt_min": 5.39,
+    "tti": 1.87,
+    "extra_min": 2.51
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 5.75,
+    "Martes": 6.0,
+    "Miércoles": 5.75,
+    "Jueves": 6.0,
+    "Viernes": 5.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MS->KE": {
+   "label": "Manquehue Sur → Kennedy expresa · lado oriente",
+   "length_m": 1662,
+   "freeflow_min": 2.07,
+   "peak": {
+    "slot": "2026-10-09T18:00",
+    "day": "Viernes",
+    "hour": "18:00",
+    "tt_min": 3.29,
+    "tti": 1.59,
+    "extra_min": 1.21
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 1.75,
+    "Martes": 1.75,
+    "Miércoles": 1.75,
+    "Jueves": 2.0,
+    "Viernes": 1.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.785,
+    "shared_length_m": 1662,
+    "peak_tti": 2.55,
+    "peak_tti_mapbox_same_segments": 1.58
+   }
+  },
+  "MS->LW": {
+   "label": "Manquehue Sur → Kennedy lateral · lado poniente",
+   "length_m": 2000,
+   "freeflow_min": 3.02,
+   "peak": {
+    "slot": "2026-10-09T18:15",
+    "day": "Viernes",
+    "hour": "18:15",
+    "tt_min": 5.59,
+    "tti": 1.85,
+    "extra_min": 2.58
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 8.75,
+    "Martes": 8.75,
+    "Miércoles": 8.75,
+    "Jueves": 8.75,
+    "Viernes": 8.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MS->LE": {
+   "label": "Manquehue Sur → Kennedy lateral · lado oriente",
+   "length_m": 1683,
+   "freeflow_min": 2.2,
+   "peak": {
+    "slot": "2026-10-08T07:15",
+    "day": "Jueves",
+    "hour": "07:15",
+    "tt_min": 3.7,
+    "tti": 1.68,
+    "extra_min": 1.5
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 3.25,
+    "Martes": 3.25,
+    "Miércoles": 2.75,
+    "Jueves": 3.0,
+    "Viernes": 2.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MS->MN": {
+   "label": "Manquehue Sur → Manquehue Norte",
+   "length_m": 1918,
+   "freeflow_min": 3.08,
+   "peak": {
+    "slot": "2026-10-09T18:15",
+    "day": "Viernes",
+    "hour": "18:15",
+    "tt_min": 5.16,
+    "tti": 1.68,
+    "extra_min": 2.08
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 3.75,
+    "Martes": 3.75,
+    "Miércoles": 3.75,
+    "Jueves": 3.75,
+    "Viernes": 3.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.925,
+    "shared_length_m": 1896,
+    "peak_tti": 2.45,
+    "peak_tti_mapbox_same_segments": 1.68
+   }
+  },
+  "MN->KW": {
+   "label": "Manquehue Norte → Kennedy expresa · lado poniente",
+   "length_m": 1764,
+   "freeflow_min": 2.53,
+   "peak": {
+    "slot": "2026-10-07T17:00",
+    "day": "Miércoles",
+    "hour": "17:00",
+    "tt_min": 4.7,
+    "tti": 1.85,
+    "extra_min": 2.16
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 6.25,
+    "Martes": 6.25,
+    "Miércoles": 6.25,
+    "Jueves": 6.25,
+    "Viernes": 6.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MN->KE": {
+   "label": "Manquehue Norte → Kennedy expresa · lado oriente",
+   "length_m": 2089,
+   "freeflow_min": 2.48,
+   "peak": {
+    "slot": "2026-10-07T08:30",
+    "day": "Miércoles",
+    "hour": "08:30",
+    "tt_min": 4.44,
+    "tti": 1.79,
+    "extra_min": 1.96
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 3.75,
+    "Martes": 3.75,
+    "Miércoles": 3.75,
+    "Jueves": 3.75,
+    "Viernes": 3.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MN->LW": {
+   "label": "Manquehue Norte → Kennedy lateral · lado poniente",
+   "length_m": 1717,
+   "freeflow_min": 2.67,
+   "peak": {
+    "slot": "2026-10-07T08:15",
+    "day": "Miércoles",
+    "hour": "08:15",
+    "tt_min": 4.94,
+    "tti": 1.85,
+    "extra_min": 2.28
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 9.75,
+    "Martes": 10.0,
+    "Miércoles": 9.75,
+    "Jueves": 9.25,
+    "Viernes": 9.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MN->LE": {
+   "label": "Manquehue Norte → Kennedy lateral · lado oriente",
+   "length_m": 2105,
+   "freeflow_min": 3.01,
+   "peak": {
+    "slot": "2026-10-06T08:30",
+    "day": "Martes",
+    "hour": "08:30",
+    "tt_min": 5.35,
+    "tti": 1.78,
+    "extra_min": 2.34
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 4.0,
+    "Martes": 4.0,
+    "Miércoles": 4.0,
+    "Jueves": 4.0,
+    "Viernes": 4.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  },
+  "MN->MS": {
+   "label": "Manquehue Norte → Manquehue Sur",
+   "length_m": 1814,
+   "freeflow_min": 2.9,
+   "peak": {
+    "slot": "2026-10-07T08:30",
+    "day": "Miércoles",
+    "hour": "08:30",
+    "tt_min": 6.34,
+    "tti": 2.18,
+    "extra_min": 3.44
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 10.5,
+    "Martes": 10.5,
+    "Miércoles": 10.5,
+    "Jueves": 10.5,
+    "Viernes": 10.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 2.25,
+    "Martes": 2.5,
+    "Miércoles": 2.5,
+    "Jueves": 2.5,
+    "Viernes": 2.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   }
+  }
+ },
+ "hot_segments": [
+  {
+   "segment": "c2-s014",
+   "name": "Avenida Manquehue",
+   "destination": "",
+   "highway": "primary",
+   "weekday_hours_below_40pct": 3.8,
+   "ff_kmh": 51.4,
+   "min_kmh": 13.9,
+   "min_at": "2026-10-07T08:30"
+  },
+  {
+   "segment": "c2-s005",
+   "name": "Avenida Manquehue Norte",
+   "destination": "",
+   "highway": "primary",
+   "weekday_hours_below_40pct": 2.45,
+   "ff_kmh": 53.8,
+   "min_kmh": 17.2,
+   "min_at": "2026-10-06T08:30"
+  },
+  {
+   "segment": "c2-s055",
+   "name": "Avenida Manquehue Norte",
+   "destination": "",
+   "highway": "primary",
+   "weekday_hours_below_40pct": 2.15,
+   "ff_kmh": 59.0,
+   "min_kmh": 15.0,
+   "min_at": "2026-10-06T08:30"
+  },
+  {
+   "segment": "c2-s033",
+   "name": "Avenida Presidente Kennedy Lateral",
+   "destination": "",
+   "highway": "primary",
+   "weekday_hours_below_40pct": 0.7,
+   "ff_kmh": 37.9,
+   "min_kmh": 15.0,
+   "min_at": "2026-10-05T16:15"
+  },
+  {
+   "segment": "c2-s057",
+   "name": "primary_link",
+   "destination": "",
+   "highway": "primary_link",
+   "weekday_hours_below_40pct": 0.5,
+   "ff_kmh": 35.9,
+   "min_kmh": 12.8,
+   "min_at": "2026-10-08T08:30"
+  },
+  {
+   "segment": "c2-s025",
+   "name": "Avenida Manquehue Norte",
+   "destination": "",
+   "highway": "primary",
+   "weekday_hours_below_40pct": 0.25,
+   "ff_kmh": 46.7,
+   "min_kmh": 18.0,
+   "min_at": "2026-10-07T08:30"
+  }
+ ],
+ "segment_corr_mapbox_tomtom_median": 0.537
+}

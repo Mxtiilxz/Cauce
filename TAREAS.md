@@ -34,8 +34,8 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 ## Oscar (evidencia, datos y calibración)
 | # | P | Tarea | Estado |
 |---|---|---|---|
-| O1 | P1 | Subir `evidence/` (visor, datos Mapbox/TomTom, scripts) y `evidence/HALLAZGOS.md` con fuentes | pendiente |
-| O2 | P1 | Descargar velocidades de Kennedy x Manquehue (semana 5–11 oct 2026, 15 min) | pendiente |
+| O1 | P1 | Subir `evidence/` (visor, datos Mapbox/TomTom, scripts) y `evidence/HALLAZGOS.md` con fuentes | hecha |
+| O2 | P1 | Descargar velocidades de Kennedy x Manquehue (semana 5–11 oct 2026, 15 min) | hecha |
 | O3 | P1 | Calibración: comparar velocidad por tramo y franja CTM actual vs Mapbox/TomTom; proponer ajustes de demanda y forma horaria | pendiente |
 | O4 | P1 | QC (`docs/QUALITY_CHECK.md`, foco P2, G1, V1) -> `resultados/qc_oscar.md` | pendiente |
 | O5 | P2 | Validar geometría Kennedy x Manquehue (pistas, largos, ramales) con imagen satelital | pendiente |
