@@ -1,5 +1,7 @@
 # Supuestos, fuentes y limitaciones
 
+> **Convención (prompt común del equipo, PENDIENTE de aplicar a todo el archivo):** cada línea sin fuente lleva la etiqueta `[SUPUESTO]` al inicio; los datos faltantes quedan como n/d. Por ahora sólo la llevan las líneas nuevas de O3 (Oscar). **Agente que haga la recomendación común (C2, `config/recomendacion-comun`): etiquetar todas las líneas de "Supuestos" que no tengan fuente, sin cambiar su contenido, y borrar esta nota.**
+
 ## Datos con fuente
 - Tarifas 2025 Cat. 1 día laboral, Vespucio Norte Express: P8 Ruta 5 Norte–Condell TBFP $631,46 / TBP $1.262,92 / TS $1.818,49; P11 Pedro Fontova–Ruta 5 Norte TBFP $291,44 / TBP $582,89 / TS $839,30. Fuente: Díptico VNE junio 2025, MOP Concesiones (https://concesiones.mop.gob.cl/uploads/sites/4/2025/08/Diptico_VNE_2025_06.pdf).
 - Contexto Vespucio Norte: 24,4 millones de transacciones en junio 2025, 87,7 % livianos (mismo díptico).
@@ -19,6 +21,7 @@
 - Restricción aguas abajo en Kennedy: 5.200 veh/h hacia el nudo Vespucio / túnel.
 - Variabilidad diaria: ruido normal de 8 % por intervalo y origen.
 - 245 días laborales al año para anualizar ahorros.
+- [SUPUESTO] Calibración O3 (Kennedy x Manquehue): cada enlace del CTM se compara con un grupo de tramos OSM observados en el mismo sentido (`MAPEO` en `evidence/scripts/calibrar_ctm.py`). Como la vía real tiene expresa + laterales y el CTM es un diamante, `R_off` y `R_on` se aproximan con el recorrido por la calzada lateral. Se compara la razón velocidad / velocidad libre de cada fuente, porque la velocidad libre de Mapbox (≈95 km/h en la expresa) no es la del CTM (80 km/h).
 
 ## Pendiente de completar (sin fuente, quedan como n/d)
 - Valor social del tiempo (Precios Sociales SNI/MDSF vigentes): no pude descargar el documento oficial desde este entorno. Con ese valor el reporte calcula el beneficio social anual en CLP.
@@ -26,6 +29,7 @@
 - Tarifas de Costanera Norte en el eje Kennedy.
 
 ## Limitaciones del modelo
+- Calibración O3: las velocidades observadas son el perfil típico de Mapbox por día de semana (promedio lun–vie, semana 5–11 oct 2026), no un día medido. Son velocidades, no flujos: descartan regímenes (dónde hay o no hay taco) pero no fijan la demanda cuando la vía está bajo su capacidad.
 - Macroscópico: no representa cambios de pista ni conducta individual; el ciclo semafórico se representa por su capacidad media.
 - Las proporciones de giro son fijas: no hay reasignación de rutas. Por eso la prueba de desplazamiento mide la fila que la medida empuja a calles vecinas modeladas, no rutas alternativas lejanas.
 - "Pendientes al cierre" (09:30) sube con el incentivo porque parte de la demanda se movió al hombro 09:00–09:30; leerlo junto a la demora.
