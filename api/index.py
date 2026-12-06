@@ -5,7 +5,17 @@ Contrato: api/CONTRATO.md.
 from __future__ import annotations
 import os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, RAIZ)
+
+# .env local (no versionado): claves de IA para correr en el PC; en Vercel van como variables del proyecto
+_env = os.path.join(RAIZ, ".env")
+if os.path.exists(_env):
+    for _l in open(_env, encoding="utf-8"):
+        if "=" in _l and not _l.lstrip().startswith("#"):
+            _k, _v = _l.strip().split("=", 1)
+            if _v:
+                os.environ.setdefault(_k, _v)
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
