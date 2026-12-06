@@ -20,11 +20,14 @@ if os.path.exists(_env):
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
 from servidor import pipeline
 
 app = FastAPI(title="CeroTaco API", version="0.1.0")
+# gzip: los FCD de SUMO pesan 5-6 MB y la función de Vercel no responde más de 4,5 MB; comprimidos ~0,8 MB.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:4173", "https://mxtiilxz.github.io"],
