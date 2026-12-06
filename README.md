@@ -4,7 +4,7 @@ Cero taco trasladado. Gemelo digital que prueba medidas para bajar la congestió
 
 Caso principal: Av. Presidente Kennedy x Av. Manquehue Norte. Referencia: Vespucio Norte x Ruta 5.
 
-Demo en línea: https://mxtiilxz.github.io/cerotaco/ (se publica sola en cada push a `main` que toque `visor/`).
+Demo en línea: https://mxtiilxz.github.io/CeroTaco/ (se publica sola en cada push a `main` que toque `visor/`).
 
 ## Correr
 ```bash
