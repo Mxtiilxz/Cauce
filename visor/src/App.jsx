@@ -363,11 +363,6 @@ export default function App() {
     return out;
   }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam]);
 
-  const muroH = useCallback(d => {
-    const k = S.dens[d.e.id][ti][d.c];
-    if (modoEf === 'delta') return (Math.abs(k - A.dens[d.e.id][ti][d.c]) / d.e.kj) * 45;
-    return Math.min(1, Math.max(0, k - d.e.kc) / (d.e.kj - d.e.kc)) * 45;
-  }, [S, A, ti, modoEf]);
 
   const capasExplorar = useMemo(() => {
     if (!explorar) return [];
@@ -434,17 +429,10 @@ export default function App() {
       L.push(new PathLayer({
         id: 'celdas', data: cells, getPath: d => d.path, widthUnits: 'pixels',
         getWidth: d => (d.e.pistas > 1 ? 7 : 5), pickable: true, autoHighlight: true, highlightColor: [255, 255, 255, 90],
-        getColor: cellColor, opacity: microOn ? 0.55 : 1, parameters: FLAT,
+        getColor: cellColor, opacity: 1, parameters: FLAT,
         updateTriggers: { getColor: [esc, ti, data.id, modoEf] },
       }));
-      // muro del taco: altura proporcional a la densidad (o a su cambio en Δ), solo donde hay acumulación
-      const muros = cam.p ? cells.filter(d => muroH(d) > 1) : [];
-      if (muros.length) L.push(new SolidPolygonLayer({
-        id: 'muros', data: muros, getPolygon: d => d.poly, extruded: true, pickable: true,
-        getElevation: muroH, getFillColor: d => { const c = cellColor(d); return [c[0], c[1], c[2], 235]; },
-        opacity: microOn ? 0.4 : 0.95, material: { ambient: 0.55, diffuse: 0.6, shininess: 12 },
-        updateTriggers: { getFillColor: [esc, ti, data.id, modoEf], getElevation: [esc, ti, data.id, modoEf] },
-      }));
+      // densidad: color de la calle (macro) y autos (micro); sin muro 3D para no tapar el modelo
     }
     L.push(new ColumnLayer({
       id: 'cola-origen', data: data.origenes, getPosition: o => o.pos, diskResolution: 24, radius: 26,
@@ -501,7 +489,7 @@ export default function App() {
       }));
     }
     return L;
-  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, muroH, autos, isBase, cam, capasExplorar]);
+  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, autos, isBase, cam, capasExplorar]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;
@@ -751,7 +739,7 @@ export default function App() {
           <div className="seg">
             <button className={microVis && fcd ? 'on micro' : ''} disabled={!fcd} onClick={() => (microVis && microOn ? setMicroVis(false) : verMicro())}
               title={fcd ? 'Trayectorias SUMO vehículo a vehículo' : 'Sin trayectorias SUMO para este escenario'}>Micro SUMO</button>
-            <button onClick={ver3d} title="Acerca la cámara al nudo en 3D: edificios, muro del taco y autos">Ver nudo en 3D</button>
+            <button onClick={ver3d} title="Acerca la cámara al nudo en 3D: relieve, edificios y autos">Ver nudo en 3D</button>
             <button className={auto3d ? 'on' : ''} onClick={() => setAuto3d(v => !v)} title="Inclina el mapa al acercar y lo aplana al alejar">3D auto</button>
           </div>
         </div>
@@ -780,11 +768,11 @@ export default function App() {
           {modoEf === 'delta' ? (<>
             <div className="lg-title"><ModeBadge tipo="sim" small /> {S.etiqueta} vs actual</div>
             <div className="lg-row"><span><i style={{ background: rgb(DELTA.mejora) }} />Mejora</span><span><i style={{ background: rgb(DELTA.igual) }} />Sin cambio</span><span><i style={{ background: rgb(DELTA.empeora) }} />Empeora</span></div>
-            <div className="lg-note">Altura 3D = cambio de densidad</div>
+            <div className="lg-note">Color de la calle = cambio de velocidad vs actual</div>
           </>) : (<>
             <div className="lg-title"><ModeBadge tipo={modoEf === 'real' ? 'real' : 'sim'} small /> % de la velocidad libre</div>
             <div className="lg-row">{CLASES.map(c => <span key={c.l}><i style={{ background: rgb(c.c) }} />{c.l}</span>)}</div>
-            <div className="lg-note">{modoEf === 'real' ? 'Mapbox, promedio lun–vie 5–9 oct 2026, franja de 15 min' : 'Altura 3D = densidad (muro del taco) · mismos cortes que el dato real'}</div>
+            <div className="lg-note">{modoEf === 'real' ? 'Mapbox, promedio lun–vie 5–9 oct 2026, franja de 15 min' : 'Color de la calle = velocidad del gemelo · autos = vehículos simulados · mismos cortes que el dato real'}</div>
           </>)}
           <div className="lg-row lg-extra">
             {modoEf !== 'real' && <span><i className="mod" />Calle modelada (halo claro = calle vecina vigilada)</span>}

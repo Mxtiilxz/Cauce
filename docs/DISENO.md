@@ -17,10 +17,14 @@ Gemelo (`visor/`) y evidencia histórica (`evidence/viewer/`) comparten un mismo
 2. El veredicto de no traslado va arriba, en verde o rojo.
 3. Después vienen los indicadores, la curva del sistema y la tabla gemelo vs real.
 - El modo "Δ vs actual" colorea por diferencia con la misma demanda: verde mejora, rojo empeora.
-- En 3D, la altura es la densidad (muro del taco). La inclinación aporta un dato nuevo y no es solo ángulo.
+- La densidad se lee en el color de la calle (macro) y en los autos (micro SUMO 24 h, en lazos y salidas). Sin muro 3D: tapaba el modelo. El 3D aporta relieve, edificios y autos.
 - Macro y micro se distinguen así: corredores CTM coloreados, y la zona micro SUMO en un círculo violeta con vehículos individuales.
 
 ## Rendimiento
 - La animación se actualiza a 12 cuadros/s en macro y a 24 cuadros/s en micro (10x/30x), no a 60, porque cada cuadro vuelve a dibujar el panel.
 - Los autos SUMO se calculan solo dentro de su ventana de tiempo y con zoom ≥ 14,75. Como cajas 3D aparecen solo de cerca (zoom ≥ 16 e inclinado); si no, son puntos.
-- El muro del taco solo se dibuja con la vista inclinada.
+
+## Panel y menús (6 dic)
+- Menú de modo (Simulación / Δ vs actual / Dato real) arriba a la izquierda, en la cabecera del panel; Micro SUMO y 3D centrados arriba.
+- Panel plegable (‹) a una tarjeta con el modo y el resumen del escenario; secciones y leyenda plegables.
+- Todas las vistas dibujan los tramos reales (lazos, retornos, salidas); en simulación heredan el estado de su enlace (`visor/src/asignar.js`).
