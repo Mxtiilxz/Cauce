@@ -15,6 +15,8 @@ Clasificacion de cada punto (propuesta vs actual con la MISMA demanda):
 Uso (desde la raiz del repo):
   python -m gemelo.robustez configs/kennedy_manquehue.yaml --out resultados/robustez
   python -m gemelo.robustez configs/kennedy_manquehue.yaml --rapido   # grilla chica
+  python -m gemelo.robustez configs/kennedy_manquehue.yaml --grilla o3 --out resultados/robustez_o3/kennedy_manquehue
+    (grilla centrada en el mejor ajuste O3 de Oscar; suma verde 35 s, metering, bahia y escalonamiento)
 No modifica el YAML. Corre en paralelo (un proceso por punto de incertidumbre).
 """
 import argparse, copy, itertools, os
@@ -57,6 +59,27 @@ CONTROL = {
 RAPIDO = ({"caida_cap": [0.08], "O_K": [4400, 4800], "giro_R_off": [0.10, 0.20], "forma": ["corrida"],
            "O_ESC": [600]},
           {"peso_aledana": [2.5], "peso_MQN": [0, 4.0], "ensanche_R_off": [1.0, 2.0], "verde_min_s": [15, 25]})
+# Grilla "o3" (B2 sobre el mejor ajuste de Oscar, resultados/qc_oscar.md): forma corrida fija,
+# salida 0,10-0,15, Kennedy 4.400-4.800, apoderados 165-1.058 (MINEDUC). Controles orientados a
+# Manquehue sur en la punta escolar: prioridad a Manquehue en max-pressure, bahia, escalonamiento;
+# metering on/off; sin ensanche (queda para la punta PM).
+INCERT_O3 = {
+    "caida_cap": [0.0, 0.08, 0.15],
+    "O_K": [4400, 4800],
+    "giro_R_off": [0.10, 0.15],
+    "forma": ["corrida"],
+    "O_ESC": [165, 484, 1058],
+}
+CONTROL_O3 = {
+    "peso_aledana": [1.0, 2.5, 4.0],
+    "peso_MQN": [0, 4.0, 8.0],
+    "ensanche_R_off": [1.0],
+    "verde_min_s": [15, 25, 35],
+    "metering": [0, 1],
+    "bahia": [0, 1],
+    "escalonamiento": [0.0, 0.3],
+}
+GRILLAS = {"base": (INCERT, CONTROL), "o3": (INCERT_O3, CONTROL_O3)}
 UMBRAL_MEJORA_PCT = -5.0
 ESC_PROP = "propuesta"
 # Punto de incertidumbre que se muestra en el mapa como "mejor ajuste O3"
@@ -85,6 +108,21 @@ def _cfg_control(cfg, c):
     else:
         sc.pop("peso_enlace", None)
     sc["cap_mult"] = {**sc.get("cap_mult", {}), "R_off": c["ensanche_R_off"]}
+    if "metering" in c and not c["metering"]:
+        sc["ramp_metering"] = {}
+    if "bahia" in c and not c["bahia"]:
+        sc["anular_restricciones"] = [r for r in sc.get("anular_restricciones", []) if r != "zona_escolar"]
+    if c.get("escalonamiento"):
+        # entrada escalonada: parte de los apoderados de la punta escolar (2 franjas de mayor
+        # demanda de O_ESC) se mueve a las franjas vecinas; misma demanda diaria (complemento)
+        f = cfg["origenes"]["O_ESC"].get("forma") or cfg["demanda"]["forma"]
+        top = sorted(range(len(f)), key=lambda i: -f[i])[:2]
+        lo, hi = min(top), max(top)
+        sc["escalonamiento"] = {"origenes": ["O_ESC"], "bins_punta": sorted(top),
+                                "bins_hombro": [max(0, lo - 2), min(len(f) - 1, hi + 2)],
+                                "fraccion_traslado": c["escalonamiento"], "fraccion_cambio_modal": 0.0}
+    else:
+        sc.pop("escalonamiento", None)
     cfg["escenarios"][ESC_PROP] = sc
     cfg["nodos"] = copy.deepcopy(cfg["nodos"])
     for nid in sc.get("semaforos_adaptativos", []):   # verde minimo solo pesa en semaforos adaptativos
@@ -124,6 +162,8 @@ def _punto(args):
 
     if "semaforos" in cfg["escenarios"]:
         filas.append(fila("semaforos", cfg, run(cfg, "semaforos"), {}))
+    # la propuesta tal como esta en el YAML, como referencia
+    filas.append(fila("propuesta_yaml", cfg, run(cfg, ESC_PROP), {}))
     for c in controles:
         cfg_c = _cfg_control(cfg, c)
         filas.append(fila(ESC_PROP, cfg_c, run(cfg_c, ESC_PROP), c))
@@ -135,16 +175,18 @@ def _mapas(df, ctrl_sel, ctrl_base, out, fijo=AJUSTE_O3, filas="giro_R_off", col
     para la propuesta del YAML y la robusta."""
     colores = {"funciona": 0, "neutra": 1, "traslada": 2}
     cmap = matplotlib.colors.ListedColormap(["#2e7d32", "#f9a825", "#c62828"])
-    base = df[df["escenario"] == ESC_PROP]
-    for k, v in fijo.items():
-        base = base[base[k] == v]
+    def fij(d):
+        for k, v in fijo.items():
+            d = d[d[k] == v]
+        return d
+    base = fij(df[df["escenario"] == ESC_PROP])
     pan_vals = sorted(base[paneles].unique())
-    configs = [("Propuesta del YAML", ctrl_base), ("Propuesta robusta", ctrl_sel)]
+    configs = [("Propuesta del YAML", None), ("Propuesta robusta", ctrl_sel)]
     fig, axes = plt.subplots(len(configs), len(pan_vals), figsize=(3.2 * len(pan_vals), 3.2 * len(configs)),
                              squeeze=False)
     for i, (titulo, c) in enumerate(configs):
-        sub = base
-        for k, v in c.items():
+        sub = base if c is not None else fij(df[df["escenario"] == "propuesta_yaml"])
+        for k, v in (c or {}).items():
             sub = sub[np.isclose(sub[k], v)]
         for j, e in enumerate(pan_vals):
             s = sub[sub[paneles] == e]
@@ -178,10 +220,12 @@ def main():
     ap.add_argument("config")
     ap.add_argument("--out", default="resultados/robustez")
     ap.add_argument("--rapido", action="store_true", help="grilla chica para probar")
+    ap.add_argument("--grilla", choices=list(GRILLAS), default="base",
+                    help="base = barrido de PR 8; o3 = mejor ajuste de Oscar con medidas de Manquehue sur")
     ap.add_argument("--procesos", type=int, default=None)
     a = ap.parse_args()
 
-    incert, control = RAPIDO if a.rapido else (INCERT, CONTROL)
+    incert, control = RAPIDO if a.rapido else GRILLAS[a.grilla]
     base = load_config(a.config)
     pm = base["escenarios"][ESC_PROP]
     t_ad = pm.get("semaforos_adaptativos", [])
@@ -190,14 +234,11 @@ def main():
                  "peso_MQN": pe.get("MQN_up", 0),
                  "ensanche_R_off": pm.get("cap_mult", {}).get("R_off", 1.0),
                  "verde_min_s": base["nodos"][t_ad[0]]["semaforo"].get("verde_min_s", 12) if t_ad else 12}
-    for k, v in ctrl_base.items():   # asegurar que el control del YAML este en la grilla
-        if v not in control[k]:
-            control = {**control, k: sorted(control[k] + [v])}
 
     puntos = [dict(zip(incert, v)) for v in itertools.product(*incert.values())]
     controles = [dict(zip(control, v)) for v in itertools.product(*control.values())]
     print(f"{len(puntos)} puntos de incertidumbre x {len(controles)} controles "
-          f"= {len(puntos) * (len(controles) + 2)} corridas")
+          f"= {len(puntos) * (len(controles) + 3)} corridas")
     filas = []
     with ProcessPoolExecutor(max_workers=a.procesos) as ex:
         for k, f in enumerate(ex.map(_punto, [(base, u, controles) for u in puntos])):
@@ -243,7 +284,7 @@ def main():
             s = s[np.isclose(s[k], v)]
         return s
 
-    tabla = pd.concat([marg(filtra(ctrl_base), "propuesta_yaml"), marg(filtra(ctrl_sel), "propuesta_robusta"),
+    tabla = pd.concat([marg(df[df["escenario"] == "propuesta_yaml"], "propuesta_yaml"), marg(filtra(ctrl_sel), "propuesta_robusta"),
                        marg(df[df["escenario"] == "semaforos"], "solo_semaforos")])
     tabla.round(3).to_csv(os.path.join(a.out, "funciona_por_parametro.csv"), index=False)
     png = _mapas(df, ctrl_sel, ctrl_base, a.out)
@@ -251,7 +292,9 @@ def main():
     print("\nTop 8 controles (orden: fraccion donde funciona, luego sin traslado, luego peor caso):")
     print(res.head(8).round(3).to_string(index=False))
     print("\nControl del YAML:", ctrl_base)
-    print(res.merge(pd.DataFrame([ctrl_base]), on=ctrl_cols).round(3).to_string(index=False))
+    y = df[df["escenario"] == "propuesta_yaml"]
+    print(f"  funciona {(y['clase'] == 'funciona').mean():.3f}, sin traslado {y['no_traslada'].mean():.3f}, "
+          f"delta mediana {y['delta_pct'].median():.1f} %")
     print("\nFunciona por parametro:")
     print(tabla.round(2).to_string(index=False))
     print(f"\nCSV y mapa en {a.out}/ ({os.path.basename(png)})")
