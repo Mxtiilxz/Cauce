@@ -16,7 +16,7 @@ la misma ruta con waypoints; los tramos entre accesos se descartan).
 """
 from __future__ import annotations
 import datetime as dt
-import json, math, os, urllib.parse, urllib.request
+import json, math, os, urllib.error, urllib.parse, urllib.request
 
 OFF_M = 25.0                     # puntos dentro del tramo, lejos de la intersección (como Oscar)
 FRANJAS = {"libre": "03:00", "punta": "08:00"}
@@ -56,16 +56,48 @@ def _largo(coords):
     return sum(_hav(a, b) for a, b in zip(coords, coords[1:]))
 
 
+def _limpiar(t):
+    """Quita espacios, saltos de línea y comillas pegadas al copiar el token en Vercel o en .env
+    (con ellos Mapbox responde 401 aunque el token sea válido)."""
+    t = (t or "").strip().strip('"').strip("'").strip()
+    return t or None
+
+
 def _token():
-    t = os.environ.get("MAPBOX_TOKEN")
+    t = _limpiar(os.environ.get("MAPBOX_TOKEN"))
     if t:
         return t
     p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
     if os.path.exists(p):
         for l in open(p, encoding="utf-8"):
             if l.startswith("MAPBOX_TOKEN="):
-                return l.split("=", 1)[1].strip() or None
+                return _limpiar(l.split("=", 1)[1])
     return None
+
+
+def diagnostico(probar=False):
+    """Estado del token sin revelarlo: formato y, con probar=True, una consulta mínima a Mapbox."""
+    crudo = os.environ.get("MAPBOX_TOKEN")
+    t = _token()
+    if not t:
+        return {"estado": "sin_token"}
+    out = {"estado": "configurado", "prefijo": t[:3], "largo": len(t),
+           "limpiado": bool(crudo) and crudo != t}
+    if not t.startswith(("pk.", "sk.")):
+        out["aviso"] = "no parece un token de Mapbox (debe empezar con pk. o sk.)"
+    if probar:
+        url = ("https://api.mapbox.com/directions/v5/mapbox/driving/-70.5680,-33.4090;-70.5660,-33.4080?"
+               + urllib.parse.urlencode({"overview": "false", "access_token": t}))
+        try:
+            with urllib.request.urlopen(url, timeout=TIMEOUT_S) as r:
+                out["http"] = r.status
+        except urllib.error.HTTPError as e:
+            out["http"] = e.code
+        except Exception as e:
+            out["http"] = None
+            out["detalle"] = str(e)[:120]
+        out["estado"] = "ok" if out.get("http") == 200 else "rechazado"
+    return out
 
 
 def _martes(hora):

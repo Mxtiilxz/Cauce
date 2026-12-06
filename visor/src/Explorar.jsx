@@ -1,4 +1,5 @@
 import React from 'react';
+import { informeExplorar } from './informe.js';
 
 // Modo "Explorar Santiago": círculo en el mapa -> POST /api/analizar (api/CONTRATO.md).
 // Sin API (GitHub Pages) ofrece los círculos precalculados de data/explorar/index.json.
@@ -29,7 +30,12 @@ const SELLO = {
   ok: 'ESTUDIO EXPLORATORIO',
 };
 
-export default function Explorar({ circulo, setRadio, onGenerar, cargando, profundo, setProfundo, error, res, presets, onPreset, onNueva, onCancelar }) {
+// Escenarios del resumen en el orden en que se muestran (api/CONTRATO.md)
+const ESCS = ['actual', 'reprogramacion', 'propuesta', 'propuesta_escolar'];
+const pctx = (v, b) => (v == null || !b ? null : ((v - b) / b) * 100);
+const fpct = p => `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(p).toLocaleString('es-CL', { maximumFractionDigits: 1 })} %`;
+
+export default function Explorar({ circulo, setRadio, onGenerar, cargando, profundo, setProfundo, error, res, presets, onPreset, onNueva, onCancelar, nombre }) {
   const f = res?.ficha;
   const ev = res?.resumen?.evidencia;
   const calibrada = ev?.estado === 'ok';
@@ -57,15 +63,39 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, profu
         </button>
         {cargando && <button className="cancelar" onClick={onCancelar}>Cancelar</button>}
       </>)}
-      {error && <div className="warn">No se pudo analizar: {error}{presets?.length ? '. Prueba un círculo precalculado:' : ''}</div>}
-      {!!presets?.length && !res && !cargando && (error || !API) && (
+      {error && <div className="warn">No se pudo analizar: {error}{presets?.length ? '. Prueba un cruce de ejemplo:' : ''}</div>}
+      {!!presets?.length && !res && !cargando && (<>
+        <h3 className="presets-t">Cruces de ejemplo <small>resultado inmediato, ya simulados</small></h3>
         <div className="presets">{presets.map(p => <button key={p.id} onClick={() => onPreset(p)}>{p.nombre}</button>)}</div>
-      )}
+      </>)}
       {res && (<>
         <div className={`sello ${res.estado}`}>
           {SELLO[res.estado] || res.estado}{res.estado === 'ok' ? (calibrada ? ' · demanda calibrada con velocidades observadas' : ' · demanda supuesta, sin velocidades observadas') : ''}
         </div>
         {res.detalle && <div className="prop-msg"><b>Por qué:</b> {res.detalle}</div>}
+        {res.estado !== 'no_soportado' && res.resumen?.actual && (() => {
+          const r = res.resumen, a = r.actual.demora_total_vehh;
+          return (
+            <div className="ficha resultado-exp">
+              <h3>{nombre ? `${nombre} · ` : ''}actual vs propuestas <small>24 h, misma demanda</small></h3>
+              <table className="calib"><thead><tr><td>Escenario</td><td>veh-h</td><td>vs hoy</td><td>Traslado</td></tr></thead><tbody>
+                {ESCS.filter(k => r[k]).map(k => {
+                  const s = r[k], p = k === 'actual' ? null : pctx(s.demora_total_vehh, a);
+                  return (
+                    <tr key={k} className={k === r.recomendacion ? 'rec' : ''}>
+                      <td>{s.etiqueta}{k === r.recomendacion && <b className="rec-tag"> recomendada</b>}</td>
+                      <td>{Math.round(s.demora_total_vehh).toLocaleString('es-CL')}</td>
+                      <td className={p == null ? '' : p < 0 ? 'good' : 'bad'}>{p == null ? '—' : fpct(p)}</td>
+                      <td>{k === 'actual' ? '—' : s.no_traslada ? <span className="chip ok">no traslada</span> : <span className="chip bad">traslada</span>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody></table>
+              <div className="kpi-note">Viajes completados iguales en todos los escenarios ({(r.actual.completados || 0).toLocaleString('es-CL')}): nadie queda sin pasar, la diferencia es la espera.</div>
+              <button className="informe-btn" onClick={() => informeExplorar(res, nombre)}>Descargar informe <small>demora, no traslado y costo en UF</small></button>
+            </div>
+          );
+        })()}
         {res.estado === 'no_soportado' && <div className="kpi-note">Haz clic en otro punto del mapa o usa "Elegir nueva zona" para probar otro cruce.</div>}
         {!!res.avisos?.length && <div className="prop-msg">{res.avisos.join(' ')}</div>}
         {!!sel?.calles?.length && (

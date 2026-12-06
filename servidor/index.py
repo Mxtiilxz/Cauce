@@ -44,7 +44,7 @@ class Circulo(BaseModel):
 
 
 @app.get("/api/salud")
-def salud():
+def salud(mapbox: int = 0):
     try:
         from gemelo import red_osm  # noqa: F401
         red = True
@@ -55,8 +55,11 @@ def salud():
         auto = True
     except ImportError:
         auto = False
+    from gemelo.evidencia_cruce import diagnostico
+    # /api/salud?mapbox=1 hace una consulta mínima a Mapbox para ver si el token responde (200) o no (401)
     return {"ok": True, "red_osm": red, "autoconfig": auto,
-            "ia": [n for n, k in (("gemini", "GEMINI_API_KEY"), ("groq", "GROQ_API_KEY")) if os.environ.get(k)]}
+            "ia": [n for n, k in (("gemini", "GEMINI_API_KEY"), ("groq", "GROQ_API_KEY")) if os.environ.get(k)],
+            "mapbox": diagnostico(probar=bool(mapbox))}
 
 
 @app.post("/api/analizar")

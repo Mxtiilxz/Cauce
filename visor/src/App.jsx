@@ -10,6 +10,8 @@ import Sparkline from './Sparkline.jsx';
 import NoTraslado from './NoTraslado.jsx';
 import { Logo, ModeBadge } from './Marca.jsx';
 import Explorar, { pedirAnalisis, dentroDeSantiago, BBOX } from './Explorar.jsx';
+import Planes from './Planes.jsx';
+import { informeNudo } from './informe.js';
 import { asignarTramos, tramosComoEnlaces, densTramos } from './asignar.js';
 import { teclado } from './teclado.js';
 
@@ -179,6 +181,8 @@ export default function App() {
   const [cargando, setCargando] = useState(false);
   const [errExp, setErrExp] = useState(null);
   const [presets, setPresets] = useState([]);
+  const [nombreExp, setNombreExp] = useState(null);
+  const [planes, setPlanes] = useState(false);
   useEffect(() => {
     fetch(`${BASE}explorar/index.json`).then(r => (r.ok ? r.json() : [])).then(setPresets).catch(() => setPresets([]));
   }, []);
@@ -297,7 +301,7 @@ export default function App() {
   const [profundo, setProfundo] = useState(false);
   const ctlExp = useRef(null);
   const generar = useCallback(() => {
-    setCargando(true); setErrExp(null); setPlay(false);
+    setCargando(true); setErrExp(null); setPlay(false); setNombreExp(null);
     ctlExp.current = new AbortController();
     pedirAnalisis(circulo.c, circulo.r, profundo, ctlExp.current)
       .then(r => {
@@ -318,9 +322,18 @@ export default function App() {
     mapRef.current?.easeTo({ pitch: 0, bearing: 0, zoom: Math.min(mapRef.current.getZoom(), 14.5), duration: 600 });
   }, [cancelar]);
   const elegirPreset = useCallback(p => {
-    setCirculo({ c: [p.lon, p.lat], r: p.radio_m });
+    setCirculo({ c: [p.lon, p.lat], r: p.radio_m }); setNombreExp(p.nombre); setErrExp(null);
     fetch(`${BASE}explorar/${p.archivo}`).then(r => r.json()).then(cargarResultado).catch(e => setErrExp(String(e)));
   }, [cargarResultado]);
+  // enlace directo a un cruce de ejemplo para la demo: ?nudo=explorar&caso=22b1f4bd2c (id) o &caso=apoquindo (parte del nombre)
+  const casoUsado = useRef(false);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get('caso');
+    if (!q || casoUsado.current || !explorar || !presets.length || !mapStyle) return;
+    const norm = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const p = presets.find(x => x.id === q) || presets.find(x => norm(x.nombre).includes(norm(q)));
+    if (p) { casoUsado.current = true; elegirPreset(p); }
+  }, [explorar, presets, mapStyle, elegirPreset]);
   const onMapClick = useCallback(e => {
     if (!explorar || cargando || data) return;     // con un estudio a la vista, "Elegir nueva zona" vuelve a marcar
     const c = [e.lngLat.lng, e.lngLat.lat];
@@ -676,7 +689,7 @@ export default function App() {
   const explorarPanel = (
     <Explorar circulo={circulo} setRadio={r => setCirculo(x => ({ ...x, r }))} onGenerar={generar} cargando={cargando}
       profundo={profundo} setProfundo={setProfundo} error={errExp} res={resExp} presets={presets} onPreset={elegirPreset}
-      onNueva={nuevaZona} onCancelar={cancelar} />
+      onNueva={nuevaZona} onCancelar={cancelar} nombre={nombreExp} />
   );
   if (!mapStyle) return <div className="loading"><Logo size={40} /><span>Cargando…</span></div>;
 
@@ -718,6 +731,8 @@ export default function App() {
         <NavigationControl position="bottom-right" visualizePitch />
         <DeckOverlay layers={layers} getTooltip={getTooltip} />
       </Map>
+      <button className="planes-btn" onClick={() => setPlanes(true)}>Planes y precios</button>
+      {planes && <Planes onClose={() => setPlanes(false)} />}
 
       {explorar && !data && (
         <aside className="panel">
@@ -806,6 +821,7 @@ export default function App() {
           </div>
 
           <NoTraslado S={S} isBase={isBase} tol={data.prueba_tol} onFocus={focusTramo} />
+          {!explorar && <button className="informe-btn" onClick={() => informeNudo(data, esc)}>Descargar informe <small>{isBase && data.escenarios.propuesta ? data.escenarios.propuesta.etiqueta : S.etiqueta}: demora, no traslado y costo en UF</small></button>}
 
           <Seccion titulo="Indicadores" nota={data.ventana === 'dia' ? 'día completo 00–24 h, determinista' : 'punta AM, determinista'}>
           <div className="kpis">

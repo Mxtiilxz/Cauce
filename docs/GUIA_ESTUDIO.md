@@ -75,16 +75,19 @@ Secundarios: `gemelo/sensibilidad.py` (barrer un parámetro sin editar el YAML),
 
 ## 5. Estado de resultados y debilidades
 
-Cifras del CTM con supuestos (no calibrado), Kennedy x Manquehue, demora total punta AM:
+Cifras vigentes (recomendación común C2, mejor ajuste O3 a velocidades observadas, sin conteos), Kennedy x Manquehue, demora total punta AM:
 
 | Escenario | veh-h | Demora Manquehue | ¿Traslada? |
 |---|---|---|---|
-| Actual | 522 | 70 | – |
-| Solo semáforos + metering | 461 | 110 | Sí |
-| Propuesta | 333 (−36 %) | 0 | No |
-| Propuesta + entrada escolar escalonada | 317 | 0 | No |
+| Actual | 432 | 29 | – |
+| Solo semáforos + metering | 459 (+6 %) | 64 | Sí |
+| Propuesta AM | 412 (−5 %) | 0 | No |
+| Propuesta + entrada escolar escalonada | 388 (−10 %) | 0 | No |
+| Propuesta AM en SUMO (micro) | 2.376 vs 3.638 (−35 %) | – | No |
 
-Propuesta: max-pressure en ambos cruces (peso 2,5 a vecinas), metering en la entrada a Kennedy, salida Kennedy→Manquehue a 2 pistas, bahía de detención escolar 07:15–08:15.
+Propuesta AM (C2): max-pressure acotado en ambos cruces (peso 2,5 a Manquehue, verde mínimo 35 s) y bahía de detención escolar; entrada escalonada como complemento. Metering y salida a 2 pistas quedan fuera de la AM (`docs/RECOMENDACION_COMUN.md`).
+
+Las debilidades de abajo son el historial que llevó a C2: el −36 % antiguo (actual 522, propuesta 333) usaba supuestos base que los datos no respaldan y ya no se presenta.
 
 Debilidades que hay que conocer:
 1. Calibración de Oscar (O3): el CTM pone fila en la salida Kennedy→Manquehue, pero los datos reales no la muestran (64–72 km/h en punta). Con la salida al 10 % (mejor ajuste), la propuesta queda +12 % de demora (mediana MC) y no pasa la prueba de no traslado en ninguna de las 10 réplicas (fila nueva en Manquehue norte). El −36 % depende de ese atasco que los datos no respaldan.
@@ -104,7 +107,7 @@ Pendiente C2 (recomendación común, 09:00): decide si se presenta la base o el 
 2. ¿Cómo saben que no trasladan el taco? Prueba automática por calle vecina con la misma demanda: falla si la demora sube más de 5 % (o 5 veh-h) o la fila crece más de 50 m. El panel del visor la muestra.
 3. ¿Por qué CTM y no Vissim o Aimsun? CTM permite miles de corridas para Monte Carlo y robustez en minutos. Validamos con SUMO (micro, abierto). Vissim estudiante corta a 600 s y Aimsun estudiante no tiene API.
 4. ¿Están calibrados? Parcialmente. Comparamos velocidades del modelo con velocidades reales por tramo y franja. No tenemos conteos de flujo; los pedimos por Transparencia (UOCT). Por eso presentamos rangos.
-5. ¿El −36 % es real? Es el resultado con supuestos base. El QC lo reporta como rango −5 % a −45 %. Con el mejor ajuste a los datos solo una variante calibrada mantiene −6 % sin traslado; en SUMO, con más protección a Manquehue norte, −14 % a −17 % sin traslado. El método detecta cuándo una medida deja de servir, que es justamente su valor.
+5. ¿Por qué solo −5 %? Es la cifra con el mejor ajuste a las velocidades observadas: chica pero segura, y sin traslado en las 10 réplicas Monte Carlo ni en la grilla de robustez. Con más punta escolar o más tráfico hacia Manquehue sube hasta −85 % (`resultados/robustez_o3.md`); en SUMO es −35 %. El −36 % de versiones anteriores dependía de un atasco en la salida que los datos no muestran. El método detecta cuándo una medida deja de servir, que es justamente su valor.
 6. ¿Qué pasa con la punta escolar? La estimamos con matrícula oficial MINEDUC (4.701 alumnos en 5 colegios): 484 autos/h (165–1.058). El veredicto no cambia dentro de ese rango. La bahía escolar ayuda en SUMO.
 7. ¿Cuánto cuesta y quién lo autoriza? Semáforos y max-pressure: UOCT. Calzadas locales y bahía: Municipalidad de Las Condes. Kennedy expresa: concesión Costanera Norte y MOP. CAPEX/OPEX por medida aún n/d; ver doc de costos y permisos.
 8. ¿Qué incentivo tiene la concesionaria? Menos fila que se devuelve a la expresa mejora el servicio de su vía (criterio propio, sin dato); en Vespucio probamos tarifa diferenciada en hombros (incentivo) con cálculo de ingreso de peaje.
