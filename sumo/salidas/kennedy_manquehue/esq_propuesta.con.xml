@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections><connection from="K_mid" to="K_dn" fromLane="0" toLane="1" /><connection from="K_mid" to="K_dn" fromLane="1" toLane="2" /><connection from="K_mid" to="K_dn" fromLane="2" toLane="3" /><connection from="R_on" to="K_dn" fromLane="0" toLane="0" /></connections>

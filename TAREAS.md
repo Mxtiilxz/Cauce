@@ -26,7 +26,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 |---|---|---|---|
 | M1 | P1 | Visor: panel de prueba de no traslado por calle (cumple / no cumple) y Δ vs actual | hecha |
 | M2 | P1 | Publicar visor estático (GitHub Pages) y link de respaldo | en curso (Matii): workflow listo, falta activar Pages en Settings |
-| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | pendiente (Oscar) |
+| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | hecha (Oscar): botón "Evidencia real" en el panel y "Volver al gemelo" |
 | M4 | P1 | Guion de demo 3 min y pitch: evidencia real -> solo semáforos traslada -> propuesta sin traslado | pendiente |
 | M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
 | M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas`, foco salida a 2 pistas y bahía escolar | pendiente (Benjamín) |
@@ -37,11 +37,11 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | # | P | Tarea | Estado |
 |---|---|---|---|
 | B1 | P1 | Subir estudio a `docs/investigacion/benjamin/` y correr QC (`docs/QUALITY_CHECK.md`, foco M y P) -> `resultados/qc_benjamin.md` | hecha (Benjamín): `resultados/qc_benjamin.md`; sin estudio propio, QC con fuentes del repo y literatura |
-| B2 | P1 | Resolver hallazgo R1: propuesta falla prueba con O_ESC=300 (fila 150 m en puente). Barrer `peso_aledana` o ajustar control | en curso (Benjamín): barrido peso × O_ESC hecho, ver QC |
-| B3 | P1 | Simulación micro Kennedy en SUMO: escenario propuesta además de actual, con comportamiento de conductores configurable (sigma, tau, detención escolar) | pendiente |
-| B4 | P2 | Exportar FCD de la propuesta al visor ("ver micro" actual vs propuesta) | pendiente |
-| B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | pendiente |
-| B6 | P2 | Sensibilidad de capacidad, caída de capacidad y demandas (rangos de `docs/VALIDACION_METRICAS.md`) | pendiente |
+| B2 | P1 | Resolver hallazgo R1: propuesta falla prueba con O_ESC=300 (fila 150 m en puente). Barrer `peso_aledana` o ajustar control | hecha (Benjamín): `resultados/robustez.md`, `python -m gemelo.robustez`; ningún control funciona en todo el rango, propuesta robusta en 51 % de la grilla |
+| B3 | P1 | Simulación micro Kennedy en SUMO: escenario propuesta además de actual, con comportamiento de conductores configurable (sigma, tau, detención escolar) | hecha (Benjamín): `resultados/sumo_kennedy.md`; propuesta YAML −11 % pero traslada a Manquehue norte; con peso MQN 12–16 −14/−17 % sin traslado |
+| B4 | P2 | Exportar FCD de la propuesta al visor ("ver micro" actual vs propuesta) | hecha (Benjamín): `fcd_kennedy_manquehue_propuesta.min.json`, ventana 07:30–08:00 |
+| B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | splits hechos (Benjamín, `sumo/semaforos.py`); red OSM completa pendiente (hoy: esquemática sobre trazado OSM, M7) |
+| B6 | P2 | Sensibilidad de capacidad, caída de capacidad y demandas (rangos de `docs/VALIDACION_METRICAS.md`) | hecha (Benjamín): junto con B2 en `resultados/robustez.md` |
 
 ## Oscar (evidencia, datos y calibración)
 | # | P | Tarea | Estado |

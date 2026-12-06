@@ -15,6 +15,7 @@ COPY visor/package.json visor/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY visor/ .
 COPY --from=datos /datos public/data
+COPY evidence/viewer/index.html public/evidencia/index.html
 RUN npm run build
 
 FROM nginx:alpine

@@ -17,6 +17,9 @@ h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
 .slogan { font-size: 12px; color: var(--series-1); font-weight: 600; margin-top: 1px; }
 h2 { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; margin: 16px 0 8px; }
 .sub { color: var(--text-secondary); font-size: 12px; margin: 2px 0 12px; }
+.evid { display: block; margin: -4px 0 12px; padding: 7px 10px; border: 1px solid var(--series-1); border-radius: 6px; color: var(--text-primary); text-decoration: none; font-size: 12px; }
+.evid b { color: var(--series-1); }
+.evid:hover { background: color-mix(in srgb, var(--series-1) 15%, transparent); }
 .field { display: flex; flex-direction: column; gap: 4px; color: var(--text-secondary); font-size: 12px; }
 select { background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }

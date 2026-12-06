@@ -5,7 +5,7 @@ name: Visor en GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['visor/**', '.github/workflows/pages.yml']
+    paths: ['visor/**', 'evidence/viewer/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read

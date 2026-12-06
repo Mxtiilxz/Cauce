@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T01:45:00.328588+00:00 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-05T23:45:26.754358-04:00 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/red.net.xml"/>
-        <route-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/demanda_actual.rou.xml"/>
-        <additional-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/medidas_edge.add.xml"/>
+        <net-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\red.net.xml"/>
+        <route-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\demanda_actual.rou.xml"/>
+        <additional-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\tls_actual.add.xml,C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\medidas_edge.add.xml"/>
     </input>
 
     <output>
-        <fcd-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/fcd_actual.xml.gz"/>
+        <fcd-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\fcd_actual.xml.gz"/>
         <fcd-output.geo value="true"/>
         <fcd-output.attributes value="x,y,speed,lane"/>
-        <queue-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/queue_actual.xml"/>
+        <queue-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\queue_actual.xml"/>
         <queue-output.period value="60"/>
-        <summary-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/summary_actual.xml"/>
+        <summary-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\summary_actual.xml"/>
         <summary-output.period value="60"/>
-        <tripinfo-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/tripinfo_actual.xml"/>
-        <statistic-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/estadisticas_actual.xml"/>
+        <tripinfo-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\tripinfo_actual.xml"/>
+        <statistic-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\estadisticas_actual.xml"/>
     </output>
 
     <time>
@@ -49,14 +49,14 @@
 -->
 
 <statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
-    <performance clockBegin="1796521500.33" clockEnd="1796521579.54" clockDuration="79.21" traciDuration="130.50" realTimeFactor="181.80" vehicleUpdatesPerSecond="145686.47" personUpdatesPerSecond="20167.55" begin="0.00" end="14400.00" duration="14400.00"/>
-    <vehicles loaded="21812" inserted="21812" running="0" waiting="0"/>
-    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
-    <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
+    <performance clockBegin="114730.20" clockEnd="115437.82" clockDuration="707.62" traciDuration="302.39" realTimeFactor="20.35" vehicleUpdatesPerSecond="21785.34" personUpdatesPerSecond="2225.88" begin="0.00" end="14400.00" duration="14400.00"/>
+    <vehicles loaded="21812" inserted="21559" running="351" waiting="253"/>
+    <teleports total="1" jam="0" yield="1" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="4"/>
     <persons loaded="1000" running="0" jammed="0"/>
     <personTeleports total="0" abortWait="0" wrongDest="0"/>
-    <vehicleTripStatistics count="21812" routeLength="1806.86" speed="12.80" duration="264.53" waitingTime="52.81" timeLoss="162.34" departDelay="213.60" departDelayWaiting="-1.00" totalTravelTime="5769912.50" totalDepartDelay="4659012.44"/>
-    <pedestrianStatistics number="1000" routeLength="928.68" duration="798.74" timeLoss="119.49"/>
+    <vehicleTripStatistics count="21208" routeLength="1798.35" speed="12.14" duration="351.93" waitingTime="111.71" timeLoss="250.40" departDelay="651.42" departDelayWaiting="-1.00" totalTravelTime="7463765.00" totalDepartDelay="13815316.30"/>
+    <pedestrianStatistics number="1000" routeLength="927.42" duration="787.54" timeLoss="109.21"/>
     <rideStatistics number="0"/>
     <transportStatistics number="0"/>
 </statistics>
