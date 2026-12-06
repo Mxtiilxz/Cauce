@@ -120,6 +120,27 @@ def velocidades_ctm(cfg, escenario="actual", dt=5.0):
     return df, cola
 
 
+def con_espera(cfg, ctm):
+    """Suma a cada acceso semaforizado la espera en rojo de Webster por franja (gemelo/espera_semaforo.py):
+    v' = L / (L/v + d1). Es lo que hace parametros.espera_semaforo: true en las cifras del gemelo."""
+    from gemelo import espera_semaforo as es
+    r = es.correr(cfg, "actual")
+    net, esp = r["net"], es.espera_por_acceso(r)
+    ctm = ctm.copy()
+    for lid, serie in esp.items():
+        L = cfg["enlaces"][lid]["largo_m"]
+        for b in range(len(cfg["demanda"]["forma"])):
+            veh = net.reg_out[b + 1][lid] - net.reg_out[b][lid]
+            if veh <= 0:
+                continue
+            m = (ctm.enlace == lid) & (ctm.franja == b)
+            v = ctm.loc[m, "kmh_ctm"].iloc[0] / 3.6
+            v2 = L / (L / v + serie[b] * 3600 / veh) * 3.6
+            ctm.loc[m, "kmh_ctm"] = v2
+            ctm.loc[m, "razon_ctm"] = v2 / ctm.loc[m, "v_libre_ctm"].iloc[0]
+    return ctm
+
+
 def error(comp):
     """Errores de la razón v/v_libre (adimensional) y de la velocidad (km/h)."""
     out = {}
@@ -154,6 +175,8 @@ def main():
                     help="además, correr estos escenarios vs actual (p. ej. semaforos,propuesta)")
     ap.add_argument("--mc", type=int, default=0,
                     help="réplicas Monte Carlo de los escenarios (requiere --escenarios)")
+    ap.add_argument("--espera", action="store_true",
+                    help="sumar la espera en rojo de Webster a los accesos semaforizados (resultados/precision_modelo.md)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -180,6 +203,8 @@ def main():
             _set(cfg, ruta, v)
         tag = {ruta: (json.dumps(v) if isinstance(v, (list, dict)) else v) for ruta, v in combo}
         ctm, cola = velocidades_ctm(cfg)
+        if a.espera:
+            ctm = con_espera(cfg, ctm)
         comp = ctm.merge(obs, on=["franja", "hora", "enlace"])
         for k, v in tag.items():
             comp[k] = v

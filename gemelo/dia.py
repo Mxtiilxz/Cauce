@@ -133,6 +133,9 @@ class DiaNetwork(Network):
 
 
 def correr(c24, spec, name):
+    if c24.get("parametros", {}).get("espera_semaforo"):     # espera en rojo (Webster), ver report.con_espera
+        from . import espera_semaforo as es
+        return es.agregar(c24, {name: es.correr_dia(c24, spec, name)})[name]
     orig = scn.Network
     scn.Network = DiaNetwork
     try:
@@ -165,6 +168,9 @@ def elementos_periodo(r, a_h, b_h):
 
 
 def resumen(cfg, spec, runs):
+    if cfg.get("parametros", {}).get("espera_semaforo") and elementos_periodo.__module__ == __name__:
+        from . import espera_semaforo as es       # misma tabla, con la espera de cada periodo
+        return es.resumen(cfg, spec, runs)
     base = next(iter(runs))
     filas = []
     for per, (a, b) in spec.get("periodos", {"dia": [0, 24]}).items():
