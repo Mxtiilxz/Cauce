@@ -1,0 +1,33 @@
+# Catálogo mínimo para probar gemelo/autoconfig.py mientras no esté configs/catalogo_medidas.yaml (E3, Matii).
+# Mismas claves del contrato 3 (api/CONTRATO.md). Las cifras vienen de configs/kennedy_manquehue.yaml (M6);
+# lo que no tiene fuente queda en null.
+semaforo_adaptativo:
+  descripcion: "Max-pressure acotado en el cruce, integrado a UOCT"
+  condicion: {tipo_nudo: [cruce_semaforizado]}
+  escenario: {verde_min_s: 35, peso_aledana: 2.5}
+  capex_uf: null
+  fuente: null
+  opex_uf_anual: null
+  permisos: ["UOCT / SEREMITT RM", "Dirección de Tránsito municipal"]
+  incentivos: []
+  plazo_meses: null
+bahia_escolar:
+  descripcion: "Bahía de detención y bajada rápida para colegios, sin ocupar pista"
+  condicion: {colegios: true}
+  escenario: {anular_restricciones: [zona_escolar]}
+  capex_uf: 562
+  fuente: "docs/investigacion/benjamin/costos_m6.md (precios SERVIU 2025)"
+  opex_uf_anual: null
+  permisos: ["Dirección de Tránsito municipal", "Convenio con colegios"]
+  incentivos: []
+  plazo_meses: null
+ramp_metering:
+  descripcion: "Semáforo de acceso a autopista con límite de fila"
+  condicion: {autopista_concesionada: true}
+  escenario: {}
+  capex_uf: null
+  fuente: null
+  opex_uf_anual: null
+  permisos: ["Concesionaria / MOP-DGC", "UOCT / SEREMITT RM"]
+  incentivos: []
+  plazo_meses: null
