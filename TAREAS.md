@@ -65,6 +65,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | O6 | P2 | Solicitud por Transparencia de flujos UOCT / pórticos (dejar constancia aunque no llegue a tiempo) | pendiente |
 | O7 | P1 | Validar vista "Dato real" y tabla gemelo vs real del visor (horas, tramos, cortes 80/60/40) | hecha (Oscar): evidencia bien usada (`resultados/qc_oscar/validacion_dato_real.md`). **Para Matii (visor):** la tabla sale casi toda roja porque el CTM marca 100 % sin fila; marcar rojo sólo si uno tiene taco (< 40 %) y el otro no (≥ 60 %), y usar media armónica en `linkR`. El taco fantasma en R_off/K_up se corrige en C2 |
 | O8 | P1 | Día completo 24 h (AM + PM) en ambos nudos: `gemelo/dia.py`, `configs/dia/`, selector "Punta AM / Día completo" en el visor, resumen por periodo y prueba de no traslado por periodo | hecha (Oscar), sobre la configuración C2: `resultados/<nudo>/dia/resumen.md`. Validado con `validar_dato_real.py --ventana dia`: acierta las horas con taco (08 y 17–18 h); falta la fila PM de Manquehue sur y sobra taco en Kennedy aguas abajo (`D_K`). Factores PM [SUPUESTO] |
+| O9 | P1 | Autos animados en toda la simulación (punta AM, día completo y Explorar): autos del gemelo desde la densidad y velocidad CTM (`visor/src/autosCtm.js`); SUMO se mantiene en la franja morada, también en el día completo | hecha (Oscar, `oscar/autos-continuos`) |
 
 ## Comunes
 | # | P | Tarea | Responsable | Estado |
