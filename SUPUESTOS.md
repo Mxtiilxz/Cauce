@@ -34,6 +34,8 @@
 - Las proporciones de giro son fijas: no hay reasignación de rutas. Por eso la prueba de desplazamiento mide la fila que la medida empuja a calles vecinas modeladas, no rutas alternativas lejanas.
 - "Pendientes al cierre" (09:30) sube con el incentivo porque parte de la demanda se movió al hombro 09:00–09:30; leerlo junto a la demora.
 - La mediana Monte Carlo es mayor que el caso determinista porque la congestión crece más que proporcionalmente con la demanda.
+- [SUPUESTO] Ensanche de la salida en el CTM (`cap_mult` de `R_off`): duplica capacidad y almacenamiento en todo el largo del enlace, pero no la descarga en el semáforo (`_signal_cap` usa las pistas del YAML) y reduce a la mitad la presión que ve max-pressure (`occupancy` se normaliza por `cap_mult`). Por eso en el CTM el ensanche resta robustez (`resultados/robustez.md`, punto 6); su efecto se evalúa en SUMO.
+- Ramp metering en el CTM: no restringe en ningún punto de la grilla de robustez (misma demora con y sin él); el cuello activo es `D_K` o Manquehue.
 
 ## Geometría del visor y SUMO (trazados OSM)
 - Polilíneas tomadas de OSM (Overpass, `evidence/raw/osm/`, descarga de Oscar). Cada enlace se dibuja sobre su calzada real y se recorta al `largo_m` del YAML: el dibujo calza con la calle, el modelo no cambia.
