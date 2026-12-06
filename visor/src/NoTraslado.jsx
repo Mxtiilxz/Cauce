@@ -11,7 +11,7 @@ export const calle = n => n.split(/ hacia | desde | sentido | tras |,| \(/)[0].r
 export default function NoTraslado({ S, isBase, tol, onFocus }) {
   const rows = S?.desplazamiento || [];
   const t = tol || { tolerancia_rel: 0.05, tolerancia_vehh: 5, tolerancia_fila_m: 50 };
-  const criterio = `Cumple si cada calle vecina no suma más de ${fmt(t.tolerancia_vehh)} veh-h (o ${fmt(t.tolerancia_rel * 100)} %) de demora ni más de ${fmt(t.tolerancia_fila_m)} m de fila máxima, con la misma demanda.`;
+  const criterio = `Cumple si cada calle vecina no suma más de ${fmt(t.tolerancia_vehh)} h de espera (o ${fmt(t.tolerancia_rel * 100)} %) de demora ni más de ${fmt(t.tolerancia_fila_m)} m de fila máxima, con la misma demanda.`;
   if (isBase) {
     return (
       <div className="nt nt-base">
@@ -33,12 +33,12 @@ export default function NoTraslado({ S, isBase, tol, onFocus }) {
       <div className="nt-head">Prueba de no traslado</div>
       <div className="nt-verdict">{ok ? '✓ NO traslada el taco' : `✕ TRASLADA el taco a ${calles.join(' y ')}`}</div>
       <div className="nt-msg">
-        {ok ? (alivio < -0.5 ? `Calles vecinas: ${sig(alivio, 0)} veh-h vs actual.` : 'Calles vecinas sin empeorar vs actual.')
+        {ok ? (alivio < -0.5 ? `Calles vecinas: ${sig(alivio, 0)} h de espera vs hoy.` : 'Calles vecinas sin empeorar vs hoy.')
           : `${fails.length} de ${rows.length} tramos vecinos empeoran sobre la tolerancia.`}
       </div>
       {visibles.length > 0 && (
         <table className="nt-tab">
-          <thead><tr><th>Tramo vecino</th><th>Δ demora<br />veh-h</th><th>Δ fila<br />m</th><th /></tr></thead>
+          <thead><tr><th>Tramo vecino</th><th>Cambio demora<br />h</th><th>Cambio fila<br />m</th><th /></tr></thead>
           <tbody>
             {visibles.map(r => (
               <tr key={r.id} className={r.cumple ? '' : 'fail'} onClick={() => onFocus?.(r.id)} title="Ver en el mapa">

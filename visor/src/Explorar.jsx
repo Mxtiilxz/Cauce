@@ -37,7 +37,7 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, profu
   return (
     <div className="explorar">
       <h2>Explorar Santiago <span className="h2-note">cualquier cruce</span></h2>
-      {!res && <div className="prop-msg">Haz clic en el mapa sobre un cruce semaforizado y elige el radio. El gemelo arma la red desde OpenStreetMap, simula 24 h actual vs propuesta con la misma demanda y prueba que la fila no se traslade.</div>}
+      {!res && <div className="prop-msg">Haz clic en el mapa sobre un cruce semaforizado y elige el radio. La herramienta arma la red desde OpenStreetMap, simula 24 h actual vs propuesta con la misma demanda y prueba que la fila no se traslade.</div>}
       <label className="field">Radio <b>{circulo.r} m</b>
         <input type="range" min={RADIO_MIN} max={RADIO_MAX} step={50} value={circulo.r} onChange={e => setRadio(+e.target.value)} />
       </label>
