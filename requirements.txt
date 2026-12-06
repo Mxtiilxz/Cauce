@@ -2,3 +2,6 @@ numpy>=1.26
 pandas>=2.0
 matplotlib>=3.8
 pyyaml>=6.0
+# API Explorar Santiago (api/, Vercel)
+fastapi>=0.110
+pydantic>=2.5

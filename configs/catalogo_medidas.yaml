@@ -1,0 +1,106 @@
+# Catálogo de medidas para "Explorar Santiago" (api/CONTRATO.md, contrato 3).
+# Lo usan gemelo/autoconfig.py (qué medidas entran a cada escenario) y gemelo/analista.py (ficha).
+# Regla: toda cifra lleva fuente; sin fuente va null. La IA no agrega cifras: solo redacta con estas.
+# {comuna} se reemplaza por la comuna del círculo (o "la comuna" si es n/d).
+# Condiciones (todas deben cumplirse): tipo_nudo, colegio_a_menos_de_m, autopista_concesionada,
+# ramal_autopista (hay enlace motorway_link en la red).
+# Valida: Oscar (E1). Fuentes resumidas en docs/FICHA.md y docs/investigacion/.
+
+fuentes:
+  la_tercera_semaforos: "https://www.latercera.com/investigacion-y-datos/noticia/como-una-sola-empresa-obtuvo-luz-verde-para-dominar-el-mercado-de-los-semaforos-en-chile/2L4LN4EJW5GADLGAXF4TYV3ERM/"
+  m6_serviu_2025: "docs/investigacion/benjamin/costos_m6.md (precios SERVIU 2025)"
+  guia_mtt: "https://www.transporteinforma.cl/content/uploads/2025/09/Guia-ciudadana-para-conocer-sobre-la-gestion-de-transito.pdf"
+  ds900_art19: "https://iura.cl/dto-900-mop/19"
+  costos_permisos: "docs/investigacion/equipo_matii/costos_permisos_concesion.md"
+  c2: "docs/RECOMENDACION_COMUN.md"
+
+medidas:
+  semaforo_adaptativo:
+    nombre: "Semáforos inteligentes (max-pressure acotado)"
+    descripcion: "Control max-pressure en el cruce con peso a las calles vecinas y verde mínimo por fase, integrado a la red UOCT."
+    condicion: {tipo_nudo: [cruce_semaforizado]}
+    escenario: {peso_aledana: 2.5, verde_min_s: 35}      # C2: con 35 s no traslada en la grilla O3
+    capex_uf: {min: 10, max: 40, por: controlador, fuente: la_tercera_semaforos}
+    opex_uf_anual: null
+    plazo_meses: {min: 1, max: 3, fuente: costos_permisos}
+    permisos:
+      - {entidad: "UOCT / SEREMITT RM", tramite: "Aprobación técnica y carga del nuevo plan en la red centralizada", fuente: guia_mtt}
+      - {entidad: "Dirección de Tránsito de {comuna}", tramite: "Solicitud y estudio de justificación del cambio de programación", fuente: guia_mtt}
+    incentivos: []
+    riesgos: ["Con verde mínimo bajo (15 s) la fila se traslada a la calle vecina (hallazgo R1, resuelto con 35 s)"]
+
+  bahia_escolar:
+    nombre: "Bahía escolar (bajada rápida)"
+    descripcion: "Bahía de detención de 60 x 2,5 m frente al colegio para que la bajada de alumnos no ocupe una pista."
+    condicion: {tipo_nudo: [cruce_semaforizado], colegio_a_menos_de_m: 300}
+    escenario: {anula_restriccion: zona_escolar}
+    capex_uf: {valor: 562, por: bahia, fuente: m6_serviu_2025}
+    opex_uf_anual: null
+    plazo_meses: null
+    permisos:
+      - {entidad: "Dirección de Tránsito y DOM de {comuna}", tramite: "Autorización de obra en la vía y demarcación", fuente: costos_permisos}
+      - {entidad: "SERVIU Metropolitano", tramite: "Permiso de rotura y reposición de pavimento (SUPUESTO)", fuente: costos_permisos}
+      - {entidad: "Colegio", tramite: "Convenio de inspectores de tránsito escolar", fuente: null}
+    incentivos: ["Convenio con el colegio: inspectores y protocolo de bajada rápida"]
+    riesgos: ["Requiere espacio en acera o platabanda; sin catastro de servicios"]
+
+  escalonamiento_escolar:
+    nombre: "Entrada escolar escalonada"
+    descripcion: "Parte de la llegada de apoderados se adelanta o atrasa 30 min por acuerdo con el colegio."
+    condicion: {tipo_nudo: [cruce_semaforizado], colegio_a_menos_de_m: 300}
+    escenario: {fraccion: 0.30, desplazamiento_min: 30}
+    capex_uf: {valor: 0, por: total, fuente: c2}
+    opex_uf_anual: {valor: 0, fuente: c2}
+    plazo_meses: null
+    permisos:
+      - {entidad: "Colegio y apoderados", tramite: "Acuerdo de horario; coordinación con SEREMI de Educación", fuente: null}
+    incentivos: ["Medida voluntaria; no cambia la demanda total, la reparte en el tiempo"]
+    riesgos: ["Escenario complemento: cambia el horario de parte de la demanda"]
+
+  ramp_metering:
+    nombre: "Semáforo de acceso a la autopista"
+    descripcion: "Semáforo en la entrada a la autopista con límite de fila para no devolver la congestión a la calle."
+    condicion: {ramal_autopista: true}
+    escenario: {r_min: 300, r_max: 1800, override_ocup: 0.85}
+    capex_uf: null          # SUPUESTO sin fuente chilena: CLP 60-120 MM por ramal (costos_permisos)
+    opex_uf_anual: null
+    plazo_meses: {min: 6, max: 12, fuente: costos_permisos}
+    permisos:
+      - {entidad: "MOP, Dirección General de Concesiones", tramite: "Cambio de obras o servicios en la faja concesionada", fuente: ds900_art19}
+      - {entidad: "UOCT / SEREMITT RM", tramite: "Coordinación con la red semafórica", fuente: guia_mtt}
+    incentivos: []
+    riesgos: ["En la punta AM de Kennedy el metering empeoró la demora (resultados/robustez_o3.md)"]
+
+  ensanche_salida:
+    nombre: "Salida de la autopista a 2 pistas"
+    descripcion: "Segunda pista en los últimos ~100 m de la salida para almacenar la fila del semáforo."
+    condicion: {ramal_autopista: true}
+    escenario: {cap_mult: 2.0}
+    capex_uf: {valor: 1173, min: 47, max: 1484, por: salida, fuente: m6_serviu_2025}
+    opex_uf_anual: null
+    plazo_meses: null
+    permisos:
+      - {entidad: "MOP, Dirección General de Concesiones", tramite: "Si la salida está en la faja concesionada: convenio (1 a 3 años, SUPUESTO)", fuente: ds900_art19}
+      - {entidad: "SERVIU / DOM de {comuna}", tramite: "Si está fuera de la faja: permiso de obra", fuente: costos_permisos}
+    incentivos: []
+    riesgos: ["Plazo largo si requiere modificar el contrato de concesión"]
+
+  incentivo_tarifario:
+    nombre: "Incentivo tarifario punta / hombro"
+    descripcion: "Descuento en hombros o recargo en punta en los pórticos, o convenio de horario flexible con empleadores."
+    condicion: {autopista_concesionada: true}
+    escenario: {fraccion_traslado: 0.06, descuento_hombro: 0.30, recargo_punta: 0.10}
+    capex_uf: {valor: 0, por: total, fuente: costos_permisos}
+    opex_uf_anual: null
+    plazo_meses: null
+    permisos:
+      - {entidad: "MOP, Dirección General de Concesiones", tramite: "Cambio tarifario por decreto; alternativa: convenio voluntario con empleadores", fuente: ds900_art19}
+    incentivos:
+      - "La concesionaria gana por tránsito pagado, no por menos demora: una medida que reduzca su ingreso debe compensarse (VPN = 0)"
+      - "La tarifa de saturación ya es un incentivo de precio por congestión"
+    riesgos: ["La concesionaria puede no aceptar sin compensación"]
+
+# Texto común de la ficha cuando la red toca una autopista concesionada.
+concesion:
+  nota: "Toda obra o servicio nuevo dentro de la faja concesionada pasa por el inspector fiscal de la DGC y, si cambia el contrato, por decreto MOP-Hacienda (DS 900, art. 19). Medidas solo en la red municipal se resuelven entre la Dirección de Tránsito y la UOCT."
+  fuente: ds900_art19
