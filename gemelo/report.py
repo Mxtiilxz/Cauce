@@ -66,12 +66,27 @@ def costs(cfg, sc):
             "permisos": list(dict.fromkeys(permisos))}
 
 
+def con_espera(cfg):
+    """parametros.espera_semaforo (por defecto false): suma la espera en rojo bajo saturación (Webster,
+    gemelo/espera_semaforo.py) a la demora del CTM, igual que Explorar. Ver docs/MODELO.md."""
+    return bool(cfg.get("parametros", {}).get("espera_semaforo", False))
+
+
+def correr(cfg, name, seed=None, dt=5.0):
+    """scenario.run, con la espera semafórica sumada si el YAML la activa."""
+    if not con_espera(cfg):
+        return run(cfg, name, seed=seed, dt=dt)
+    from . import espera_semaforo as es
+    r = es.correr(cfg, name, seed=seed, dt=dt)
+    return es.agregar(cfg, {name: r})[name]
+
+
 def run_all(cfg, n_mc=10, dt=5.0):
     det, mc = {}, []
     for name in cfg["escenarios"]:
-        det[name] = run(cfg, name, seed=None, dt=dt)
+        det[name] = correr(cfg, name, seed=None, dt=dt)
         for k in range(n_mc):
-            s = run(cfg, name, seed=1000 + k, dt=dt)["summary"]
+            s = correr(cfg, name, seed=1000 + k, dt=dt)["summary"]
             mc.append(s)
     return det, pd.DataFrame(mc)
 

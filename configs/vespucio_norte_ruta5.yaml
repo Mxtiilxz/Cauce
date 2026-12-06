@@ -10,6 +10,7 @@ parametros:
   caida_cap: 0.08               # caida de capacidad en cola (lit. 5-15%), supuesto
   periodos_anuales: 245         # dias laborales con esta punta, supuesto
   valor_social_tiempo_clp_h: null   # COMPLETAR con Precios Sociales SNI/MDSF vigentes
+  espera_semaforo: false  # true suma la espera en rojo bajo saturación (Webster), como Explorar; ver resultados/precision_modelo.md
 demanda:
   hora_inicio: 6.5              # 06:30
   intervalo_min: 15

@@ -24,6 +24,7 @@
 - [SUPUESTO] Restricción aguas abajo en Kennedy: 5.200 veh/h hacia el nudo Vespucio / túnel.
 - [SUPUESTO] Variabilidad diaria: ruido normal de 8 % por intervalo y origen.
 - [SUPUESTO] 245 días laborales al año para anualizar ahorros.
+- Espera en rojo (Webster) en Kennedy y Vespucio: `parametros.espera_semaforo: false`. El CTM sólo cuenta demora cuando un acceso se satura; con `true` suma la espera uniforme de Webster como Explorar. Contra Mapbox quita el sesgo (+0,17 → −0,01) pero el RMSE sólo baja de 0,287 a 0,265 y cambia conclusiones en tramos sin dato medido; queda apagado hasta decisión (`resultados/precision_modelo.md`).
 - Valor social del tiempo en el YAML de Kennedy: `parametros.valor_social_tiempo_clp_h: 4376` CLP/veh-h = 3.126 CLP/h-pasajero (MDSF 2025) × 1,4 pasajeros/auto [SUPUESTO]. Vespucio sigue en null.
 - [SUPUESTO] CO2 de la demora (`gemelo/ahorro.py`): cada veh-h de demora = 1 h de motor en ralentí, 0,6–1,8 L/h (central 1,2) según motor de 1 a 3 L, derivado de la fig. 2 de Argonne "To Idle or Not To Idle" (https://afdc.energy.gov/files/pdfs/argonne_idling_handout.pdf) suponiendo 365 días/año; gasolina 2,35 kg CO2/L (EPA, 8.887 g/gal: https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle). Ignora arranque-detención y flota diésel.
 - [SUPUESTO] CAPEX de la propuesta AM para el plazo de recuperación: bahía 562 UF + reprogramación de 2 controladores 20–80 UF (La Tercera 2021); UF 38.647,94 (28-02-2025, la de M6).

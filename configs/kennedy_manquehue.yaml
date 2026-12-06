@@ -10,6 +10,7 @@ parametros:
   caida_cap: 0.08
   periodos_anuales: 245
   valor_social_tiempo_clp_h: 4376   # CLP/veh-h = 3.126 CLP/h-pasajero (MDSF, Precios Sociales 2025) x 1,4 pas/auto [SUPUESTO]
+  espera_semaforo: false  # true suma la espera en rojo bajo saturación (Webster), como Explorar; ver resultados/precision_modelo.md
 demanda:
   hora_inicio: 6.5
   intervalo_min: 15
