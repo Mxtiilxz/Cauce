@@ -5,27 +5,27 @@ import { PathStyleExtension } from '@deck.gl/extensions';
 import { PathLayer, ColumnLayer, TextLayer, SolidPolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { ratio, ratioColor, deltaColor, clase, CLASES, DELTA, SIN_DATO, rgb } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
-import { prepararCeldas, recorridos, autosCtm, colorVel, grillaVlibre } from './autosCtm.js';
+import { prepararCeldas, recorridos, autosCtm, grillaEje, ajustarACalles } from './autosCtm.js';
 import Sparkline from './Sparkline.jsx';
 import NoTraslado from './NoTraslado.jsx';
 import { Logo, ModeBadge } from './Marca.jsx';
-import Explorar, { pedirAnalisis, dentroDeSantiago } from './Explorar.jsx';
+import Explorar, { pedirAnalisis, dentroDeSantiago, BBOX } from './Explorar.jsx';
 import { asignarTramos, tramosComoEnlaces, densTramos } from './asignar.js';
 import { teclado } from './teclado.js';
 
 const EXPLORAR = '__explorar';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
-// M3: visor de evidencia real (velocidades Mapbox/TomTom medidas, evidence/viewer), copiado a public/evidencia/.
-const EVIDENCIA = { kennedy_manquehue: 'case2', vespucio_norte_ruta5: 'case1' };
-// nombre corto para el selector: "Kennedy x Manquehue" (sin paréntesis); los nuevos cruces caen al nombre sin paréntesis
-const CORTOS = { kennedy_manquehue: 'Kennedy x Manquehue', vespucio_norte_ruta5: 'Vespucio x Ruta 5' };
-const nombreCorto = n => CORTOS[n.id] || (n.nombre || n.id).replace(/\s*\(.*\)\s*$/, '');
-// En Vercel la evidencia no se sube (evidence/ fuera del bundle): se abre la copia de GitHub Pages y vuelve aquí.
-const PAGES = 'https://mxtiilxz.github.io/CeroTaco/';
-const evidenciaHref = (id, local = true) => local
-  ? `${import.meta.env.BASE_URL}evidencia/index.html?caso=${EVIDENCIA[id]}&volver=${encodeURIComponent(`../index.html?nudo=${id}`)}`
-  : `${PAGES}evidencia/index.html?caso=${EVIDENCIA[id]}&volver=${encodeURIComponent(`${location.origin}${location.pathname}?nudo=${id}`)}`;
+// nombre corto para el selector, para cualquier cruce: sin paréntesis ni puntos cardinales al final de cada vía
+// ("Vespucio Norte x Ruta 5 Norte (punta AM)" -> "Vespucio x Ruta 5")
+const nombreCorto = n => (n.nombre || n.id).replace(/\s*\(.*\)\s*$/, '').split(/\s+x\s+/i)
+  .map(v => v.replace(/(\s+(norte|sur|oriente|poniente))+$/i, '')).join(' x ');
+// Visor de evidencia real (evidence/viewer, copiado a public/evidencia/); el caso viene del JSON de evidencia del nudo.
+// Si la copia local no está, se abre la de GitHub Pages (VITE_PAGES_URL) y vuelve aquí.
+const PAGES = import.meta.env.VITE_PAGES_URL || 'https://mxtiilxz.github.io/CeroTaco/';
+const evidenciaHref = (id, caso, local = true) => local
+  ? `${import.meta.env.BASE_URL}evidencia/index.html?caso=${caso}&volver=${encodeURIComponent(`../index.html?nudo=${id}`)}`
+  : `${PAGES}evidencia/index.html?caso=${caso}&volver=${encodeURIComponent(`${location.origin}${location.pathname}?nudo=${id}`)}`;
 // Mapa base: Carto Dark Matter. Desde ago 2026 Carto exige API key (gratis, carto.com/basemaps/apikey):
 // VITE_CARTO_KEY en CeroTaco/.env (local) o secret CARTO_KEY (GitHub Pages). Sin clave sale con marca de agua.
 // Cambiar el mapa con VITE_MAP_STYLE al construir.
@@ -414,35 +414,53 @@ export default function App() {
     });
   }, [S, colegios, data]);
 
-  const vlibreEn = useMemo(() => grillaVlibre([data, redTr]), [data, redTr]);
+  // ejes de calles: tramos reales (OSM) y, donde no hay, el trazado del modelo
+  const ejeReal = useMemo(() => grillaEje((ev?.tramos || []).filter(t => tramoEnlace[t.id] && t.path.length > 1)
+    .map(t => ({ pts: t.path, ref: { lid: tramoEnlace[t.id], t } }))), [ev, tramoEnlace]);
+  // celdas del modelo válidas como calle: las de enlaces sin tramo real, las que coinciden con uno (<= 15 m) y las que
+  // quedan fuera de la cobertura real (> 60 m). Se descarta la franja intermedia: un ramal esquemático desplazado
+  // de su versión real, que ya dibuja y anima el tramo OSM.
+  const ejeEsquema = useMemo(() => {
+    const conReal = new Set(Object.values(tramoEnlace));
+    return grillaEje((data?.enlaces || []).flatMap(e => e.celdas.map((pts, c) => ({ pts, ref: { e, c } })).filter(({ pts }) => {
+      if (!conReal.has(e.id)) return true;
+      const h = ejeReal(pts[Math.floor(pts.length / 2)], 60);
+      return !h || h.d <= 15;
+    })));
+  }, [data, tramoEnlace, ejeReal]);
+  // color de la calle bajo cada auto: el mismo que pintan las capas de calles (celda del modelo o tramo real)
+  const colorCalle = useCallback((ref, celda) => {
+    if (celda && modoEf !== 'real') return cellColor(celda); // la celda del modelo se dibuja encima del tramo real
+    if (ref.e) return cellColor(ref);
+    if (modoEf === 'real') return ratioColor(ref.t.r?.[slot], 250);
+    if (modoEf === 'delta') return deltaColor(linkR(S, ref.lid) - linkR(A, ref.lid));
+    return ratioColor(linkR(S, ref.lid), 240);
+  }, [cellColor, modoEf, slot, linkR, S, A]);
   const autos = useMemo(() => {
     if (!data || !S || cam.z < 14.75) return [];
     const cajas = cam.p && cam.z >= 16;
     const out = [], lat0 = vista(data)[1], mo = 111320 * Math.cos((lat0 * Math.PI) / 180);
     // en la ventana y zona micro mandan los autos SUMO; fuera de ellas, los del CTM
     const excluir = microOn && microZona ? cel => Math.hypot((cel.mid[0] - microZona.c[0]) * mo, (cel.mid[1] - microZona.c[1]) * 111320) < microZona.r : null;
-    out.push(...autosCtm(data, S, celdasCtm, recCtm, tSec, ti, { cajas, excluir }));
-    if (Str) out.push(...autosCtm(redTr, Str, celdasTr, recTr, tSec, ti, { cajas, max: 3000 }));
-    if (!microOn) return out;
-    const tF = tSec - fcdOff;
-    for (const v of fcd) {
-      const ts = v.timestamps;
-      if (tF < ts[0] || tF > ts[ts.length - 1]) continue;
-      let lo = 0, hi = ts.length - 1;
-      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= tF) lo = m; else hi = m; }
-      const a = v.path[lo], b = v.path[Math.min(hi, v.path.length - 1)], dt = ts[hi] - ts[lo] || 1;
-      const f = Math.min(1, Math.max(0, (tF - ts[lo]) / dt));
-      const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-      const dx = (b[0] - a[0]) * mo, dy = (b[1] - a[1]) * 111320, dist = Math.hypot(dx, dy);
-      const kmh = (dist / dt) * 3.6;
-      const color = v.tipo === 'peaton' ? [255, 255, 255, 230] : colorVel(kmh, vlibreEn(p) || 50);
-      const ux = dist > 0.1 ? dx / dist : 1, uy = dist > 0.1 ? dy / dist : 0;
-      const L2 = v.tipo === 'bus' ? 6 : 2.3, W2 = v.tipo === 'bus' ? 1.3 : 0.95;
-      const c = (sl, sw) => [p[0] + (ux * sl - uy * sw) / mo, p[1] + (uy * sl + ux * sw) / 111320];
-      out.push({ p, tipo: v.tipo, kmh, color, poly: cajas && v.tipo !== 'peaton' ? [c(L2, W2), c(L2, -W2), c(-L2, -W2), c(-L2, W2)] : null });
+    // prioridad al quitar superpuestos: SUMO (auto por auto) > tramos reales OSM > trazado del modelo
+    const ctm = [];
+    if (Str) ctm.push(...autosCtm(redTr, Str, celdasTr, recTr, tSec, ti, { max: 3000 }));
+    ctm.push(...autosCtm(data, S, celdasCtm, recCtm, tSec, ti, { excluir }));
+    if (microOn) {
+      const tF = tSec - fcdOff;
+      for (const v of fcd) {
+        const ts = v.timestamps;
+        if (tF < ts[0] || tF > ts[ts.length - 1]) continue;
+        let lo = 0, hi = ts.length - 1;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= tF) lo = m; else hi = m; }
+        const a = v.path[lo], b = v.path[Math.min(hi, v.path.length - 1)], dt = ts[hi] - ts[lo] || 1;
+        const f = Math.min(1, Math.max(0, (tF - ts[lo]) / dt));
+        const dx = (b[0] - a[0]) * mo, dy = (b[1] - a[1]) * 111320, dist = Math.hypot(dx, dy);
+        out.push({ p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], ux: dist > 0.1 ? dx / dist : 1, uy: dist > 0.1 ? dy / dist : 0, tipo: v.tipo, kmh: (dist / dt) * 3.6 });
+      }
     }
-    return out;
-  }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam, redTr, Str, celdasTr, recTr, vlibreEn]);
+    return ajustarACalles([...out, ...ctm], ejeReal, ejeEsquema, colorCalle, mo, cajas);
+  }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam, redTr, Str, celdasTr, recTr, ejeReal, ejeEsquema, colorCalle]);
 
 
   const capasExplorar = useMemo(() => {
@@ -685,7 +703,7 @@ export default function App() {
     <div className={`app ${data && S && !panelAbierto ? 'panel-min' : ''}`}>
       <Map
         ref={mapRef}
-        initialViewState={{ longitude: data?.centro[0] ?? -70.5714, latitude: data?.centro[1] ?? -33.3978, zoom: 14.6, pitch: 0 }}
+        initialViewState={{ longitude: data?.centro[0] ?? (BBOX.lon[0] + BBOX.lon[1]) / 2, latitude: data?.centro[1] ?? (BBOX.lat[0] + BBOX.lat[1]) / 2, zoom: 14.6, pitch: 0 }}
         mapStyle={mapStyle}
         transformRequest={transformRequest}
         maxPitch={65}
@@ -854,7 +872,7 @@ export default function App() {
             <div className="kpi-note">% de la velocidad libre. Error medio {fmt(mae * 100)} pts. Dif. &gt; 25 pts en rojo: ahí la simulación todavía no reproduce lo medido (sin conteos de autos; ver SUPUESTOS.md).</div>
           </Seccion>)}
 
-          {!explorar && <a className="evid" href={evidenciaHref(nudoId, evidLocal)}>
+          {!explorar && ev?.caso && <a className="evid" href={evidenciaHref(nudoId, ev.caso, evidLocal)}>
             <ModeBadge tipo="real" small /> <span>Ver velocidades medidas · semana 5–11 oct 2026</span><b>→</b>
           </a>}
           <div className="warn">
