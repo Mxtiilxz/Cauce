@@ -65,8 +65,9 @@ def analizar(c: Circulo):
         return {"estado": "error", "detalle": f"{type(e).__name__}: {e}"}
 
 
-# Visor estático en la raíz del mismo dominio. En Vercel el build copia visor/dist a public/ y la CDN lo
-# sirve (no se monta). En local se monta visor/dist. Va al final: /api/* tiene prioridad.
-_dist = os.path.join(RAIZ, "visor", "dist")
-if os.path.isdir(_dist) and not os.environ.get("VERCEL"):
-    app.mount("/", StaticFiles(directory=_dist, html=True), name="visor")
+# Visor estático en la raíz del mismo dominio: public/ (copia del build en Vercel) o visor/dist (local).
+# Va al final: /api/* tiene prioridad.
+for _d in (os.path.join(RAIZ, "public"), os.path.join(RAIZ, "visor", "dist")):
+    if os.path.isfile(os.path.join(_d, "index.html")):
+        app.mount("/", StaticFiles(directory=_d, html=True), name="visor")
+        break
