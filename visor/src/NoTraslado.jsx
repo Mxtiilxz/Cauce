@@ -1,3 +1,4 @@
+import { teclado } from './teclado.js';
 import React from 'react';
 
 const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? 'n/d'
@@ -41,11 +42,11 @@ export default function NoTraslado({ S, isBase, tol, onFocus }) {
           <thead><tr><th>Tramo vecino</th><th>Cambio demora<br />h</th><th>Cambio fila<br />m</th><th /></tr></thead>
           <tbody>
             {visibles.map(r => (
-              <tr key={r.id} className={r.cumple ? '' : 'fail'} onClick={() => onFocus?.(r.id)} title="Ver en el mapa">
+              <tr key={r.id} className={r.cumple ? '' : 'fail'} onClick={() => onFocus?.(r.id)} {...teclado(() => onFocus?.(r.id))} title="Ver en el mapa">
                 <td>{r.nombre.replace(' (fila aguas arriba)', ' (fila de entrada)')}</td>
                 <td className={r.delta_vehh > 0.05 ? 'neg' : r.delta_vehh < -0.05 ? 'pos' : ''}>{sig(r.delta_vehh, 1)}</td>
                 <td className={r.delta_fila_m > 0 ? 'neg' : r.delta_fila_m < 0 ? 'pos' : ''}>{sig(r.delta_fila_m, 0)}</td>
-                <td>{r.cumple ? '✓' : '✕'}</td>
+                <td aria-label={r.cumple ? 'cumple' : 'no cumple'}>{r.cumple ? '✓' : '✕'}</td>
               </tr>
             ))}
           </tbody>

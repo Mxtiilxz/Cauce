@@ -14,15 +14,15 @@ Fecha: 6 dic 2026. Base: `main` (de06d44), build local a 1440x900 y 390x844. Cri
 | 7 | Media | La leyenda tapa la atribución de MapLibre | Controles sobre la leyenda |
 | 8 | Media | Sin `prefers-reduced-motion` | Transiciones en 0 con movimiento reducido (MapLibre ya omite `flyTo` no esenciales) |
 
-## Pendiente (toca JSX; hacer después de que mergee el hilo de menús)
-| # | Prioridad | Hallazgo | Propuesta |
+## Segunda pasada (JSX, aplicada después del PR de menús)
+| # | Prioridad | Hallazgo | Cambio |
 |---|---|---|---|
-| 9 | Crítica | Filas de tablas (`tr onClick`) y medidas (`li onClick`) no son alcanzables con teclado | `<button>` dentro de la celda, o `tabIndex=0` + `onKeyDown` Enter |
-| 10 | Alta | Estado solo por color en el mapa (rojo/verde congestión, "traslada") | Ya hay texto en tarjetas y leyenda; en el mapa sumar patrón o borde punteado al tramo que traslada |
-| 11 | Alta | Móvil 390 px: la línea de tiempo queda sobre el mapa, las etiquetas del mapa se cortan y los controles de MapLibre quedan bajo el panel | Panel como hoja inferior colapsable (encaja con los menús colapsables del otro hilo) |
-| 12 | Media | Botones de modo usan `role="tablist"` sin `role="tab"`/`aria-selected` | `aria-pressed` en cada botón, o completar el patrón de pestañas |
-| 13 | Media | Botón reproducir usa glifos `▶`/`❚❚` | SVG con `aria-hidden` (ya tiene `aria-label`) |
-| 14 | Baja | El select de nudo corta el nombre ("…punta AM, Kennedy") | Nombre corto en la opción y detalle debajo |
-| 15 | Baja | La línea de tiempo muestra 10:30 con ventana 06:30–09:30 | Rotular el tramo de vaciado o recortar a 09:30 |
+| 9 | Crítica | Filas de tablas, medidas y resumen del panel plegado no eran alcanzables con teclado | `teclado.js`: `tabIndex`, `role=button`, Enter/Espacio |
+| 10 | Alta | Tramo que traslada marcado solo con rojo, y tapado por las calles | Trazo punteado encima de la calle (PathStyleExtension) y leyenda a juego |
+| 11 | Alta | Móvil: el panel plegado quedaba fuera de la vista; controles del mapa bajo el panel | Panel plegado anclado abajo; controles arriba a la derecha |
+| 12 | Media | `role="tablist"` sin pestañas | `role="group"` + `aria-pressed` en modos, ventana, escenarios, micro y 3D auto |
+| 13 | Media | Glifos `▶`/`❚❚` en reproducir | SVG con `aria-hidden` |
+| 14 | Baja | Nombre del nudo cortado en el selector | Nombre corto; el completo queda en `title` |
+| 15 | Baja | Línea de tiempo hasta 10:30 sin explicar | Tramo posterior al cierre marcado como "vaciado" |
 
 Sugerencias de la skill que no se aplican: paleta teal/naranja y tipografía Fira (romperían la marca definida en `DISENO.md`); el resto del diagnóstico (dashboard denso, evitar color solo, foco visible, movimiento reducido) coincide.

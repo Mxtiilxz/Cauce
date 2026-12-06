@@ -191,6 +191,25 @@ NOMBRE_MEDIDA = {
     "berma_punta": "Berma como pista en punta",
 }
 
+# Texto para el visor, sin siglas (usuario: funcionario municipal). La descripción técnica queda en el YAML.
+DESCRIPCION_SIMPLE = {
+    "ramp_metering": "Un semáforo en la entrada a la autopista deja pasar autos de a pocos para que la autopista no se sature; se apaga si la fila de espera crece demasiado.",
+    "semaforo_adaptativo": "Los semáforos del cruce ajustan el verde según cuántos autos esperan en cada calle, con un verde mínimo por calle y prioridad a las calles vecinas para no llenarlas. Se coordina con la Unidad Operativa de Control de Tránsito (UOCT), que maneja los semáforos de Santiago.",
+    "ensanche_salida": "La salida de la autopista pasa de 1 a 2 pistas para que la fila no llegue a la vía principal.",
+    "bahia_escolar": "Espacio fuera de la pista para que los apoderados dejen a los alumnos sin detener el tránsito.",
+    "escalonamiento_escolar": "Los colegios reparten la hora de entrada en varios turnos para que no lleguen todos los autos a la vez.",
+    "incentivo_tarifario": "La autopista cobra menos en los minutos antes y después de la punta, para que parte de los viajes se adelante o atrase.",
+    "berma_punta": "En la hora punta la berma se usa como pista adicional.",
+}
+
+def etiqueta_llana(t):
+    """Nombre de escenario para el visor, sin jerga: metering -> semáforo de acceso; tildes."""
+    import re
+    t = re.sub(r"(?i)\bmetering\b", "semáforo de acceso", t)
+    t = re.sub(r"(?i)semaforos? adaptativos?", "semáforos inteligentes", t)
+    t = t.replace("semaforo", "semáforo").replace("Semaforo", "Semáforo")
+    return t[:1].upper() + t[1:]
+
 
 def _punto(path, frac):
     """Punto a una fracción del largo de una polilínea [[lon, lat], ...]."""
@@ -227,7 +246,7 @@ def medidas_geo(cfg, sc, enl, ori):
         elif m == "incentivo_tarifario":
             pos = [o["pos"] for o in ori.values() if not o["aledana"]][:1]
         d = cfg.get("medidas", {}).get(m, {})
-        out.append({"id": m, "nombre": NOMBRE_MEDIDA.get(m, m), "descripcion": d.get("descripcion", ""),
+        out.append({"id": m, "nombre": NOMBRE_MEDIDA.get(m, m), "descripcion": DESCRIPCION_SIMPLE.get(m, d.get("descripcion", "")),
                     "permisos": d.get("permisos", []), "pos": pos})
     return out
 
@@ -299,7 +318,7 @@ def export(cfg_path, out_dir, geo_path=None, cfg=None, runs=None, sufijo="", des
             disp = pd.read_csv(disp_path).to_dict("records") if os.path.exists(disp_path) else []
         disp = [{k: _f(v) for k, v in row.items()} for row in disp]
         escenarios[n] = {
-            "etiqueta": cfg["escenarios"][n].get("etiqueta", n),
+            "etiqueta": etiqueta_llana(cfg["escenarios"][n].get("etiqueta", n)),
             "medidas": cfg["escenarios"][n].get("medidas", []),
             "medidas_geo": medidas_geo(cfg, cfg["escenarios"][n], {e["id"]: e for e in enlaces}, {o["id"]: o for o in origenes}),
             "kpi": kp,
