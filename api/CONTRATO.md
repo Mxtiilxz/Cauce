@@ -106,7 +106,10 @@ Gran Santiago (lon -70.85 a -70.45, lat -33.65 a -33.30).
 
 ## Despliegue
 
-Railway Free (sin tarjeta, 1 vCPU, 0,5 GB): un `Dockerfile` en la raíz compila el visor y sirve API + visor
-con FastAPI en `$PORT`. Para caber en 0,5 GB el extracto OSM se guarda en teselas y se carga solo la del
-círculo. Espejo: Render Free. Respaldo en la mesa: el mismo contenedor en el PC de Matii.
-Claves: `GEMINI_API_KEY`, `GROQ_API_KEY` como variables del servicio, nunca en el repo.
+Vercel Hobby, gratis y sin tarjeta ([límites](https://vercel.com/docs/functions/limitations)): un solo proyecto
+con el visor estático (`visor/dist`) y la API como función Python (FastAPI en `api/index.py`).
+Límites que el código debe respetar: 2 GB de RAM y 1 vCPU, 300 s por request, paquete Python de hasta 500 MB,
+respuesta de hasta 4,5 MB (el JSON 24 h de Kennedy pesa ~0,5 MB), disco solo escribible en `/tmp`
+(la caché vive ahí y se pierde entre instancias). Uso no comercial en Hobby.
+Respaldo en la mesa: `uvicorn api.index:app` en el PC de Matii. GitHub Pages sigue como respaldo estático.
+Claves: `GEMINI_API_KEY`, `GROQ_API_KEY` como variables del proyecto, nunca en el repo.
