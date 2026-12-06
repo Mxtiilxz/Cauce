@@ -34,6 +34,7 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, profu
   const f = res?.ficha;
   const ev = res?.resumen?.evidencia;
   const calibrada = ev?.estado === 'ok';
+  const sel = res?.resumen?.seleccion;
   return (
     <div className="explorar">
       <h2>Explorar Santiago <span className="h2-note">cualquier cruce</span></h2>
@@ -57,6 +58,22 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, profu
         </div>
         {res.detalle && <div className="prop-msg"><b>Por qué:</b> {res.detalle}</div>}
         {!!res.avisos?.length && <div className="prop-msg">{res.avisos.join(' ')}</div>}
+        {!!sel?.calles?.length && (
+          <div className="ficha">
+            <h3>Calles simuladas</h3>
+            <table className="calib"><tbody>
+              {sel.calles.map(c => (
+                <tr key={c.calle} title={c.por_que}><td>{c.calle}</td><td>{c.rol}</td></tr>
+              ))}
+            </tbody></table>
+            {!!sel.fuera?.length && <div className="kpi-note">Fuera del cruce simulado: {sel.fuera.map(c => c.calle).join(', ')}. Para estudiarlas, centra el círculo en su cruce.</div>}
+            {sel.entorno && <div className="kpi-note">{sel.entorno}</div>}
+            <details><summary>Cómo se eligen las calles</summary>
+              <ul>{sel.calles.map(c => <li key={c.calle}><b>{c.calle}</b>: {c.por_que}.</li>)}</ul>
+              <ol>{sel.criterios.map((x, i) => <li key={i}>{x}</li>)}</ol>
+            </details>
+          </div>
+        )}
         {f && res.estado !== 'no_soportado' && (
           <div className="ficha">
             <p>{f.texto}</p>

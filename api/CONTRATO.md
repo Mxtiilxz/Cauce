@@ -120,3 +120,4 @@ Claves: `GEMINI_API_KEY`, `GROQ_API_KEY` como variables del proyecto, nunca en e
 - `no_soportado` trae `detalle` en lenguaje simple (qué pasa y qué hacer). Los nudos de calzadas separadas se simplifican a 3–4 brazos (`avisos`).
 - `resumen.evidencia`: `{estado: ok|sin_token|error|sin_dato, fuente, accesos:[{enlace, nombre, v_libre_kmh, v_punta_kmh, demora_s_veh, antes_vehh, despues_vehh, x, estado}]}` (Mapbox, `MAPBOX_TOKEN`).
 - `resumen.recomendacion`, `resumen.ajuste`, `variacion_pct` por escenario; `ficha.datos = {usados:[{dato, fuente}], faltan:[{dato, por_que, pedir_a}]}`.
+- `resumen.seleccion = {calles:[{calle, rol, por_que}], fuera:[{calle, por_que}], entorno, criterios:[...]}`: qué calles del círculo se simulan y por qué (`docs/MODELO_GENERAL.md`). `red.calles_circulo`: vías OSM del círculo.

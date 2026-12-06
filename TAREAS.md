@@ -20,7 +20,8 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | E1 | P1 | Red OSM de Santiago en teselas + `gemelo/red_osm.py` (contrato 1); validar cifras del catálogo | Oscar (`oscar/red-santiago`) | hecha (Oscar): teselas en `data/osm`, `red()` ~0,01 s y <25 MB; revisión del catálogo en `resultados/qc_oscar/catalogo_medidas_revision.md`; 6 dic: catálogo con fuente y link por cifra, permiso e incentivo, [SUPUESTO] donde no hay; 10–40 UF pasan del adaptativo a la reprogramación (La Tercera: es reconfigurar el controlador) |
 | E2 | P1 | `gemelo/autoconfig.py`: red -> cfg CTM + spec 24 h + escenarios del catálogo (contrato 2) | Benjamín (`benjamin/autoconfig`) | hecha (Benjamín), integrada con E1 y E3: revisada con la red OSM real en los 5 círculos de la demo; espera semafórica (Webster) en la demora de Explorar (`gemelo/espera_semaforo.py`) |
 | E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | hecha (Matii): ficha con cifras solo del catálogo; IA solo redacta, si inventa cifras se usa plantilla |
-| E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso (Matii): API, Vercel y visor listos en modo demo; falta integrar E1 y los precalculados (`scripts/precalcular_explorar.py`) |
+| E4 | P1 | API FastAPI + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | hecha (Matii): producción en Vercel (`servidor/`), 5 precalculados en `visor/public/data/explorar/` |
+| E5 | P1 | Criterios de selección de calles en la respuesta y la UI + `docs/MODELO_GENERAL.md` (modelo según fuente de datos) | Matii (`matii/criterios-calles`) | hecha (Matii) |
 
 ## Dueños por área
 
