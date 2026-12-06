@@ -3,6 +3,9 @@
 > **Convención (prompt común del equipo, PENDIENTE de aplicar a todo el archivo):** cada línea sin fuente lleva la etiqueta `[SUPUESTO]` al inicio; los datos faltantes quedan como n/d. Por ahora sólo la llevan las líneas nuevas de O3 (Oscar). **Agente que haga la recomendación común (C2, `config/recomendacion-comun`): etiquetar todas las líneas de "Supuestos" que no tengan fuente, sin cambiar su contenido, y borrar esta nota.**
 
 ## Datos con fuente
+- Matrícula 2025 de los colegios a < 2 km de Kennedy x Manquehue (MINEDUC, Directorio Oficial EE 2025, datos abiertos): 4.701 alumnos en los 5 colegios a < 900 m al sur del nudo o en él (San Pedro Nolasco, Alemán, Árabe, Leonardo Da Vinci, SEK) y 1.086 en el Colegio Alemán anexo Vitacura, al norte. Detalle en `evidence/data/colegios_case2.csv`.
+- Apumanque (Manquehue Sur 31, Las Condes) abre lun–sáb 10:00–20:30 (apumanque.cl/horarios-mall): no genera viajes de clientes en la punta AM 06:30–09:30.
+- Capa "Flujo Vehicular en el AMS" (fuente SECTRA, publicada por Observatorio de Ciudades UC, ref. 30-04-2026): Kennedy 5.553 veh/h en la calzada al poniente y 3.332 al oriente; Manquehue 1.111–3.332 por calzada. Los valores son múltiplos de 1.111 (clases) y el método no está documentado: sólo como orden de magnitud.
 - Tarifas 2025 Cat. 1 día laboral, Vespucio Norte Express: P8 Ruta 5 Norte–Condell TBFP $631,46 / TBP $1.262,92 / TS $1.818,49; P11 Pedro Fontova–Ruta 5 Norte TBFP $291,44 / TBP $582,89 / TS $839,30. Fuente: Díptico VNE junio 2025, MOP Concesiones (https://concesiones.mop.gob.cl/uploads/sites/4/2025/08/Diptico_VNE_2025_06.pdf).
 - Contexto Vespucio Norte: 24,4 millones de transacciones en junio 2025, 87,7 % livianos (mismo díptico).
 - Contexto Kennedy: filas de 600–1.200 m en salidas del eje Kennedy y congestión en ramales hacia Alonso de Córdova y Vespucio (CPI, balance túnel Kennedy).
@@ -21,6 +24,8 @@
 - Restricción aguas abajo en Kennedy: 5.200 veh/h hacia el nudo Vespucio / túnel.
 - Variabilidad diaria: ruido normal de 8 % por intervalo y origen.
 - 245 días laborales al año para anualizar ahorros.
+- [SUPUESTO] Demanda escolar O_ESC (O4): autos/h = matrícula × fracción en auto 0,60 (0,40–0,75) × fracción que llega desde el norte por Manquehue 0,30 (0,20–0,40) ÷ alumnos por auto 1,4 (1,6–1,2) × fracción en la hora punta 0,80 (0,70–0,90) = 484 (165–1.058) veh/h. Los cuatro factores no tienen fuente: medir en la puerta de los colegios o pedir el dato a los colegios.
+- [SUPUESTO] Selección de colegios atendidos por Manquehue al sur: los 5 a < 900 m al sur del nudo o en él (`ATENDIDOS_SUR` en `evidence/scripts/demanda_colegios.py`).
 - [SUPUESTO] Calibración O3 (Kennedy x Manquehue): cada enlace del CTM se compara con un grupo de tramos OSM observados en el mismo sentido (`MAPEO` en `evidence/scripts/calibrar_ctm.py`). Como la vía real tiene expresa + laterales y el CTM es un diamante, `R_off` y `R_on` se aproximan con el recorrido por la calzada lateral. Se compara la razón velocidad / velocidad libre de cada fuente, porque la velocidad libre de Mapbox (≈95 km/h en la expresa) no es la del CTM (80 km/h).
 
 ## Pendiente de completar (sin fuente, quedan como n/d)
