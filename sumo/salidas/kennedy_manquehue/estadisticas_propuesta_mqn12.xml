@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T00:17:38.310539-04:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\red.net.xml"/>
+        <route-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\demanda_propuesta.rou.xml"/>
+        <additional-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\tls_propuesta_mqn12.add.xml,C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\medidas_edge_propuesta_mqn12.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\fcd_propuesta_mqn12.xml.gz"/>
+        <fcd-output.geo value="true"/>
+        <fcd-output.attributes value="x,y,speed,lane"/>
+        <queue-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\queue_propuesta_mqn12.xml"/>
+        <queue-output.period value="60"/>
+        <summary-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\summary_propuesta_mqn12.xml"/>
+        <summary-output.period value="60"/>
+        <tripinfo-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\tripinfo_propuesta_mqn12.xml"/>
+        <statistic-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\estadisticas_propuesta_mqn12.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="14400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.probability value="0.0"/>
+        <device.fcd.period value="1"/>
+    </fcd_device>
+
+    <traci_server>
+        <remote-port value="57050"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="116661.75" clockEnd="116735.24" clockDuration="73.50" traciDuration="5.42" realTimeFactor="195.93" vehicleUpdatesPerSecond="223623.09" personUpdatesPerSecond="21409.93" begin="0.00" end="14400.00" duration="14400.00"/>
+    <vehicles loaded="21812" inserted="21685" running="242" waiting="127"/>
+    <teleports total="2" jam="0" yield="2" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="2"/>
+    <persons loaded="1000" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="21443" routeLength="1795.07" speed="12.03" duration="376.30" waitingTime="146.40" timeLoss="230.40" departDelay="538.85" departDelayWaiting="-1.00" totalTravelTime="8069087.50" totalDepartDelay="11554656.07"/>
+    <pedestrianStatistics number="1000" routeLength="926.92" duration="786.76" timeLoss="108.80"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

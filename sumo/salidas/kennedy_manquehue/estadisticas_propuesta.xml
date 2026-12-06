@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-05T23:59:53.747648-04:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\red_propuesta.net.xml"/>
+        <route-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\demanda_propuesta.rou.xml"/>
+        <additional-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\tls_propuesta.add.xml,C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\medidas_edge_propuesta.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\fcd_propuesta.xml.gz"/>
+        <fcd-output.geo value="true"/>
+        <fcd-output.attributes value="x,y,speed,lane"/>
+        <queue-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\queue_propuesta.xml"/>
+        <queue-output.period value="60"/>
+        <summary-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\summary_propuesta.xml"/>
+        <summary-output.period value="60"/>
+        <tripinfo-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\tripinfo_propuesta.xml"/>
+        <statistic-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\estadisticas_propuesta.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="14400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.probability value="1.0"/>
+        <device.fcd.period value="1"/>
+    </fcd_device>
+
+    <traci_server>
+        <remote-port value="64505"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="115597.18" clockEnd="115880.31" clockDuration="283.12" traciDuration="9.63" realTimeFactor="50.86" vehicleUpdatesPerSecond="68251.34" personUpdatesPerSecond="5592.62" begin="0.00" end="14400.00" duration="14400.00"/>
+    <vehicles loaded="21812" inserted="21812" running="25" waiting="0"/>
+    <teleports total="12" jam="0" yield="12" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="2"/>
+    <persons loaded="1000" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="21787" routeLength="1806.94" speed="11.16" duration="442.38" waitingTime="210.37" timeLoss="267.79" departDelay="515.90" departDelayWaiting="-1.00" totalTravelTime="9638233.00" totalDepartDelay="11239942.44"/>
+    <pedestrianStatistics number="1000" routeLength="926.35" duration="791.70" timeLoss="114.16"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

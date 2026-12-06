@@ -38,9 +38,9 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 |---|---|---|---|
 | B1 | P1 | Subir estudio a `docs/investigacion/benjamin/` y correr QC (`docs/QUALITY_CHECK.md`, foco M y P) -> `resultados/qc_benjamin.md` | hecha (Benjamín): `resultados/qc_benjamin.md`; sin estudio propio, QC con fuentes del repo y literatura |
 | B2 | P1 | Resolver hallazgo R1: propuesta falla prueba con O_ESC=300 (fila 150 m en puente). Barrer `peso_aledana` o ajustar control | hecha (Benjamín): `resultados/robustez.md`, `python -m gemelo.robustez`; ningún control funciona en todo el rango, propuesta robusta en 51 % de la grilla |
-| B3 | P1 | Simulación micro Kennedy en SUMO: escenario propuesta además de actual, con comportamiento de conductores configurable (sigma, tau, detención escolar) | pendiente |
-| B4 | P2 | Exportar FCD de la propuesta al visor ("ver micro" actual vs propuesta) | pendiente |
-| B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | pendiente |
+| B3 | P1 | Simulación micro Kennedy en SUMO: escenario propuesta además de actual, con comportamiento de conductores configurable (sigma, tau, detención escolar) | hecha (Benjamín): `resultados/sumo_kennedy.md`; propuesta YAML −11 % pero traslada a Manquehue norte; con peso MQN 12–16 −14/−17 % sin traslado |
+| B4 | P2 | Exportar FCD de la propuesta al visor ("ver micro" actual vs propuesta) | hecha (Benjamín): `fcd_kennedy_manquehue_propuesta.min.json`, ventana 07:30–08:00 |
+| B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | splits hechos (Benjamín, `sumo/semaforos.py`); red OSM completa pendiente (hoy: esquemática sobre trazado OSM, M7) |
 | B6 | P2 | Sensibilidad de capacidad, caída de capacidad y demandas (rangos de `docs/VALIDACION_METRICAS.md`) | hecha (Benjamín): junto con B2 en `resultados/robustez.md` |
 
 ## Oscar (evidencia, datos y calibración)

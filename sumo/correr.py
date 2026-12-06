@@ -1,4 +1,9 @@
-"""Paso 4: corre SUMO (escenario actual punta AM) y exporta FCD + KPIs.
+"""Paso 4: corre SUMO (escenario actual o propuesta, punta AM) y exporta FCD + KPIs.
+
+Semaforos: fases y splits fijos del YAML (semaforos.py). Si el escenario tiene
+semaforos_adaptativos, se corre con TraCI y max-pressure (misma regla y peso_aledana del CTM).
+Red: red_<esc>.net.xml si existe (p. ej. ensanche de la propuesta), si no red.net.xml.
+Mismas rutas y semilla en todos los escenarios (demanda.py).
 
 Uso: python correr.py --config ../configs/vespucio_norte_ruta5.yaml [--escenario actual]
        [--fcd-prob 1.0] [--ventana 07:30-08:00] [--gui]
@@ -12,6 +17,7 @@ import argparse, gzip, json, subprocess, sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from comun import cargar_config, dir_salida
+import semaforos
 
 
 def hhmm_a_s(t, h0):
@@ -95,6 +101,12 @@ def main():
     ap.add_argument("--paso-trips", type=int, default=2, help="segundos entre puntos en trips JSON")
     ap.add_argument("--semilla", type=int, default=42)
     ap.add_argument("--gui", action="store_true")
+    # Variantes de control de la propuesta sin editar el YAML (resultado de gemelo/robustez.py)
+    ap.add_argument("--variante", help="nombre de salida (por defecto, el escenario)")
+    ap.add_argument("--peso-aledana", type=float, help="reemplaza peso_aledana del max-pressure")
+    ap.add_argument("--peso-mqn", type=float, help="peso propio de Manquehue norte (MQN_up, MQN_mid)")
+    ap.add_argument("--verde-min", type=float, help="verde minimo (s) de los semaforos adaptativos")
+    ap.add_argument("--red", help="archivo de red en salidas/<caso>/ (por defecto red_<esc> o red)")
     a = ap.parse_args()
     cfg = cargar_config(a.config)
     out = dir_salida(a.config)
@@ -102,9 +114,26 @@ def main():
     h0 = dem["hora_inicio"]
     fin_punta_s = dem["fin_punta_min"] * 60
     t_fin = (dem["fin_punta_min"] + dem["vaciado_min"]) * 60
-    e = a.escenario
-    cmd = ["sumo-gui" if a.gui else "sumo", "-n", str(out / "red.net.xml"),
-           "-r", str(out / f"demanda_{e}.rou.xml"),
+    esc = dict(cfg["escenarios"][a.escenario])
+    if a.peso_aledana is not None:
+        esc["peso_aledana"] = a.peso_aledana
+    if a.peso_mqn:
+        esc["peso_enlace"] = {"MQN_up": a.peso_mqn, "MQN_mid": a.peso_mqn}
+    if a.verde_min is not None:
+        for nid in esc.get("semaforos_adaptativos", []):
+            cfg["nodos"][nid]["semaforo"]["verde_min_s"] = a.verde_min
+    e = a.variante or a.escenario    # nombre de las salidas
+    red = out / (a.red or f"red_{a.escenario}.net.xml")
+    if not red.exists():
+        red = out / "red.net.xml"
+    print("Red:", red.name)
+    tls = out / f"tls_{e}.add.xml"
+    semaforos.programa_yaml(cfg, red, tls)
+    adaptativo = bool(esc.get("semaforos_adaptativos"))
+    if esc.get("ramp_metering"):
+        print("AVISO: ramp metering no implementado en SUMO (en el CTM no restringe; ver resultados/robustez.md)")
+    cmd = ["sumo-gui" if a.gui else "sumo", "-n", str(red),
+           "-r", str(out / f"demanda_{a.escenario}.rou.xml"),
            "--begin", "0", "--end", str(t_fin), "--step-length", "0.5", "--seed", str(a.semilla),
            "--time-to-teleport", "300",           # SUPUESTO: teleporte tras 5 min bloqueado (evita gridlock artificial)
            "--fcd-output", str(out / f"fcd_{e}.xml.gz"), "--fcd-output.geo",
@@ -113,16 +142,27 @@ def main():
            "--tripinfo-output", str(out / f"tripinfo_{e}.xml"),
            "--summary-output", str(out / f"summary_{e}.xml"), "--summary-output.period", "60",
            "--queue-output", str(out / f"queue_{e}.xml"), "--queue-output.period", "60",
-           "--edgedata-output", str(out / f"edgedata_{e}.xml"),
            "--statistic-output", str(out / f"estadisticas_{e}.xml"),
            "--no-step-log", "--duration-log.statistics"]
     # edgeData cada 5 min (para comparar con CTM)
-    add = out / "medidas_edge.add.xml"
+    add = out / ("medidas_edge.add.xml" if e == "actual" else f"medidas_edge_{e}.add.xml")
     add.write_text(f'<additional><edgeData id="ed5" period="300" file="edgedata_{e}.xml"/></additional>')
-    cmd = [c for c in cmd if not c.startswith("--edgedata") and not c.endswith(f"edgedata_{e}.xml")]
-    cmd += ["-a", str(add)]
+    cmd += ["-a", f"{tls},{add}"]
     print(" ".join(cmd))
-    subprocess.run(cmd, check=True, cwd=out)
+    if adaptativo:
+        import os, sys
+        sys.path.append(os.path.join(os.environ.get("SUMO_HOME", ""), "tools"))   # traci viene con SUMO
+        import traci
+        traci.start(cmd)
+        mp = semaforos.MaxPressure(traci, cfg, esc, red)
+        while traci.simulation.getTime() < t_fin:
+            mp.paso(traci.simulation.getTime())
+            traci.simulationStep()
+        traci.close()
+        json.dump(mp.historial, open(out / f"verdes_{e}.json", "w"), separators=(",", ":"))
+        print("Max-pressure:", len(mp.historial), "reprogramaciones")
+    else:
+        subprocess.run(cmd, check=True, cwd=out)
     v0, v1 = a.ventana.split("-")
     n = fcd_a_trips(out / f"fcd_{e}.xml.gz", (hhmm_a_s(v0, h0), hhmm_a_s(v1, h0)),
                     out / f"trips_{e}.json", a.paso_trips)
