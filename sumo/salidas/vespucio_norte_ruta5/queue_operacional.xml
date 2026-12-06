@@ -1,0 +1,1455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T03:18:08.872038-04:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\red.net.xml"/>
+        <route-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\demanda_operacional.rou.xml"/>
+        <additional-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\tls_operacional.add.xml,C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\medidas_edge_operacional.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\fcd_operacional.xml.gz"/>
+        <fcd-output.geo value="true"/>
+        <fcd-output.attributes value="x,y,speed,lane"/>
+        <queue-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\queue_operacional.xml"/>
+        <queue-output.period value="60"/>
+        <summary-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\summary_operacional.xml"/>
+        <summary-output.period value="60"/>
+        <tripinfo-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\tripinfo_operacional.xml"/>
+        <statistic-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\estadisticas_operacional.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="14400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.probability value="1.0"/>
+        <device.fcd.period value="1"/>
+    </fcd_device>
+
+    <traci_server>
+        <remote-port value="49285"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<queue-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/queue_file.xsd">
+    <data timestep="0.00">
+        <lanes/>
+    </data>
+    <data timestep="60.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="8.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="120.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="25.50" queueing_length="19.51" queueing_length_experimental="19.51"/>
+            <lane id="X_up_1" queueing_time="32.50" queueing_length="12.50" queueing_length_experimental="20.10"/>
+        </lanes>
+    </data>
+    <data timestep="180.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="16.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_0" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="240.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="61.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="X_up_1" queueing_time="49.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="300.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="14.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="12.00" queueing_length="12.53" queueing_length_experimental="12.53"/>
+        </lanes>
+    </data>
+    <data timestep="360.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.86"/>
+            <lane id="CAL_up_1" queueing_time="35.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="420.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="59.50" queueing_length="26.53" queueing_length_experimental="26.53"/>
+            <lane id="X_up_1" queueing_time="58.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="480.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="18.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="8.00" queueing_length="5.50" queueing_length_experimental="12.70"/>
+        </lanes>
+    </data>
+    <data timestep="540.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="5.00"/>
+            <lane id="CAL_up_1" queueing_time="30.50" queueing_length="40.53" queueing_length_experimental="40.53"/>
+        </lanes>
+    </data>
+    <data timestep="600.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="51.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="X_up_1" queueing_time="48.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="660.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="9.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="720.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.92"/>
+            <lane id="CAL_up_1" queueing_time="40.50" queueing_length="54.51" queueing_length_experimental="54.51"/>
+        </lanes>
+    </data>
+    <data timestep="780.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="51.00" queueing_length="26.51" queueing_length_experimental="26.51"/>
+            <lane id="X_up_1" queueing_time="52.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="840.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="24.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="13.00" queueing_length="12.51" queueing_length_experimental="19.61"/>
+        </lanes>
+    </data>
+    <data timestep="900.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="20.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+            <lane id="X_up_1" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="960.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="60.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_1" queueing_time="62.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="1020.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="32.50" queueing_length="19.55" queueing_length_experimental="19.55"/>
+            <lane id="X_up_1" queueing_time="17.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="1080.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.90"/>
+            <lane id="CAL_up_1" queueing_time="39.50" queueing_length="68.53" queueing_length_experimental="68.53"/>
+        </lanes>
+    </data>
+    <data timestep="1140.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="53.00" queueing_length="26.50" queueing_length_experimental="33.63"/>
+            <lane id="X_up_1" queueing_time="52.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="1200.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="27.00" queueing_length="12.50" queueing_length_experimental="19.66"/>
+            <lane id="X_up_1" queueing_time="31.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="1260.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.93"/>
+            <lane id="CAL_up_1" queueing_time="43.00" queueing_length="68.52" queueing_length_experimental="68.52"/>
+        </lanes>
+    </data>
+    <data timestep="1320.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="43.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="58.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="1380.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="32.50" queueing_length="5.50" queueing_length_experimental="12.58"/>
+            <lane id="X_up_1" queueing_time="21.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="1440.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.93"/>
+            <lane id="CAL_up_1" queueing_time="38.50" queueing_length="47.52" queueing_length_experimental="47.52"/>
+        </lanes>
+    </data>
+    <data timestep="1500.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="41.00" queueing_length="26.54" queueing_length_experimental="26.54"/>
+            <lane id="X_up_1" queueing_time="57.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="1560.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="16.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="32.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="1620.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.93"/>
+            <lane id="CAL_up_1" queueing_time="35.50" queueing_length="47.51" queueing_length_experimental="55.33"/>
+            <lane id="X_up_0" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="1680.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="62.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="X_up_1" queueing_time="57.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="1740.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="25.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="23.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="1800.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="5.50" queueing_length="19.51" queueing_length_experimental="27.19"/>
+        </lanes>
+    </data>
+    <data timestep="1860.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="5.55"/>
+            <lane id="CAL_up_1" queueing_time="12.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="1920.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="23.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="27.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="1980.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.87"/>
+            <lane id="CAL_up_1" queueing_time="19.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+            <lane id="X_up_0" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="3.50" queueing_length="4.60" queueing_length_experimental="4.60"/>
+        </lanes>
+    </data>
+    <data timestep="2040.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="28.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="40.50" queueing_length="47.42" queueing_length_experimental="47.42"/>
+        </lanes>
+    </data>
+    <data timestep="2100.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="30.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="19.50" queueing_length="12.50" queueing_length_experimental="20.49"/>
+        </lanes>
+    </data>
+    <data timestep="2160.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="14.00" queueing_length="26.52" queueing_length_experimental="33.83"/>
+        </lanes>
+    </data>
+    <data timestep="2220.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="44.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_1" queueing_time="59.00" queueing_length="26.50" queueing_length_experimental="34.14"/>
+        </lanes>
+    </data>
+    <data timestep="2280.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="28.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="18.50" queueing_length="19.54" queueing_length_experimental="19.54"/>
+        </lanes>
+    </data>
+    <data timestep="2340.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="33.50" queueing_length="54.51" queueing_length_experimental="54.51"/>
+        </lanes>
+    </data>
+    <data timestep="2400.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="51.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_1" queueing_time="50.50" queueing_length="33.52" queueing_length_experimental="33.52"/>
+        </lanes>
+    </data>
+    <data timestep="2460.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="7.00" queueing_length="5.50" queueing_length_experimental="13.27"/>
+        </lanes>
+    </data>
+    <data timestep="2520.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="17.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="CAL_up_1" queueing_time="58.00" queueing_length="96.53" queueing_length_experimental="96.53"/>
+        </lanes>
+    </data>
+    <data timestep="2580.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="15.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_1" queueing_time="0.50" queueing_length="33.56" queueing_length_experimental="33.56"/>
+        </lanes>
+    </data>
+    <data timestep="2640.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="31.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="25.50" queueing_length="12.50" queueing_length_experimental="19.63"/>
+        </lanes>
+    </data>
+    <data timestep="2700.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="8.00" queueing_length="26.53" queueing_length_experimental="26.53"/>
+        </lanes>
+    </data>
+    <data timestep="2760.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="7.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="12.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="2820.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="24.50" queueing_length="19.51" queueing_length_experimental="19.51"/>
+            <lane id="X_up_1" queueing_time="23.50" queueing_length="12.51" queueing_length_experimental="19.92"/>
+        </lanes>
+    </data>
+    <data timestep="2880.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="19.50" queueing_length="19.51" queueing_length_experimental="34.25"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="19.12"/>
+            <lane id="X_up_0" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="2940.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="15.00" queueing_length="19.52" queueing_length_experimental="26.90"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="11.90"/>
+        </lanes>
+    </data>
+    <data timestep="3000.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="94.58"/>
+            <lane id="X_up_0" queueing_time="24.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="22.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="3060.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="3.50" queueing_length="19.54" queueing_length_experimental="26.88"/>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="10.74"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="48.12"/>
+            <lane id="X_up_0" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="3120.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="12.50" queueing_length="33.60" queueing_length_experimental="33.60"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="11.06" queueing_length_experimental="33.71"/>
+        </lanes>
+    </data>
+    <data timestep="3180.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="161.12"/>
+            <lane id="X_up_0" queueing_time="29.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="23.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="3240.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="5.00"/>
+            <lane id="CAL_up_1" queueing_time="7.00" queueing_length="26.51" queueing_length_experimental="26.51"/>
+            <lane id="X_up_0" queueing_time="0.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="3300.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="18.50" queueing_length="40.52" queueing_length_experimental="47.69"/>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="112.81"/>
+        </lanes>
+    </data>
+    <data timestep="3360.00">
+        <lanes>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="26.18"/>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="47.31"/>
+            <lane id="X_up_0" queueing_time="32.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="23.50" queueing_length="19.54" queueing_length_experimental="19.54"/>
+        </lanes>
+    </data>
+    <data timestep="3420.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="11.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="162.38"/>
+            <lane id="X_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="5.51"/>
+        </lanes>
+    </data>
+    <data timestep="3480.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="5.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="18.00" queueing_length="11.70" queueing_length_experimental="11.70"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="54.98"/>
+        </lanes>
+    </data>
+    <data timestep="3540.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="83.50"/>
+            <lane id="X_up_0" queueing_time="13.00" queueing_length="19.55" queueing_length_experimental="19.55"/>
+            <lane id="X_up_1" queueing_time="14.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="3600.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="19.00" queueing_length="40.51" queueing_length_experimental="47.69"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="60.19"/>
+        </lanes>
+    </data>
+    <data timestep="3660.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="17.00" queueing_length="26.51" queueing_length_experimental="33.69"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="140.43"/>
+        </lanes>
+    </data>
+    <data timestep="3720.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.60" queueing_length_experimental="122.26"/>
+            <lane id="X_up_0" queueing_time="29.00" queueing_length="12.50" queueing_length_experimental="19.59"/>
+            <lane id="X_up_1" queueing_time="24.00" queueing_length="19.51" queueing_length_experimental="26.66"/>
+        </lanes>
+    </data>
+    <data timestep="3780.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="16.50" queueing_length="54.52" queueing_length_experimental="54.52"/>
+            <lane id="X_up_1" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="3840.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="227.43"/>
+            <lane id="X_up_0" queueing_time="57.00" queueing_length="40.51" queueing_length_experimental="47.61"/>
+            <lane id="X_up_1" queueing_time="61.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="3900.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="10.50" queueing_length="26.55" queueing_length_experimental="26.55"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.61" queueing_length_experimental="460.64"/>
+        </lanes>
+    </data>
+    <data timestep="3960.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="18.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="CAL_up_1" queueing_time="67.50" queueing_length="131.52" queueing_length_experimental="131.52"/>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="11.91"/>
+        </lanes>
+    </data>
+    <data timestep="4020.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="3.50" queueing_length="12.55" queueing_length_experimental="20.02"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="159.52"/>
+            <lane id="X_up_0" queueing_time="44.50" queueing_length="47.51" queueing_length_experimental="47.51"/>
+            <lane id="X_up_1" queueing_time="35.50" queueing_length="40.51" queueing_length_experimental="47.64"/>
+        </lanes>
+    </data>
+    <data timestep="4080.00">
+        <lanes>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="11.11"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="437.54"/>
+            <lane id="X_up_0" queueing_time="27.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="27.00" queueing_length="19.51" queueing_length_experimental="26.94"/>
+        </lanes>
+    </data>
+    <data timestep="4140.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="13.50" queueing_length="33.55" queueing_length_experimental="40.82"/>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="10.68"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.61"/>
+        </lanes>
+    </data>
+    <data timestep="4200.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="2.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="17.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="88.96"/>
+        </lanes>
+    </data>
+    <data timestep="4260.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="214.12"/>
+            <lane id="X_up_0" queueing_time="31.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="23.50" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="4320.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="12.50" queueing_length="26.51" queueing_length_experimental="26.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="537.41"/>
+            <lane id="X_up_1" queueing_time="2.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="4380.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="18.00" queueing_length="33.52" queueing_length_experimental="47.93"/>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="261.30"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="98.62"/>
+        </lanes>
+    </data>
+    <data timestep="4440.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="5.00" queueing_length="11.61" queueing_length_experimental="412.73"/>
+            <lane id="X_up_0" queueing_time="27.00" queueing_length="19.50" queueing_length_experimental="27.09"/>
+            <lane id="X_up_1" queueing_time="26.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="4500.00">
+        <lanes>
+            <lane id=":N1_0_0" queueing_time="0.50" queueing_length="14.49" queueing_length_experimental="0.00"/>
+            <lane id="CAL_up_1" queueing_time="10.50" queueing_length="33.57" queueing_length_experimental="33.57"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="716.74"/>
+            <lane id="X_up_1" queueing_time="3.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="4560.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="9.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="17.50" queueing_length="19.50" queueing_length_experimental="26.58"/>
+            <lane id="VN_up_1" queueing_time="4.00" queueing_length="11.62" queueing_length_experimental="625.97"/>
+        </lanes>
+    </data>
+    <data timestep="4620.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="33.70"/>
+            <lane id="X_up_0" queueing_time="29.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="31.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="4680.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="16.50" queueing_length="33.51" queueing_length_experimental="40.66"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="11.67" queueing_length_experimental="319.96"/>
+            <lane id="X_up_0" queueing_time="1.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="12.96"/>
+        </lanes>
+    </data>
+    <data timestep="4740.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="17.50" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="620.79"/>
+        </lanes>
+    </data>
+    <data timestep="4800.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="839.82"/>
+            <lane id="X_up_0" queueing_time="30.00" queueing_length="26.53" queueing_length_experimental="34.04"/>
+            <lane id="X_up_1" queueing_time="31.00" queueing_length="19.50" queueing_length_experimental="26.87"/>
+        </lanes>
+    </data>
+    <data timestep="4860.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.91"/>
+            <lane id="CAL_up_1" queueing_time="16.50" queueing_length="33.57" queueing_length_experimental="33.57"/>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="1212.24"/>
+        </lanes>
+    </data>
+    <data timestep="4920.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="296.07"/>
+            <lane id="X_up_0" queueing_time="49.50" queueing_length="33.51" queueing_length_experimental="40.59"/>
+            <lane id="X_up_1" queueing_time="47.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="4980.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="10.50" queueing_length="26.54" queueing_length_experimental="34.09"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="588.88"/>
+        </lanes>
+    </data>
+    <data timestep="5040.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="12.64"/>
+            <lane id="CAL_up_1" queueing_time="66.50" queueing_length="131.58" queueing_length_experimental="139.04"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="18.66" queueing_length_experimental="873.29"/>
+        </lanes>
+    </data>
+    <data timestep="5100.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1219.57"/>
+            <lane id="X_up_0" queueing_time="57.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+            <lane id="X_up_1" queueing_time="58.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="5160.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="40.60"/>
+            <lane id="X_up_0" queueing_time="24.00" queueing_length="26.52" queueing_length_experimental="26.52"/>
+            <lane id="X_up_1" queueing_time="25.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="5220.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="18.50" queueing_length="47.51" queueing_length_experimental="47.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="225.20"/>
+        </lanes>
+    </data>
+    <data timestep="5280.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="15.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="12.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="18.67" queueing_length_experimental="554.16"/>
+        </lanes>
+    </data>
+    <data timestep="5340.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="892.05"/>
+            <lane id="X_up_0" queueing_time="18.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="20.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="5400.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.88"/>
+            <lane id="CAL_up_1" queueing_time="15.00" queueing_length="33.51" queueing_length_experimental="40.80"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1204.13"/>
+        </lanes>
+    </data>
+    <data timestep="5460.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="3.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="14.00" queueing_length="40.54" queueing_length_experimental="47.86"/>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="145.19"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1489.79"/>
+        </lanes>
+    </data>
+    <data timestep="5520.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="267.10"/>
+            <lane id="X_up_0" queueing_time="29.00" queueing_length="19.53" queueing_length_experimental="19.53"/>
+            <lane id="X_up_1" queueing_time="31.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="5580.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="13.00" queueing_length="33.53" queueing_length_experimental="40.76"/>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="598.61"/>
+        </lanes>
+    </data>
+    <data timestep="5640.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="8.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="18.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="920.37"/>
+        </lanes>
+    </data>
+    <data timestep="5700.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1223.27"/>
+            <lane id="X_up_0" queueing_time="32.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="25.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="5760.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.87"/>
+            <lane id="CAL_up_1" queueing_time="14.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1490.70"/>
+            <lane id="X_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="2.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="5820.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="35.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="37.00" queueing_length="61.51" queueing_length_experimental="68.86"/>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="330.92"/>
+        </lanes>
+    </data>
+    <data timestep="5880.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="615.38"/>
+            <lane id="X_up_0" queueing_time="22.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="14.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="5940.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.96"/>
+            <lane id="CAL_up_1" queueing_time="5.50" queueing_length="26.53" queueing_length_experimental="41.37"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="909.80"/>
+        </lanes>
+    </data>
+    <data timestep="6000.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="1282.28"/>
+            <lane id="X_up_0" queueing_time="51.00" queueing_length="40.55" queueing_length_experimental="40.55"/>
+            <lane id="X_up_1" queueing_time="51.50" queueing_length="40.51" queueing_length_experimental="47.62"/>
+        </lanes>
+    </data>
+    <data timestep="6060.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1500.05"/>
+            <lane id="X_up_0" queueing_time="29.00" queueing_length="26.51" queueing_length_experimental="34.42"/>
+            <lane id="X_up_1" queueing_time="27.50" queueing_length="19.53" queueing_length_experimental="26.98"/>
+        </lanes>
+    </data>
+    <data timestep="6120.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.97"/>
+            <lane id="CAL_up_1" queueing_time="17.50" queueing_length="40.53" queueing_length_experimental="55.24"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="182.93"/>
+        </lanes>
+    </data>
+    <data timestep="6180.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="504.89"/>
+            <lane id="X_up_0" queueing_time="56.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+            <lane id="X_up_1" queueing_time="53.00" queueing_length="47.55" queueing_length_experimental="47.55"/>
+        </lanes>
+    </data>
+    <data timestep="6240.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="10.50" queueing_length="32.71" queueing_length_experimental="32.71"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="789.51"/>
+        </lanes>
+    </data>
+    <data timestep="6300.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="16.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="CAL_up_1" queueing_time="67.00" queueing_length="130.69" queueing_length_experimental="137.76"/>
+            <lane id="VN_up_1" queueing_time="4.00" queueing_length="11.62" queueing_length_experimental="1118.79"/>
+            <lane id="X_up_0" queueing_time="3.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="6360.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="12.92"/>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="18.63" queueing_length_experimental="1420.92"/>
+            <lane id="X_up_0" queueing_time="63.00" queueing_length="40.52" queueing_length_experimental="40.52"/>
+            <lane id="X_up_1" queueing_time="54.50" queueing_length="47.51" queueing_length_experimental="47.51"/>
+        </lanes>
+    </data>
+    <data timestep="6420.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1500.02"/>
+            <lane id="X_up_0" queueing_time="23.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="6.00" queueing_length="12.51" queueing_length_experimental="19.60"/>
+        </lanes>
+    </data>
+    <data timestep="6480.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.86"/>
+            <lane id="CAL_up_1" queueing_time="42.50" queueing_length="68.51" queueing_length_experimental="68.51"/>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="11.61" queueing_length_experimental="686.74"/>
+        </lanes>
+    </data>
+    <data timestep="6540.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="1025.84"/>
+            <lane id="X_up_0" queueing_time="49.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+            <lane id="X_up_1" queueing_time="54.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="6600.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1364.50"/>
+            <lane id="X_up_0" queueing_time="26.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="32.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="6660.00">
+        <lanes>
+            <lane id=":N1_1_1" queueing_time="1.50" queueing_length="12.16" queueing_length_experimental="0.00"/>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="32.00" queueing_length="68.51" queueing_length_experimental="68.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1135.34"/>
+            <lane id="X_up_1" queueing_time="1.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="6720.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="575.97"/>
+            <lane id="X_up_0" queueing_time="57.00" queueing_length="33.51" queueing_length_experimental="40.86"/>
+            <lane id="X_up_1" queueing_time="61.50" queueing_length="40.51" queueing_length_experimental="47.64"/>
+        </lanes>
+    </data>
+    <data timestep="6780.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="3.50" queueing_length="11.65" queueing_length_experimental="914.74"/>
+            <lane id="X_up_0" queueing_time="17.50" queueing_length="12.50" queueing_length_experimental="20.14"/>
+            <lane id="X_up_1" queueing_time="34.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="6840.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.92"/>
+            <lane id="CAL_up_1" queueing_time="13.50" queueing_length="26.50" queueing_length_experimental="33.58"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1218.29"/>
+            <lane id="X_up_1" queueing_time="3.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="6900.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="15.50" queueing_length="19.55" queueing_length_experimental="19.55"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1496.40"/>
+        </lanes>
+    </data>
+    <data timestep="6960.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="699.46"/>
+            <lane id="X_up_0" queueing_time="25.50" queueing_length="12.50" queueing_length_experimental="19.80"/>
+            <lane id="X_up_1" queueing_time="29.00" queueing_length="19.51" queueing_length_experimental="19.51"/>
+        </lanes>
+    </data>
+    <data timestep="7020.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.95"/>
+            <lane id="CAL_up_1" queueing_time="12.50" queueing_length="33.51" queueing_length_experimental="40.79"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1037.79"/>
+        </lanes>
+    </data>
+    <data timestep="7080.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="15.50" queueing_length="26.51" queueing_length_experimental="26.51"/>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="1367.69"/>
+        </lanes>
+    </data>
+    <data timestep="7140.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1455.01"/>
+            <lane id="X_up_0" queueing_time="16.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="X_up_1" queueing_time="30.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="7200.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="9.50" queueing_length="40.53" queueing_length_experimental="40.53"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="550.49"/>
+            <lane id="X_up_0" queueing_time="3.00" queueing_length="5.27" queueing_length_experimental="12.62"/>
+            <lane id="X_up_1" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="12.82"/>
+        </lanes>
+    </data>
+    <data timestep="7260.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="41.50" queueing_length="75.54" queueing_length_experimental="82.75"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="881.35"/>
+            <lane id="VN_up_2" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="133.39"/>
+        </lanes>
+    </data>
+    <data timestep="7320.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1193.74"/>
+            <lane id="X_up_0" queueing_time="24.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="31.00" queueing_length="26.53" queueing_length_experimental="26.53"/>
+        </lanes>
+    </data>
+    <data timestep="7380.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.96"/>
+            <lane id="CAL_up_1" queueing_time="28.50" queueing_length="61.51" queueing_length_experimental="61.51"/>
+            <lane id="VN_up_1" queueing_time="3.00" queueing_length="4.60" queueing_length_experimental="1497.54"/>
+        </lanes>
+    </data>
+    <data timestep="7440.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="1503.49"/>
+            <lane id="X_up_0" queueing_time="58.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_1" queueing_time="43.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="7500.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="11.65" queueing_length_experimental="647.84"/>
+            <lane id="X_up_0" queueing_time="32.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="29.00" queueing_length="26.51" queueing_length_experimental="26.51"/>
+        </lanes>
+    </data>
+    <data timestep="7560.00">
+        <lanes>
+            <lane id=":N1_0_0" queueing_time="0.50" queueing_length="14.50" queueing_length_experimental="0.00"/>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.96"/>
+            <lane id="CAL_up_1" queueing_time="39.50" queueing_length="68.51" queueing_length_experimental="68.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="952.11"/>
+        </lanes>
+    </data>
+    <data timestep="7620.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1264.66"/>
+            <lane id="X_up_0" queueing_time="52.50" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="X_up_1" queueing_time="49.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="7680.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1349.84"/>
+            <lane id="VN_up_2" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1341.70"/>
+            <lane id="X_up_0" queueing_time="30.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="27.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="7740.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="35.50" queueing_length="54.51" queueing_length_experimental="54.51"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="11.63" queueing_length_experimental="795.42"/>
+        </lanes>
+    </data>
+    <data timestep="7800.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1107.91"/>
+            <lane id="X_up_0" queueing_time="58.50" queueing_length="33.51" queueing_length_experimental="41.43"/>
+            <lane id="X_up_1" queueing_time="60.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="7860.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.61" queueing_length_experimental="1437.20"/>
+            <lane id="X_up_0" queueing_time="29.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="25.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="7920.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="38.50" queueing_length="75.51" queueing_length_experimental="82.93"/>
+            <lane id="VN_up_1" queueing_time="3.00" queueing_length="4.60" queueing_length_experimental="1503.26"/>
+            <lane id="X_up_0" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="7980.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="458.30"/>
+            <lane id="X_up_0" queueing_time="61.00" queueing_length="33.51" queueing_length_experimental="40.78"/>
+            <lane id="X_up_1" queueing_time="59.00" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="8040.00">
+        <lanes>
+            <lane id="X_up_0" queueing_time="20.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="19.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="8100.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="39.50" queueing_length="61.52" queueing_length_experimental="61.52"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="310.04"/>
+            <lane id="X_up_1" queueing_time="2.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="8160.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="585.45"/>
+            <lane id="X_up_0" queueing_time="55.00" queueing_length="33.51" queueing_length_experimental="40.70"/>
+            <lane id="X_up_1" queueing_time="62.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="8220.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="923.81"/>
+            <lane id="X_up_0" queueing_time="26.00" queueing_length="12.52" queueing_length_experimental="12.52"/>
+            <lane id="X_up_1" queueing_time="14.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="8280.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.89"/>
+            <lane id="CAL_up_1" queueing_time="41.00" queueing_length="61.52" queueing_length_experimental="68.63"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1244.83"/>
+            <lane id="X_up_0" queueing_time="1.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="8340.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.60" queueing_length_experimental="1497.48"/>
+            <lane id="X_up_0" queueing_time="61.50" queueing_length="26.50" queueing_length_experimental="33.65"/>
+            <lane id="X_up_1" queueing_time="58.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+        </lanes>
+    </data>
+    <data timestep="8400.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="725.93"/>
+            <lane id="X_up_0" queueing_time="32.00" queueing_length="12.50" queueing_length_experimental="19.66"/>
+            <lane id="X_up_1" queueing_time="26.50" queueing_length="12.56" queueing_length_experimental="20.49"/>
+        </lanes>
+    </data>
+    <data timestep="8460.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.86"/>
+            <lane id="CAL_up_1" queueing_time="38.50" queueing_length="54.06" queueing_length_experimental="54.06"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1046.85"/>
+        </lanes>
+    </data>
+    <data timestep="8520.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="3.00" queueing_length="11.66" queueing_length_experimental="1341.98"/>
+            <lane id="X_up_0" queueing_time="59.00" queueing_length="26.50" queueing_length_experimental="34.08"/>
+            <lane id="X_up_1" queueing_time="52.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="8580.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1500.72"/>
+            <lane id="X_up_0" queueing_time="30.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="31.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="8640.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.92"/>
+            <lane id="CAL_up_1" queueing_time="39.50" queueing_length="54.51" queueing_length_experimental="61.86"/>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="754.82"/>
+            <lane id="X_up_1" queueing_time="2.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="8700.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="1111.36"/>
+            <lane id="X_up_0" queueing_time="50.00" queueing_length="33.52" queueing_length_experimental="33.52"/>
+            <lane id="X_up_1" queueing_time="62.00" queueing_length="26.50" queueing_length_experimental="26.50"/>
+        </lanes>
+    </data>
+    <data timestep="8760.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.00" queueing_length="4.60" queueing_length_experimental="1424.03"/>
+            <lane id="X_up_0" queueing_time="26.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="28.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="8820.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.95"/>
+            <lane id="CAL_up_1" queueing_time="43.00" queueing_length="75.52" queueing_length_experimental="75.52"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1463.99"/>
+            <lane id="X_up_0" queueing_time="1.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="8880.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.60" queueing_length_experimental="833.50"/>
+            <lane id="X_up_0" queueing_time="61.50" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="X_up_1" queueing_time="59.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+        </lanes>
+    </data>
+    <data timestep="8940.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1180.86"/>
+            <lane id="X_up_0" queueing_time="24.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="23.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="9000.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="18.50" queueing_length="40.51" queueing_length_experimental="40.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1476.57"/>
+        </lanes>
+    </data>
+    <data timestep="9060.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="1.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="10.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1419.70"/>
+        </lanes>
+    </data>
+    <data timestep="9120.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="11.66" queueing_length_experimental="387.33"/>
+            <lane id="X_up_0" queueing_time="23.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="23.50" queueing_length="12.52" queueing_length_experimental="19.89"/>
+        </lanes>
+    </data>
+    <data timestep="9180.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="2.50" queueing_length="12.51" queueing_length_experimental="12.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="699.83"/>
+        </lanes>
+    </data>
+    <data timestep="9240.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="18.00" queueing_length="19.52" queueing_length_experimental="19.52"/>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="1029.90"/>
+        </lanes>
+    </data>
+    <data timestep="9300.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1343.12"/>
+            <lane id="X_up_0" queueing_time="27.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="13.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="9360.00">
+        <lanes>
+            <lane id=":N1_0_0" queueing_time="0.50" queueing_length="14.49" queueing_length_experimental="0.00"/>
+            <lane id="CAL_up_1" queueing_time="3.50" queueing_length="19.52" queueing_length_experimental="26.84"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1497.34"/>
+        </lanes>
+    </data>
+    <data timestep="9420.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="4.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="11.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="656.35"/>
+        </lanes>
+    </data>
+    <data timestep="9480.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="1.50" queueing_length="4.60" queueing_length_experimental="986.35"/>
+            <lane id="X_up_0" queueing_time="23.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="12.00" queueing_length="12.51" queueing_length_experimental="12.51"/>
+        </lanes>
+    </data>
+    <data timestep="9540.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="1.00" queueing_length="12.53" queueing_length_experimental="12.53"/>
+            <lane id="VN_up_1" queueing_time="3.50" queueing_length="4.60" queueing_length_experimental="1307.38"/>
+        </lanes>
+    </data>
+    <data timestep="9600.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="10.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="790.76"/>
+        </lanes>
+    </data>
+    <data timestep="9660.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="416.52"/>
+            <lane id="X_up_0" queueing_time="22.00" queueing_length="19.52" queueing_length_experimental="19.52"/>
+            <lane id="X_up_1" queueing_time="32.50" queueing_length="12.53" queueing_length_experimental="12.53"/>
+        </lanes>
+    </data>
+    <data timestep="9720.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="9.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="4.50" queueing_length="18.67" queueing_length_experimental="737.65"/>
+        </lanes>
+    </data>
+    <data timestep="9780.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="10.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1041.30"/>
+        </lanes>
+    </data>
+    <data timestep="9840.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1379.59"/>
+            <lane id="X_up_0" queueing_time="20.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="9.00" queueing_length="12.52" queueing_length_experimental="12.52"/>
+        </lanes>
+    </data>
+    <data timestep="9900.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.95"/>
+            <lane id="CAL_up_1" queueing_time="11.50" queueing_length="12.50" queueing_length_experimental="19.70"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1494.28"/>
+        </lanes>
+    </data>
+    <data timestep="9960.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="14.50" queueing_length="19.51" queueing_length_experimental="19.51"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="910.27"/>
+        </lanes>
+    </data>
+    <data timestep="10020.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="913.24"/>
+            <lane id="X_up_0" queueing_time="27.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="11.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="10080.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="12.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="VN_up_1" queueing_time="3.00" queueing_length="4.60" queueing_length_experimental="154.62"/>
+        </lanes>
+    </data>
+    <data timestep="10140.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="14.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="CAL_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="5.53"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="11.65" queueing_length_experimental="459.21"/>
+        </lanes>
+    </data>
+    <data timestep="10200.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="789.72"/>
+            <lane id="X_up_0" queueing_time="33.00" queueing_length="12.37" queueing_length_experimental="12.37"/>
+            <lane id="X_up_1" queueing_time="14.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="10260.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="19.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1128.50"/>
+        </lanes>
+    </data>
+    <data timestep="10320.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="1467.31"/>
+            <lane id="X_up_0" queueing_time="44.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="47.00" queueing_length="19.53" queueing_length_experimental="19.53"/>
+        </lanes>
+    </data>
+    <data timestep="10380.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1366.10"/>
+            <lane id="X_up_0" queueing_time="29.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+            <lane id="X_up_1" queueing_time="10.00" queueing_length="12.54" queueing_length_experimental="12.54"/>
+        </lanes>
+    </data>
+    <data timestep="10440.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="40.00" queueing_length="33.51" queueing_length_experimental="33.51"/>
+            <lane id="VN_up_1" queueing_time="4.00" queueing_length="11.62" queueing_length_experimental="387.57"/>
+        </lanes>
+    </data>
+    <data timestep="10500.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="718.20"/>
+            <lane id="X_up_0" queueing_time="47.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="X_up_1" queueing_time="43.50" queueing_length="12.50" queueing_length_experimental="20.27"/>
+        </lanes>
+    </data>
+    <data timestep="10560.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="1022.09"/>
+            <lane id="X_up_0" queueing_time="22.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="18.00" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="10620.00">
+        <lanes>
+            <lane id="CAL_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="4.99"/>
+            <lane id="CAL_up_1" queueing_time="25.50" queueing_length="33.51" queueing_length_experimental="40.63"/>
+            <lane id="VN_up_1" queueing_time="2.00" queueing_length="4.60" queueing_length_experimental="222.26"/>
+        </lanes>
+    </data>
+    <data timestep="10680.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="544.80"/>
+            <lane id="X_up_0" queueing_time="56.50" queueing_length="26.50" queueing_length_experimental="26.50"/>
+            <lane id="X_up_1" queueing_time="50.50" queueing_length="19.50" queueing_length_experimental="19.50"/>
+        </lanes>
+    </data>
+    <data timestep="10740.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="857.48"/>
+            <lane id="X_up_0" queueing_time="24.00" queueing_length="12.50" queueing_length_experimental="12.50"/>
+            <lane id="X_up_1" queueing_time="26.50" queueing_length="12.50" queueing_length_experimental="12.50"/>
+        </lanes>
+    </data>
+    <data timestep="10800.00">
+        <lanes>
+            <lane id="CAL_up_1" queueing_time="9.00" queueing_length="19.50" queueing_length_experimental="19.50"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.60" queueing_length_experimental="229.66"/>
+            <lane id="X_up_1" queueing_time="1.50" queueing_length="5.50" queueing_length_experimental="5.50"/>
+        </lanes>
+    </data>
+    <data timestep="10860.00">
+        <lanes>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="298.27"/>
+            <lane id="VN_up_1" queueing_time="0.50" queueing_length="4.60" queueing_length_experimental="214.06"/>
+        </lanes>
+    </data>
+    <data timestep="10920.00">
+        <lanes>
+            <lane id="VN_up_1" queueing_time="2.50" queueing_length="4.60" queueing_length_experimental="115.28"/>
+        </lanes>
+    </data>
+    <data timestep="10980.00">
+        <lanes>
+            <lane id="VN_up_0" queueing_time="0.00" queueing_length="0.00" queueing_length_experimental="11.49"/>
+        </lanes>
+    </data>
+    <data timestep="11040.00">
+        <lanes/>
+    </data>
+    <data timestep="11100.00">
+        <lanes/>
+    </data>
+    <data timestep="11160.00">
+        <lanes/>
+    </data>
+    <data timestep="11220.00">
+        <lanes/>
+    </data>
+    <data timestep="11280.00">
+        <lanes/>
+    </data>
+    <data timestep="11340.00">
+        <lanes/>
+    </data>
+    <data timestep="11400.00">
+        <lanes/>
+    </data>
+    <data timestep="11460.00">
+        <lanes/>
+    </data>
+    <data timestep="11520.00">
+        <lanes/>
+    </data>
+    <data timestep="11580.00">
+        <lanes/>
+    </data>
+    <data timestep="11640.00">
+        <lanes/>
+    </data>
+    <data timestep="11700.00">
+        <lanes/>
+    </data>
+    <data timestep="11760.00">
+        <lanes/>
+    </data>
+    <data timestep="11820.00">
+        <lanes/>
+    </data>
+    <data timestep="11880.00">
+        <lanes/>
+    </data>
+    <data timestep="11940.00">
+        <lanes/>
+    </data>
+    <data timestep="12000.00">
+        <lanes/>
+    </data>
+    <data timestep="12060.00">
+        <lanes/>
+    </data>
+    <data timestep="12120.00">
+        <lanes/>
+    </data>
+    <data timestep="12180.00">
+        <lanes/>
+    </data>
+    <data timestep="12240.00">
+        <lanes/>
+    </data>
+    <data timestep="12300.00">
+        <lanes/>
+    </data>
+    <data timestep="12360.00">
+        <lanes/>
+    </data>
+    <data timestep="12420.00">
+        <lanes/>
+    </data>
+    <data timestep="12480.00">
+        <lanes/>
+    </data>
+    <data timestep="12540.00">
+        <lanes/>
+    </data>
+    <data timestep="12600.00">
+        <lanes/>
+    </data>
+    <data timestep="12660.00">
+        <lanes/>
+    </data>
+    <data timestep="12720.00">
+        <lanes/>
+    </data>
+    <data timestep="12780.00">
+        <lanes/>
+    </data>
+    <data timestep="12840.00">
+        <lanes/>
+    </data>
+    <data timestep="12900.00">
+        <lanes/>
+    </data>
+    <data timestep="12960.00">
+        <lanes/>
+    </data>
+    <data timestep="13020.00">
+        <lanes/>
+    </data>
+    <data timestep="13080.00">
+        <lanes/>
+    </data>
+    <data timestep="13140.00">
+        <lanes/>
+    </data>
+    <data timestep="13200.00">
+        <lanes/>
+    </data>
+    <data timestep="13260.00">
+        <lanes/>
+    </data>
+    <data timestep="13320.00">
+        <lanes/>
+    </data>
+    <data timestep="13380.00">
+        <lanes/>
+    </data>
+    <data timestep="13440.00">
+        <lanes/>
+    </data>
+    <data timestep="13500.00">
+        <lanes/>
+    </data>
+    <data timestep="13560.00">
+        <lanes/>
+    </data>
+    <data timestep="13620.00">
+        <lanes/>
+    </data>
+    <data timestep="13680.00">
+        <lanes/>
+    </data>
+    <data timestep="13740.00">
+        <lanes/>
+    </data>
+    <data timestep="13800.00">
+        <lanes/>
+    </data>
+    <data timestep="13860.00">
+        <lanes/>
+    </data>
+    <data timestep="13920.00">
+        <lanes/>
+    </data>
+    <data timestep="13980.00">
+        <lanes/>
+    </data>
+    <data timestep="14040.00">
+        <lanes/>
+    </data>
+    <data timestep="14100.00">
+        <lanes/>
+    </data>
+    <data timestep="14160.00">
+        <lanes/>
+    </data>
+    <data timestep="14220.00">
+        <lanes/>
+    </data>
+    <data timestep="14280.00">
+        <lanes/>
+    </data>
+    <data timestep="14340.00">
+        <lanes/>
+    </data>
+</queue-export>

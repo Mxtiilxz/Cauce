@@ -11,11 +11,11 @@ R_R5N,Lazo Ruta 5 (desde sur) a Vespucio,,1,700.00,40,N7,N3
 R_R5S,Ramal Ruta 5 (desde norte) a Vespucio,,1,600.00,60,N6,N2
 R_off,Salida Vespucio a Ruta 5,,1,500.00,60,N1,D_OFF
 VN_a,Vespucio Norte tras salida a Ruta 5,,3,500.00,90,N1,N2
-VN_b,Vespucio Norte tras ramal Ruta 5 Sur,,4,227.93,90,N2,VN_b.240
-VN_b.240,Vespucio Norte tras ramal Ruta 5 Sur,,3,151.84,90,VN_b.240,N3
-VN_c,Vespucio Norte tras lazo Ruta 5 Norte,,4,231.84,90,N3,VN_c.240
-VN_c.240,Vespucio Norte tras lazo Ruta 5 Norte,,3,152.84,90,VN_c.240,N4
-VN_down,Vespucio Norte (Ruta 5 - Pedro Fontova),,4,242.84,90,N4,VN_down.250
+VN_b,Vespucio Norte tras ramal Ruta 5 Sur,,4,211.50,90,N2,VN_b.240
+VN_b.240,Vespucio Norte tras ramal Ruta 5 Sur,,3,154.51,90,VN_b.240,N3
+VN_c,Vespucio Norte tras lazo Ruta 5 Norte,,4,230.97,90,N3,VN_c.240
+VN_c.240,Vespucio Norte tras lazo Ruta 5 Norte,,3,154.49,90,VN_c.240,N4
+VN_down,Vespucio Norte (Ruta 5 - Pedro Fontova),,4,241.50,90,N4,VN_down.250
 VN_down.250,Vespucio Norte (Ruta 5 - Pedro Fontova),,3,2246.00,90,VN_down.250,D_VN
 VN_up,Vespucio Norte (Condell - Ruta 5),,3,2000.00,90,O_VN,N1
 X_dn,Calle transversal (salida),,2,600.00,50,N8,D_X

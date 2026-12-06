@@ -10,6 +10,13 @@ kennedy_manquehue:
   centro: [-33.3977712, -70.571437]    # cruce (evidence/cases/case2/arms.json, OSM)
   bbox: [-33.4080, -70.5880, -33.3870, -70.5550]
   mapeo_osm: {}
+  # Visor: el nudo real es un trebol. Estos giros se dibujan sobre el ramal real OSM (trebol.py);
+  # tiempos y avance son los de SUMO, solo cambia la geometria. Rutas OSM verificadas a mano (B8).
+  movimientos_visor:
+    - {nombre: "Kennedy -> Manquehue sur (lazo)", origenes: [O_K], destino: MQS_out, pasa: [R_off, MQS_mid], desde: {enlace: R_off}, hasta: {enlace: MQS_out, despues_de_m: 40}}
+    - {nombre: "Kennedy -> Manquehue norte (ramal)", origenes: [O_K], destino: MQN_out, pasa: [R_off, MQN_out], desde: {enlace: R_off}, hasta: {enlace: MQN_out, despues_de_m: 270}}
+    - {nombre: "Manquehue (bajando) -> Kennedy (ramal)", origenes: [O_MQS, O_ESC], destino: K_dn, pasa: [MQS_up, MQS_mid, R_on], desde: {enlace: MQS_up, antes_de_m: 160}, hasta: {enlace: K_dn, despues_de_m: 60}}
+    - {nombre: "Manquehue (subiendo) -> Kennedy (lazo)", origenes: [O_MQN], destino: K_dn, pasa: [MQN_up, R_on], desde: {enlace: MQN_up, antes_de_m: 120}, hasta: {enlace: K_dn, despues_de_m: 60}}
   # Accesos locales: friccion por colegios y edificios. TODOS LOS VALORES SON SUPUESTOS
   # (ubicacion, volumen, horario, detencion). Reemplazar con catastro de colegios/edificios
   # (OSM amenity=school, Mineduc) y conteos en video. lane 0 = pista derecha.

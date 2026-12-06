@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <tlLogic id="T1" type="static" programID="yaml" offset="0">
+    <phase duration="58.5" state="rrrgggGGGGrrG" />
+    <phase duration="3" state="rrryyyyyyrrrr" />
+    <phase duration="2.0" state="rrrrrrrrrrrrr" />
+    <phase duration="31.5" state="gggrrrrrrrGGG" />
+    <phase duration="3" state="yyyrrrrrrrrrr" />
+    <phase duration="2.0" state="rrrrrrrrrrrrr" />
+  </tlLogic>
+  <tlLogic id="T2" type="static" programID="yaml" offset="0">
+    <phase duration="45.0" state="rrrrggggGGr" />
+    <phase duration="3" state="rrrryyyyrrr" />
+    <phase duration="2.0" state="rrrrrrrrrrr" />
+    <phase duration="45.0" state="ggggrrrrrGG" />
+    <phase duration="3" state="yyyyrrrrrrr" />
+    <phase duration="2.0" state="rrrrrrrrrrr" />
+  </tlLogic>
+</additional>

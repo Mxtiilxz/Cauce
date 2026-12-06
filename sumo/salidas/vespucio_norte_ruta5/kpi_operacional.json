@@ -1,0 +1,18 @@
+{
+ "completados_fin_punta": 35530,
+ "completados_total": 35999,
+ "pendientes_fin_punta": 469,
+ "pendientes_fin_simulacion": 0,
+ "insertados": 35999,
+ "cargados": 35999,
+ "demora_media_s": 80.4,
+ "espera_insercion_media_s": 47.2,
+ "peatones": 0,
+ "demora_media_peaton_s": 0.0,
+ "fila_max_por_enlace_m": {
+  "CAL_up": 132,
+  "X_up": 48,
+  "VN_up": 19
+ },
+ "nota": "pendientes = cargados - llegados (incluye fila virtual en origen); fila = max queueing_length por pista cada 60 s"
+}

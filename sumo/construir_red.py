@@ -89,6 +89,7 @@ def red_esquematica(cfg, area, out, escenario="actual", nombre_red="red.net.xml"
     sc = cfg["escenarios"].get(escenario, {})
     ensanche = {e: m for e, m in (sc.get("cap_mult") or {}).items() if m > 1}
     edg = ET.Element("edges")
+    formas = {}
     for e, d in cfg["enlaces"].items():
         a, b = ends[e]
         n = d["pistas"] + (1 if e in acel else 0)
@@ -102,6 +103,7 @@ def red_esquematica(cfg, area, out, escenario="actual", nombre_red="red.net.xml"
             lejos = lambda p, q: math.hypot((p[0] - q[0]) * 93_000, (p[1] - q[1]) * 111_320) > 25
             forma = [pa] + [tuple(p) for p in trazados[e][1:-1] if lejos(p, pa) and lejos(p, pb)] + [pb]
             el.set("shape", " ".join(f"{x:.7f},{y:.7f}" for x, y in forma))
+            formas[e] = (el, forma)
         # Ensanche (propuesta): cap_mult > 1 en un enlace se modela como pistas extra en sus
         # ultimos ENSANCHE_M metros (bolsillo de acumulacion antes del semaforo).
         extra = int(round(ensanche.get(e, 1.0) * d["pistas"])) - d["pistas"]
@@ -124,6 +126,27 @@ def red_esquematica(cfg, area, out, escenario="actual", nombre_red="red.net.xml"
                 else:
                     for i in range(cfg["enlaces"][x]["pistas"]):
                         ET.SubElement(con, "connection", **{"from": tramo_final.get(x, x), "to": s, "fromLane": str(i), "toLane": str(i + 1)})
+    # Giros del YAML que el trazado OSM dibuja como media vuelta (la caletera de Vespucio llega al
+    # cruce y la continuacion sale en sentido contrario): netconvert los toma por retornos y
+    # --no-turnarounds borra la conexion. Se recortan los puntos interiores del final del enlace
+    # de entrada (y del inicio del de salida) hasta que el giro deje de parecer media vuelta.
+    def rumbo(P, fin):
+        (x0, y0), (x1, y1) = (P[-2], P[-1]) if fin else (P[0], P[1])
+        return math.atan2((y1 - y0) * 111_320, (x1 - x0) * 93_000)
+    def vuelta(x, s):
+        P, Q = formas[x][1], formas[s][1]
+        return abs((rumbo(P, True) - rumbo(Q, False) + math.pi) % (2 * math.pi) - math.pi) > math.radians(150)
+    for n, d in cfg["nodos"].items():
+        for x, gs in (d.get("giros") or {}).items():
+            for s_, f in gs.items():
+                if f <= 0 or x not in formas or s_ not in formas:
+                    continue
+                while vuelta(x, s_) and (len(formas[x][1]) > 2 or len(formas[s_][1]) > 2):
+                    e_ = x if len(formas[x][1]) > 2 else s_
+                    el, P = formas[e_]
+                    P = P[:-2] + P[-1:] if e_ == x else P[:1] + P[2:]
+                    formas[e_] = (el, P)
+                    el.set("shape", " ".join(f"{a:.7f},{b:.7f}" for a, b in P))
     pre = "esq" if escenario == "actual" else f"esq_{escenario}"
     fc = out / f"{pre}.con.xml"
     ET.ElementTree(con).write(fc, encoding="utf-8", xml_declaration=True)

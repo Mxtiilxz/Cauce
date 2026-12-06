@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-05T23:07:27.420573+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-06T03:17:59.827207-04:00 by Eclipse SUMO netconvert 1.29.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/esq.nod.xml"/>
-        <edge-files value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/esq.edg.xml"/>
-        <connection-files value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/esq.con.xml"/>
+        <node-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\esq.nod.xml"/>
+        <edge-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\esq.edg.xml"/>
+        <connection-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\esq.con.xml"/>
     </input>
 
     <output>
-        <output-file value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/red.net.xml"/>
+        <output-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\red.net.xml"/>
         <output.street-names value="true"/>
     </output>
 
@@ -33,298 +33,309 @@
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="-341969.30,3695524.53" convBoundary="0.00,0.00,4003.12,3479.89" origBoundary="-70.698757,-33.387720,-70.655730,-33.356280" projParameter="+proj=utm +zone=19 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+    <location netOffset="-339630.22,3695027.32" convBoundary="0.00,0.00,5360.71,3700.50" origBoundary="-70.723922,-33.382998,-70.666298,-33.349416" projParameter="+proj=utm +zone=19 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":N1_0" function="internal">
-        <lane id=":N1_0_0" index="0" speed="8.32" length="7.45" shape="1002.60,1715.80 1003.99,1715.56 1005.45,1714.82 1007.01,1713.57 1008.64,1711.80"/>
+        <lane id=":N1_0_0" index="0" speed="20.84" length="10.87" shape="1809.08,1534.24 1810.62,1536.69 1810.35,1539.26 1810.05,1541.81 1811.53,1544.22"/>
     </edge>
     <edge id=":N1_1" function="internal">
-        <lane id=":N1_1_0" index="0" speed="25.00" length="7.94" shape="1002.60,1715.80 1010.54,1715.93"/>
-        <lane id=":N1_1_1" index="1" speed="25.00" length="7.94" shape="1002.55,1719.00 1010.49,1719.13"/>
-        <lane id=":N1_1_2" index="2" speed="25.00" length="7.94" shape="1002.50,1722.20 1010.44,1722.33"/>
+        <lane id=":N1_1_0" index="0" speed="25.00" length="8.12" shape="1809.08,1534.24 1815.50,1539.34"/>
+        <lane id=":N1_1_1" index="1" speed="25.00" length="8.12" shape="1807.12,1536.77 1813.48,1541.82"/>
+        <lane id=":N1_1_2" index="2" speed="25.00" length="8.12" shape="1805.17,1539.30 1811.46,1544.30"/>
     </edge>
     <edge id=":N2_0" function="internal">
-        <lane id=":N2_0_0" index="0" speed="25.00" length="9.82" shape="1995.15,1731.85 2004.96,1732.00"/>
-        <lane id=":N2_0_1" index="1" speed="25.00" length="9.82" shape="1995.10,1735.04 2004.91,1735.20"/>
-        <lane id=":N2_0_2" index="2" speed="25.00" length="9.82" shape="1995.05,1738.24 2004.86,1738.40"/>
+        <lane id=":N2_0_0" index="0" speed="25.00" length="2.18" shape="2200.72,1840.40 2201.17,1840.59 2201.48,1840.71 2201.80,1840.80 2202.27,1840.92"/>
+        <lane id=":N2_0_1" index="1" speed="25.00" length="2.18" shape="2199.47,1843.35 2200.06,1843.60 2200.48,1843.75 2200.90,1843.88 2201.53,1844.03"/>
+        <lane id=":N2_0_2" index="2" speed="25.00" length="2.18" shape="2198.21,1846.29 2198.95,1846.60 2199.47,1846.80 2200.01,1846.95 2200.79,1847.14"/>
     </edge>
     <edge id=":N2_3" function="internal">
-        <lane id=":N2_3_0" index="0" speed="9.18" length="16.14" shape="1999.16,1743.44 2000.73,1737.02 2002.22,1732.44 2003.65,1729.70 2005.02,1728.80"/>
+        <lane id=":N2_3_0" index="0" speed="20.84" length="49.01" shape="2155.58,1825.84 2161.86,1828.43 2173.43,1831.30 2187.93,1834.43 2203.02,1837.80"/>
     </edge>
     <edge id=":N3_0" function="internal">
-        <lane id=":N3_0_0" index="0" speed="6.59" length="7.22" shape="2499.30,1732.76 2500.06,1734.52 2501.19,1735.78 2502.70,1736.55 2504.60,1736.83"/>
+        <lane id=":N3_0_0" index="0" speed="25.00" length="2.99" shape="2594.83,1877.72 2597.78,1877.76"/>
+        <lane id=":N3_0_1" index="1" speed="25.00" length="2.99" shape="2594.77,1880.92 2597.76,1880.96"/>
+        <lane id=":N3_0_2" index="2" speed="25.00" length="2.99" shape="2594.72,1884.12 2597.74,1884.16"/>
     </edge>
-    <edge id=":N3_1" function="internal">
-        <lane id=":N3_1_0" index="0" speed="25.00" length="8.32" shape="2496.22,1739.90 2504.54,1740.03"/>
-        <lane id=":N3_1_1" index="1" speed="25.00" length="8.32" shape="2496.17,1743.10 2504.49,1743.23"/>
-        <lane id=":N3_1_2" index="2" speed="25.00" length="8.32" shape="2496.12,1746.30 2504.44,1746.43"/>
+    <edge id=":N3_3" function="internal">
+        <lane id=":N3_3_0" index="0" speed="18.05" length="10.05" shape="2594.72,1884.13 2597.80,1874.56"/>
     </edge>
     <edge id=":N4_0" function="internal">
-        <lane id=":N4_0_0" index="0" speed="6.77" length="5.77" shape="2996.05,1742.00 2996.94,1743.20 2998.03,1744.06 2999.32,1744.59 3000.80,1744.78"/>
+        <lane id=":N4_0_0" index="0" speed="19.45" length="9.00" shape="2957.18,1861.68 2966.16,1861.06"/>
     </edge>
     <edge id=":N4_1" function="internal">
-        <lane id=":N4_1_0" index="0" speed="25.00" length="6.33" shape="2994.42,1747.88 3000.75,1747.98"/>
-        <lane id=":N4_1_1" index="1" speed="25.00" length="6.33" shape="2994.37,1751.08 3000.70,1751.18"/>
-        <lane id=":N4_1_2" index="2" speed="25.00" length="6.33" shape="2994.32,1754.28 3000.65,1754.38"/>
+        <lane id=":N4_1_0" index="0" speed="25.00" length="3.03" shape="2963.38,1864.64 2966.40,1864.25"/>
+        <lane id=":N4_1_1" index="1" speed="25.00" length="3.03" shape="2963.64,1867.83 2966.64,1867.44"/>
+        <lane id=":N4_1_2" index="2" speed="25.00" length="3.03" shape="2963.89,1871.02 2966.88,1870.63"/>
     </edge>
     <edge id=":N6_0" function="internal">
-        <lane id=":N6_0_0" index="0" speed="25.00" length="35.53" shape="1777.29,2736.69 1780.38,2701.04"/>
-        <lane id=":N6_0_1" index="1" speed="25.00" length="35.53" shape="1780.49,2736.74 1783.57,2701.34"/>
-        <lane id=":N6_0_2" index="2" speed="25.00" length="35.53" shape="1783.69,2736.79 1786.75,2701.65"/>
+        <lane id=":N6_0_0" index="0" speed="20.84" length="10.87" shape="1985.65,2311.54 1987.58,2309.38 1990.12,2308.95 1992.66,2308.55 1994.59,2306.48"/>
     </edge>
-    <edge id=":N6_3" function="internal">
-        <lane id=":N6_3_0" index="0" speed="20.84" length="35.31" shape="1783.69,2736.79 1784.68,2725.75 1786.72,2715.71 1788.92,2707.57 1790.38,2702.22"/>
+    <edge id=":N6_1" function="internal">
+        <lane id=":N6_1_0" index="0" speed="25.00" length="8.03" shape="1985.65,2311.54 1988.65,2304.05"/>
+        <lane id=":N6_1_1" index="1" speed="25.00" length="8.03" shape="1988.63,2312.72 1991.61,2305.26"/>
+        <lane id=":N6_1_2" index="2" speed="25.00" length="8.03" shape="1991.60,2313.90 1994.57,2306.47"/>
     </edge>
     <edge id=":N7_0" function="internal">
-        <lane id=":N7_0_0" index="0" speed="18.05" length="12.13" shape="2225.48,763.96 2225.57,767.68 2225.98,770.35 2226.66,772.79 2227.58,775.82"/>
+        <lane id=":N7_0_0" index="0" speed="18.05" length="10.85" shape="2387.90,1389.97 2385.97,1392.12 2383.44,1392.56 2380.91,1392.97 2379.01,1395.06"/>
     </edge>
     <edge id=":N7_1" function="internal">
-        <lane id=":N7_1_0" index="0" speed="25.00" length="12.33" shape="2225.48,763.96 2225.13,767.64 2224.41,770.11 2223.60,772.57 2222.97,776.24"/>
-        <lane id=":N7_1_1" index="1" speed="25.00" length="12.33" shape="2222.28,763.91 2221.93,767.52 2221.22,769.93 2220.41,772.34 2219.78,775.93"/>
-        <lane id=":N7_1_2" index="2" speed="25.00" length="12.33" shape="2219.08,763.85 2218.73,767.39 2218.02,769.75 2217.22,772.11 2216.60,775.63"/>
+        <lane id=":N7_1_0" index="0" speed="25.00" length="8.00" shape="2387.90,1389.97 2384.96,1397.41"/>
+        <lane id=":N7_1_1" index="1" speed="25.00" length="8.00" shape="2384.92,1388.79 2381.99,1396.24"/>
+        <lane id=":N7_1_2" index="2" speed="25.00" length="8.00" shape="2381.95,1387.62 2379.01,1395.06"/>
     </edge>
     <edge id=":N8_0" function="internal">
-        <lane id=":N8_0_0" index="0" speed="6.51" length="9.03" shape="2249.45,1240.95 2251.90,1240.64 2253.67,1239.62 2254.75,1237.89 2255.14,1235.44"/>
+        <lane id=":N8_0_0" index="0" speed="13.89" length="27.68" shape="2208.51,1662.92 2215.04,1660.02 2221.24,1657.63 2226.76,1654.53 2231.30,1649.52"/>
+        <lane id=":N8_0_1" index="1" speed="13.89" length="27.68" shape="2210.03,1665.73 2216.75,1662.65 2223.36,1659.87 2229.30,1656.39 2234.02,1651.19"/>
     </edge>
-    <edge id=":N8_1" function="internal">
-        <lane id=":N8_1_0" index="0" speed="13.89" length="14.40" shape="2249.45,1240.95 2263.85,1241.18"/>
-        <lane id=":N8_1_1" index="1" speed="13.89" length="14.40" shape="2249.40,1244.15 2263.80,1244.38"/>
+    <edge id=":N8_2" function="internal">
+        <lane id=":N8_2_0" index="0" speed="9.60" length="15.13" shape="2210.03,1665.73 2217.79,1662.12 2223.92,1659.78"/>
+    </edge>
+    <edge id=":N8_6" function="internal">
+        <lane id=":N8_6_0" index="0" speed="9.60" length="15.00" shape="2223.92,1659.78 2227.22,1658.52 2235.13,1656.26 2238.35,1656.68"/>
     </edge>
     <edge id=":N8_3" function="internal">
-        <lane id=":N8_3_0" index="0" speed="13.89" length="14.40" shape="2254.91,1249.84 2255.14,1235.44"/>
-        <lane id=":N8_3_1" index="1" speed="13.89" length="14.40" shape="2258.11,1249.89 2258.34,1235.50"/>
+        <lane id=":N8_3_0" index="0" speed="13.89" length="27.59" shape="2212.12,1668.62 2217.44,1663.93 2222.46,1659.68 2227.11,1655.12 2231.30,1649.52"/>
+        <lane id=":N8_3_1" index="1" speed="13.89" length="27.59" shape="2214.32,1670.94 2219.72,1666.15 2224.93,1661.68 2229.75,1656.90 2234.02,1651.19"/>
     </edge>
     <edge id=":N8_5" function="internal">
-        <lane id=":N8_5_0" index="0" speed="6.51" length="9.03" shape="2258.11,1249.89 2258.50,1247.45 2259.57,1245.72 2261.34,1244.70 2263.80,1244.38"/>
+        <lane id=":N8_5_0" index="0" speed="8.38" length="14.19" shape="2214.32,1670.94 2220.21,1665.81 2225.24,1661.89"/>
+    </edge>
+    <edge id=":N8_7" function="internal">
+        <lane id=":N8_7_0" index="0" speed="8.38" length="11.57" shape="2225.24,1661.89 2227.14,1660.42 2232.88,1656.65 2235.17,1656.40"/>
     </edge>
     <edge id=":N9_0" function="internal">
-        <lane id=":N9_0_0" index="0" speed="13.89" length="8.25" shape="2707.91,1248.31 2716.16,1248.45"/>
-        <lane id=":N9_0_1" index="1" speed="13.89" length="8.25" shape="2707.86,1251.51 2716.11,1251.65"/>
+        <lane id=":N9_0_0" index="0" speed="9.72" length="5.26" shape="2369.68,1816.56 2370.57,1817.10 2371.51,1816.65 2372.59,1816.04 2373.88,1816.10"/>
+        <lane id=":N9_0_1" index="1" speed="10.93" length="5.26" shape="2367.02,1818.33 2368.18,1819.25 2369.41,1819.09 2370.83,1818.72 2372.53,1819.00"/>
     </edge>
     <edge id=":N9_2" function="internal">
-        <lane id=":N9_2_0" index="0" speed="7.66" length="7.56" shape="2707.86,1251.51 2709.40,1251.81 2710.87,1252.65 2712.26,1254.04 2713.58,1255.97"/>
+        <lane id=":N9_2_0" index="0" speed="10.93" length="5.90" shape="2367.02,1818.33 2368.18,1819.25 2369.41,1819.09 2370.83,1818.72 2372.53,1819.00"/>
     </edge>
     <edge id=":VN_b.240_0" function="internal">
-        <lane id=":VN_b.240_0_0" index="0" speed="25.00" length="8.00" shape="2297.93,1736.71 2305.93,1736.84"/>
-        <lane id=":VN_b.240_0_1" index="1" speed="25.00" length="8.00" shape="2297.88,1739.91 2305.88,1740.03"/>
-        <lane id=":VN_b.240_0_2" index="2" speed="25.00" length="8.00" shape="2297.83,1743.11 2305.83,1743.23"/>
+        <lane id=":VN_b.240_0_0" index="0" speed="25.00" length="8.00" shape="2432.98,1871.92 2440.95,1872.57"/>
+        <lane id=":VN_b.240_0_1" index="1" speed="25.00" length="8.00" shape="2432.71,1875.11 2440.69,1875.76"/>
+        <lane id=":VN_b.240_0_2" index="2" speed="25.00" length="8.00" shape="2432.45,1878.30 2440.43,1878.95"/>
     </edge>
     <edge id=":VN_c.240_0" function="internal">
-        <lane id=":VN_c.240_0_0" index="0" speed="25.00" length="8.00" shape="2798.32,1744.75 2806.32,1744.87"/>
-        <lane id=":VN_c.240_0_1" index="1" speed="25.00" length="8.00" shape="2798.27,1747.95 2806.27,1748.07"/>
-        <lane id=":VN_c.240_0_2" index="2" speed="25.00" length="8.00" shape="2798.22,1751.15 2806.22,1751.27"/>
+        <lane id=":VN_c.240_0_0" index="0" speed="25.00" length="8.00" shape="2831.82,1874.14 2839.80,1873.68"/>
+        <lane id=":VN_c.240_0_1" index="1" speed="25.00" length="8.00" shape="2832.00,1877.34 2839.99,1876.88"/>
+        <lane id=":VN_c.240_0_2" index="2" speed="25.00" length="8.00" shape="2832.18,1880.53 2840.17,1880.07"/>
     </edge>
     <edge id=":VN_down.250_0" function="internal">
-        <lane id=":VN_down.250_0_0" index="0" speed="25.00" length="8.00" shape="3098.55,1749.55 3106.55,1749.67"/>
-        <lane id=":VN_down.250_0_1" index="1" speed="25.00" length="8.00" shape="3098.50,1752.75 3106.50,1752.87"/>
-        <lane id=":VN_down.250_0_2" index="2" speed="25.00" length="8.00" shape="3098.45,1755.95 3106.45,1756.07"/>
+        <lane id=":VN_down.250_0_0" index="0" speed="25.00" length="8.00" shape="3240.75,1843.74 3248.73,1843.14"/>
+        <lane id=":VN_down.250_0_1" index="1" speed="25.00" length="8.00" shape="3240.99,1846.93 3248.97,1846.34"/>
+        <lane id=":VN_down.250_0_2" index="2" speed="25.00" length="8.00" shape="3241.23,1850.12 3249.21,1849.53"/>
     </edge>
 
-    <edge id="CAL_dn" from="N9" to="D_CAL" name="Caletera Vespucio (continua)" priority="7" length="600.00">
-        <lane id="CAL_dn_0" index="0" speed="13.89" length="600.00" shape="2716.16,1248.45 3510.76,1261.16"/>
-        <lane id="CAL_dn_1" index="1" speed="13.89" length="600.00" shape="2716.11,1251.65 3510.71,1264.36"/>
+    <edge id="CAL_dn" from="N9" to="D_CAL" name="Caletera Vespucio (continua)" priority="7" length="600.00" shape="2364.08,1816.81 2392.29,1830.02 2631.59,1836.16 2681.29,1869.20 2699.31,1874.03 2749.35,1874.41 2949.94,1863.78">
+        <lane id="CAL_dn_0" index="0" speed="13.89" length="600.00" shape="2373.88,1816.10 2393.42,1825.25 2633.10,1831.40 2683.29,1864.77 2699.96,1869.23 2749.24,1869.61 2949.69,1858.99"/>
+        <lane id="CAL_dn_1" index="1" speed="13.89" length="600.00" shape="2372.53,1819.00 2392.67,1828.43 2632.09,1834.57 2681.96,1867.72 2699.53,1872.43 2749.31,1872.81 2949.86,1862.18"/>
     </edge>
-    <edge id="CAL_mid" from="N8" to="N9" name="Caletera Vespucio tras cruce" priority="7" length="200.00">
-        <lane id="CAL_mid_0" index="0" speed="13.89" length="200.00" shape="2263.85,1241.18 2707.91,1248.31"/>
-        <lane id="CAL_mid_1" index="1" speed="13.89" length="200.00" shape="2263.80,1244.38 2707.86,1251.51"/>
+    <edge id="CAL_mid" from="N8" to="N9" name="Caletera Vespucio tras cruce" priority="7" length="200.00" shape="2233.70,1654.77 2227.02,1732.52 2344.42,1742.53 2341.66,1783.27 2364.08,1816.81">
+        <lane id="CAL_mid_0" index="0" speed="13.89" length="200.00" shape="2238.35,1656.68 2232.21,1728.15 2349.53,1738.15 2346.56,1781.96 2369.68,1816.56"/>
+        <lane id="CAL_mid_1" index="1" speed="13.89" length="200.00" shape="2235.17,1656.40 2228.75,1731.06 2346.12,1741.07 2343.29,1782.83 2367.02,1818.33"/>
     </edge>
-    <edge id="CAL_up" from="O_CAL" to="N8" name="Caletera Vespucio" priority="7" length="800.00">
-        <lane id="CAL_up_0" index="0" speed="13.89" length="800.00" shape="1409.23,1227.40 2249.45,1240.95"/>
-        <lane id="CAL_up_1" index="1" speed="13.89" length="800.00" shape="1409.18,1230.60 2249.40,1244.15"/>
+    <edge id="CAL_up" from="O_CAL" to="N8" name="Caletera Vespucio" priority="7" length="800.00" shape="1563.37,1338.97 1820.61,1534.59 2030.33,1715.66 2049.21,1724.54 2108.41,1722.41 2233.70,1654.77">
+        <lane id="CAL_up_0" index="0" speed="13.89" length="800.00" shape="1566.28,1335.15 1823.63,1530.86 2032.97,1711.60 2050.20,1719.70 2107.12,1717.65 2208.51,1662.92"/>
+        <lane id="CAL_up_1" index="1" speed="13.89" length="800.00" shape="1564.34,1337.70 1821.62,1533.35 2031.21,1714.31 2049.54,1722.93 2107.98,1720.82 2210.03,1665.73"/>
     </edge>
     <edge id="R5N_dn" from="N7" to="D_R5N" name="Ruta 5 Norte sentido norte (al norte del enlace)" priority="12" length="800.00">
-        <lane id="R5N_dn_0" index="0" speed="25.00" length="800.00" shape="2222.97,776.24 1985.46,3234.87"/>
-        <lane id="R5N_dn_1" index="1" speed="25.00" length="800.00" shape="2219.78,775.93 1982.28,3234.56"/>
-        <lane id="R5N_dn_2" index="2" speed="25.00" length="800.00" shape="2216.60,775.63 1979.09,3234.25"/>
+        <lane id="R5N_dn_0" index="0" speed="25.00" length="800.00" shape="2384.96,1397.41 2094.30,2135.68"/>
+        <lane id="R5N_dn_1" index="1" speed="25.00" length="800.00" shape="2381.99,1396.24 2091.33,2134.51"/>
+        <lane id="R5N_dn_2" index="2" speed="25.00" length="800.00" shape="2379.01,1395.06 2088.35,2133.34"/>
     </edge>
     <edge id="R5N_up" from="O_R5N" to="N7" name="Ruta 5 Norte sentido norte" priority="12" length="1500.00">
-        <lane id="R5N_up_0" index="0" speed="25.00" length="1500.00" shape="2237.77,0.13 2225.48,763.96"/>
-        <lane id="R5N_up_1" index="1" speed="25.00" length="1500.00" shape="2234.57,0.08 2222.28,763.91"/>
-        <lane id="R5N_up_2" index="2" speed="25.00" length="1500.00" shape="2231.37,0.03 2219.08,763.85"/>
+        <lane id="R5N_up_0" index="0" speed="25.00" length="1500.00" shape="2935.44,2.94 2387.90,1389.97"/>
+        <lane id="R5N_up_1" index="1" speed="25.00" length="1500.00" shape="2932.46,1.76 2384.92,1388.79"/>
+        <lane id="R5N_up_2" index="2" speed="25.00" length="1500.00" shape="2929.49,0.59 2381.95,1387.62"/>
     </edge>
-    <edge id="R5S_dn" from="N6" to="D_R5S" name="Ruta 5 Norte sentido sur (al sur del enlace)" priority="12" length="800.00">
-        <lane id="R5S_dn_0" index="0" speed="25.00" length="800.00" shape="1780.38,2701.04 2017.67,245.02"/>
-        <lane id="R5S_dn_1" index="1" speed="25.00" length="800.00" shape="1783.57,2701.34 2020.85,245.33"/>
-        <lane id="R5S_dn_2" index="2" speed="25.00" length="800.00" shape="1786.75,2701.65 2024.04,245.64"/>
+    <edge id="R5S_dn" from="N6" to="D_R5S" name="Ruta 5 Norte sentido sur (al sur del enlace)" priority="12" length="800.00" shape="1994.56,2310.78 2198.74,1804.39 2289.91,1570.06">
+        <lane id="R5S_dn_0" index="0" speed="25.00" length="800.00" shape="1988.65,2304.05 2191.30,1801.44 2282.45,1567.16"/>
+        <lane id="R5S_dn_1" index="1" speed="25.00" length="800.00" shape="1991.61,2305.26 2194.28,1802.62 2285.44,1568.32"/>
+        <lane id="R5S_dn_2" index="2" speed="25.00" length="800.00" shape="1994.57,2306.47 2197.25,1803.80 2288.42,1569.48"/>
     </edge>
     <edge id="R5S_up" from="O_R5S" to="N6" name="Ruta 5 Norte sentido sur" priority="12" length="1500.00">
-        <lane id="R5S_up_0" index="0" speed="25.00" length="1500.00" shape="1765.30,3479.76 1777.29,2736.69"/>
-        <lane id="R5S_up_1" index="1" speed="25.00" length="1500.00" shape="1768.50,3479.81 1780.49,2736.74"/>
-        <lane id="R5S_up_2" index="2" speed="25.00" length="1500.00" shape="1771.70,3479.86 1783.69,2736.79"/>
+        <lane id="R5S_up_0" index="0" speed="25.00" length="1500.00" shape="1435.38,3697.55 1985.65,2311.54"/>
+        <lane id="R5S_up_1" index="1" speed="25.00" length="1500.00" shape="1438.36,3698.73 1988.63,2312.72"/>
+        <lane id="R5S_up_2" index="2" speed="25.00" length="1500.00" shape="1441.33,3699.91 1991.60,2313.90"/>
     </edge>
-    <edge id="R_CAL" from="N9" to="N4" name="Ramal caletera a Vespucio" priority="9" length="300.00">
-        <lane id="R_CAL_0" index="0" speed="13.89" length="300.00" shape="2713.58,1255.97 2996.05,1742.00"/>
+    <edge id="R_CAL" from="N9" to="N4" name="Ramal caletera a Vespucio" priority="9" length="300.00" shape="2364.08,1816.81 2392.29,1830.02 2631.59,1836.16 2681.29,1869.20 2699.31,1874.03 2749.35,1874.41 2964.60,1862.89 2995.95,1870.06">
+        <lane id="R_CAL_0" index="0" speed="13.89" length="300.00" shape="2372.53,1819.00 2392.67,1828.43 2632.09,1834.57 2681.96,1867.72 2699.53,1872.43 2749.31,1872.81 2957.18,1861.68"/>
     </edge>
-    <edge id="R_R5N" from="N7" to="N3" name="Lazo Ruta 5 (desde sur) a Vespucio" priority="9" length="700.00">
-        <lane id="R_R5N_0" index="0" speed="11.11" length="700.00" shape="2227.58,775.82 2499.30,1732.76"/>
+    <edge id="R_R5N" from="N7" to="N3" name="Lazo Ruta 5 (desde sur) a Vespucio" priority="9" length="700.00" shape="2378.99,1390.75 2286.49,1624.87 2284.55,1690.55 2292.48,1716.77 2349.35,1834.86 2369.05,1854.87 2396.66,1868.55 2479.54,1883.75 2553.91,1885.09 2596.22,1885.75">
+        <lane id="R_R5N_0" index="0" speed="11.11" length="700.00" shape="2379.01,1395.06 2288.08,1625.20 2286.16,1690.34 2293.98,1716.19 2350.68,1833.93 2370.00,1853.56 2397.17,1867.02 2479.70,1882.15 2553.94,1883.49 2594.72,1884.13"/>
     </edge>
-    <edge id="R_R5S" from="N6" to="N2" name="Ramal Ruta 5 (desde norte) a Vespucio" priority="9" length="600.00">
-        <lane id="R_R5S_0" index="0" speed="16.67" length="600.00" shape="1790.38,2702.22 1999.16,1743.44"/>
+    <edge id="R_R5S" from="N6" to="N2" name="Ramal Ruta 5 (desde norte) a Vespucio" priority="9" length="600.00" shape="1994.56,2310.78 2081.36,2098.43 2093.04,2044.48 2089.30,2002.35 2076.90,1962.47 2063.49,1928.14 2059.59,1892.30 2067.59,1860.38 2083.92,1838.84 2106.35,1830.02 2121.47,1813.25 2133.62,1795.87 2148.09,1792.00 2179.23,1792.63 2191.98,1785.21 2198.75,1772.04 2197.23,1757.14 2185.77,1743.67 2171.05,1738.71 2152.79,1741.26 2128.18,1753.72 2118.15,1768.53 2116.06,1781.73 2123.67,1800.73 2161.09,1832.65 2198.96,1848.35">
+        <lane id="R_R5S_0" index="0" speed="16.67" length="600.00" shape="1994.59,2306.48 2079.83,2097.95 2091.42,2044.38 2087.72,2002.66 2075.39,1963.00 2061.92,1928.52 2057.97,1892.19 2066.12,1859.67 2082.92,1837.52 2105.41,1828.67 2120.22,1812.25 2132.64,1794.48 2147.90,1790.40 2178.81,1791.02 2190.77,1784.06 2197.11,1771.73 2195.69,1757.80 2184.84,1745.04 2170.90,1740.35 2153.28,1742.81 2129.27,1754.96 2119.67,1769.13 2117.71,1781.54 2125.01,1799.77 2155.58,1825.84"/>
     </edge>
-    <edge id="R_off" from="N1" to="D_OFF" name="Salida Vespucio a Ruta 5" priority="9" length="500.00">
-        <lane id="R_off_0" index="0" speed="16.67" length="500.00" shape="1008.64,1711.80 1612.08,985.40"/>
+    <edge id="R_off" from="N1" to="D_OFF" name="Salida Vespucio a Ruta 5" priority="9" length="500.00" shape="1807.30,1542.97 2030.33,1715.66 2054.75,1725.94 2089.55,1727.44 2108.41,1722.41 2209.40,1675.79 2233.45,1655.12 2289.91,1570.06">
+        <lane id="R_off_0" index="0" speed="16.67" length="500.00" shape="1811.53,1544.22 2031.14,1714.27 2055.11,1724.35 2089.37,1725.83 2107.86,1720.90 2208.53,1674.43 2232.24,1654.05 2288.58,1569.18"/>
     </edge>
-    <edge id="VN_a" from="N1" to="N2" name="Vespucio Norte tras salida a Ruta 5" priority="13" length="500.00">
-        <lane id="VN_a_0" index="0" speed="25.00" length="500.00" shape="1010.54,1715.93 1995.15,1731.85"/>
-        <lane id="VN_a_1" index="1" speed="25.00" length="500.00" shape="1010.49,1719.13 1995.10,1735.04"/>
-        <lane id="VN_a_2" index="2" speed="25.00" length="500.00" shape="1010.44,1722.33 1995.05,1738.24"/>
+    <edge id="VN_a" from="N1" to="N2" name="Vespucio Norte tras salida a Ruta 5" priority="13" length="500.00" shape="1807.30,1542.97 1889.23,1609.74 2008.77,1714.73 2067.86,1771.56 2151.99,1828.28 2198.96,1848.35">
+        <lane id="VN_a_0" index="0" speed="25.00" length="500.00" shape="1815.50,1539.34 1894.40,1603.63 2014.19,1708.84 2072.91,1765.31 2155.83,1821.22 2200.72,1840.40"/>
+        <lane id="VN_a_1" index="1" speed="25.00" length="500.00" shape="1813.48,1541.82 1892.33,1606.08 2012.02,1711.20 2070.89,1767.81 2154.30,1824.05 2199.47,1843.35"/>
+        <lane id="VN_a_2" index="2" speed="25.00" length="500.00" shape="1811.46,1544.30 1890.26,1608.52 2009.85,1713.55 2068.87,1770.31 2152.76,1826.87 2198.21,1846.29"/>
     </edge>
-    <edge id="VN_b" from="N2" to="VN_b.240" name="Vespucio Norte tras ramal Ruta 5 Sur" priority="13" length="227.93">
-        <lane id="VN_b_0" index="0" speed="25.00" length="227.93" shape="2005.02,1728.80 2297.98,1733.51"/>
-        <lane id="VN_b_1" index="1" speed="25.00" length="227.93" shape="2004.96,1732.00 2297.93,1736.71"/>
-        <lane id="VN_b_2" index="2" speed="25.00" length="227.93" shape="2004.91,1735.20 2297.88,1739.91"/>
-        <lane id="VN_b_3" index="3" speed="25.00" length="227.93" shape="2004.86,1738.40 2297.83,1743.11"/>
+    <edge id="VN_b" from="N2" to="VN_b.240" name="Vespucio Norte tras ramal Ruta 5 Sur" priority="13" length="211.50" shape="2198.96,1848.35 2278.42,1867.30 2436.31,1880.22">
+        <lane id="VN_b_0" index="0" speed="25.00" length="211.50" acceleration="1" shape="2203.02,1837.80 2280.19,1856.21 2433.24,1868.73"/>
+        <lane id="VN_b_1" index="1" speed="25.00" length="211.50" shape="2202.27,1840.92 2279.68,1859.38 2432.98,1871.92"/>
+        <lane id="VN_b_2" index="2" speed="25.00" length="211.50" shape="2201.53,1844.03 2279.18,1862.55 2432.71,1875.11"/>
+        <lane id="VN_b_3" index="3" speed="25.00" length="211.50" shape="2200.79,1847.14 2278.67,1865.72 2432.45,1878.30"/>
     </edge>
-    <edge id="VN_b.240" from="VN_b.240" to="N3" name="Vespucio Norte tras ramal Ruta 5 Sur" priority="13" length="151.84">
-        <lane id="VN_b.240_0" index="0" speed="25.00" length="151.84" shape="2305.93,1736.84 2496.22,1739.90"/>
-        <lane id="VN_b.240_1" index="1" speed="25.00" length="151.84" shape="2305.88,1740.03 2496.17,1743.10"/>
-        <lane id="VN_b.240_2" index="2" speed="25.00" length="151.84" shape="2305.83,1743.23 2496.12,1746.30"/>
+    <edge id="VN_b.240" from="VN_b.240" to="N3" name="Vespucio Norte tras ramal Ruta 5 Sur" priority="13" length="154.51" shape="2436.31,1880.22 2479.54,1883.75 2596.22,1885.75">
+        <lane id="VN_b.240_0" index="0" speed="25.00" length="154.51" shape="2440.95,1872.57 2479.93,1875.76 2594.83,1877.72"/>
+        <lane id="VN_b.240_1" index="1" speed="25.00" length="154.51" shape="2440.69,1875.76 2479.78,1878.95 2594.77,1880.92"/>
+        <lane id="VN_b.240_2" index="2" speed="25.00" length="154.51" shape="2440.43,1878.95 2479.62,1882.15 2594.72,1884.12"/>
     </edge>
-    <edge id="VN_c" from="N3" to="VN_c.240" name="Vespucio Norte tras lazo Ruta 5 Norte" priority="13" length="231.84">
-        <lane id="VN_c_0" index="0" speed="25.00" length="231.84" shape="2504.60,1736.83 2798.37,1741.55"/>
-        <lane id="VN_c_1" index="1" speed="25.00" length="231.84" shape="2504.54,1740.03 2798.32,1744.75"/>
-        <lane id="VN_c_2" index="2" speed="25.00" length="231.84" shape="2504.49,1743.23 2798.27,1747.95"/>
-        <lane id="VN_c_3" index="3" speed="25.00" length="231.84" shape="2504.44,1746.43 2798.22,1751.15"/>
+    <edge id="VN_c" from="N3" to="VN_c.240" name="Vespucio Norte tras lazo Ruta 5 Norte" priority="13" length="230.97" shape="2596.22,1885.75 2750.97,1886.80 2836.27,1881.90">
+        <lane id="VN_c_0" index="0" speed="25.00" length="230.97" acceleration="1" shape="2597.80,1874.56 2750.69,1875.60 2831.63,1870.95"/>
+        <lane id="VN_c_1" index="1" speed="25.00" length="230.97" shape="2597.78,1877.76 2750.77,1878.80 2831.82,1874.14"/>
+        <lane id="VN_c_2" index="2" speed="25.00" length="230.97" shape="2597.76,1880.96 2750.85,1882.00 2832.00,1877.34"/>
+        <lane id="VN_c_3" index="3" speed="25.00" length="230.97" shape="2597.74,1884.16 2750.93,1885.20 2832.18,1880.53"/>
     </edge>
-    <edge id="VN_c.240" from="VN_c.240" to="N4" name="Vespucio Norte tras lazo Ruta 5 Norte" priority="13" length="152.84">
-        <lane id="VN_c.240_0" index="0" speed="25.00" length="152.84" shape="2806.32,1744.87 2994.42,1747.88"/>
-        <lane id="VN_c.240_1" index="1" speed="25.00" length="152.84" shape="2806.27,1748.07 2994.37,1751.08"/>
-        <lane id="VN_c.240_2" index="2" speed="25.00" length="152.84" shape="2806.22,1751.27 2994.32,1754.28"/>
+    <edge id="VN_c.240" from="VN_c.240" to="N4" name="Vespucio Norte tras lazo Ruta 5 Norte" priority="13" length="154.49" shape="2836.27,1881.90 2877.40,1879.54 2995.95,1870.06">
+        <lane id="VN_c.240_0" index="0" speed="25.00" length="154.49" shape="2839.80,1873.68 2876.85,1871.56 2963.38,1864.64"/>
+        <lane id="VN_c.240_1" index="1" speed="25.00" length="154.49" shape="2839.99,1876.88 2877.07,1874.75 2963.64,1867.83"/>
+        <lane id="VN_c.240_2" index="2" speed="25.00" length="154.49" shape="2840.17,1880.07 2877.29,1877.94 2963.89,1871.02"/>
     </edge>
-    <edge id="VN_down" from="N4" to="VN_down.250" name="Vespucio Norte (Ruta 5 - Pedro Fontova)" priority="13" length="242.84">
-        <lane id="VN_down_0" index="0" speed="25.00" length="242.84" acceleration="1" shape="3000.80,1744.78 3098.60,1746.35"/>
-        <lane id="VN_down_1" index="1" speed="25.00" length="242.84" shape="3000.75,1747.98 3098.55,1749.55"/>
-        <lane id="VN_down_2" index="2" speed="25.00" length="242.84" shape="3000.70,1751.18 3098.50,1752.75"/>
-        <lane id="VN_down_3" index="3" speed="25.00" length="242.84" shape="3000.65,1754.38 3098.45,1755.95"/>
+    <edge id="VN_down" from="N4" to="VN_down.250" name="Vespucio Norte (Ruta 5 - Pedro Fontova)" priority="13" length="241.50">
+        <lane id="VN_down_0" index="0" speed="25.00" length="241.50" acceleration="1" shape="2966.16,1861.06 3240.52,1840.55"/>
+        <lane id="VN_down_1" index="1" speed="25.00" length="241.50" shape="2966.40,1864.25 3240.75,1843.74"/>
+        <lane id="VN_down_2" index="2" speed="25.00" length="241.50" shape="2966.64,1867.44 3240.99,1846.93"/>
+        <lane id="VN_down_3" index="3" speed="25.00" length="241.50" shape="2966.88,1870.63 3241.23,1850.12"/>
     </edge>
-    <edge id="VN_down.250" from="VN_down.250" to="D_VN" name="Vespucio Norte (Ruta 5 - Pedro Fontova)" priority="13" length="2246.00">
-        <lane id="VN_down.250_0" index="0" speed="25.00" length="2246.00" shape="3106.55,1749.67 4003.25,1763.98"/>
-        <lane id="VN_down.250_1" index="1" speed="25.00" length="2246.00" shape="3106.50,1752.87 4003.20,1767.18"/>
-        <lane id="VN_down.250_2" index="2" speed="25.00" length="2246.00" shape="3106.45,1756.07 4003.15,1770.38"/>
+    <edge id="VN_down.250" from="VN_down.250" to="D_VN" name="Vespucio Norte (Ruta 5 - Pedro Fontova)" priority="13" length="2246.00" shape="3245.34,1851.42 3760.41,1812.91 3817.05,1804.34 3908.02,1778.15 3992.87,1743.62 4441.36,1550.66 5360.71,1151.17">
+        <lane id="VN_down.250_0" index="0" speed="25.00" length="2246.00" shape="3248.73,1843.14 3759.51,1804.95 3815.34,1796.51 3905.40,1770.58 3989.78,1736.24 4438.18,1543.32 5357.52,1143.83"/>
+        <lane id="VN_down.250_1" index="1" speed="25.00" length="2246.00" shape="3248.97,1846.34 3759.87,1808.14 3816.02,1799.64 3906.45,1773.61 3991.02,1739.19 4439.45,1546.25 5358.80,1146.77"/>
+        <lane id="VN_down.250_2" index="2" speed="25.00" length="2246.00" shape="3249.21,1849.53 3760.23,1811.32 3816.71,1802.77 3907.50,1776.64 3992.25,1742.14 4440.72,1549.19 5360.07,1149.70"/>
     </edge>
-    <edge id="VN_up" from="O_VN" to="N1" name="Vespucio Norte (Condell - Ruta 5)" priority="13" length="2000.00">
-        <lane id="VN_up_0" index="0" speed="25.00" length="2000.00" shape="0.13,1699.50 1002.60,1715.80"/>
-        <lane id="VN_up_1" index="1" speed="25.00" length="2000.00" shape="0.08,1702.70 1002.55,1719.00"/>
-        <lane id="VN_up_2" index="2" speed="25.00" length="2000.00" shape="0.03,1705.90 1002.50,1722.20"/>
+    <edge id="VN_up" from="O_VN" to="N1" name="Vespucio Norte (Condell - Ruta 5)" priority="13" length="2000.00" shape="0.00,1033.55 482.96,973.15 634.01,952.17 776.98,940.80 912.68,953.59 1048.75,993.53 1141.06,1037.79 1243.07,1107.22 1807.30,1542.97">
+        <lane id="VN_up_0" index="0" speed="25.00" length="2000.00" shape="-0.99,1025.61 481.91,965.22 633.14,944.21 777.04,932.77 914.20,945.70 1051.62,986.04 1145.06,1030.84 1247.77,1100.74 1809.08,1534.24"/>
+        <lane id="VN_up_1" index="1" speed="25.00" length="2000.00" shape="-0.60,1028.79 482.33,968.39 633.49,947.40 777.02,935.98 913.59,948.85 1050.47,989.03 1143.46,1033.62 1245.89,1103.33 1807.12,1536.77"/>
+        <lane id="VN_up_2" index="2" speed="25.00" length="2000.00" shape="-0.20,1031.96 482.75,971.56 633.84,950.58 776.99,939.19 912.98,952.01 1049.32,992.03 1141.86,1036.40 1244.01,1105.92 1805.17,1539.30"/>
     </edge>
-    <edge id="X_dn" from="N8" to="D_X" name="Calle transversal (salida)" priority="7" length="600.00">
-        <lane id="X_dn_0" index="0" speed="13.89" length="600.00" shape="2255.14,1235.44 2266.99,498.77"/>
-        <lane id="X_dn_1" index="1" speed="13.89" length="600.00" shape="2258.34,1235.50 2270.19,498.82"/>
+    <edge id="X_dn" from="N8" to="D_X" name="Calle transversal (salida)" priority="7" length="600.00" shape="2233.70,1654.77 2254.35,1621.24 2344.80,1391.53 2461.56,1102.46">
+        <lane id="X_dn_0" index="0" speed="13.89" length="600.00" shape="2231.30,1649.52 2250.04,1619.09 2340.34,1389.75 2457.11,1100.66"/>
+        <lane id="X_dn_1" index="1" speed="13.89" length="600.00" shape="2234.02,1651.19 2252.91,1620.52 2343.31,1390.94 2460.08,1101.86"/>
     </edge>
-    <edge id="X_up" from="O_X" to="N8" name="Calle transversal (acceso)" priority="7" length="600.00">
-        <lane id="X_up_0" index="0" speed="13.89" length="600.00" shape="2242.15,2042.72 2254.91,1249.84"/>
-        <lane id="X_up_1" index="1" speed="13.89" length="600.00" shape="2245.35,2042.77 2258.11,1249.89"/>
+    <edge id="X_up" from="O_X" to="N8" name="Calle transversal (acceso)" priority="7" length="600.00" shape="2036.13,2146.03 2038.40,2102.53 2030.87,2045.20 2012.17,1914.45 2037.84,1813.18 2052.80,1783.92 2084.86,1746.56 2094.01,1740.80 2184.13,1701.78 2233.70,1654.77">
+        <lane id="X_up_0" index="0" speed="13.89" length="600.00" shape="2031.34,2145.78 2033.58,2102.72 2026.11,2045.85 2007.28,1914.19 2033.32,1811.48 2048.79,1781.23 2081.69,1742.88 2091.76,1736.54 2181.44,1697.71 2212.12,1668.62"/>
+        <lane id="X_up_1" index="1" speed="13.89" length="600.00" shape="2034.53,2145.95 2036.79,2102.59 2029.28,2045.42 2010.54,1914.36 2036.33,1812.61 2051.46,1783.02 2083.80,1745.33 2093.26,1739.38 2183.23,1700.42 2214.32,1670.94"/>
     </edge>
 
     <tlLogic id="N8" type="static" programID="0" offset="0">
-        <phase duration="42" state="GGGrrr"/>
-        <phase duration="3"  state="yyyrrr"/>
-        <phase duration="42" state="rrrGGG"/>
+        <phase duration="41" state="GGGrrG"/>
+        <phase duration="3"  state="yyyrry"/>
+        <phase duration="1"  state="rrrrrr"/>
+        <phase duration="41" state="rrrGGG"/>
         <phase duration="3"  state="rrryyy"/>
+        <phase duration="1"  state="rrrrrr"/>
     </tlLogic>
 
-    <junction id="D_CAL" type="dead_end" x="3510.68" y="1265.96" incLanes="CAL_dn_0 CAL_dn_1" intLanes="" shape="3510.78,1259.56 3510.68,1265.96"/>
-    <junction id="D_OFF" type="dead_end" x="1613.31" y="986.42" incLanes="R_off_0" intLanes="" shape="1610.85,984.38 1613.31,986.42"/>
-    <junction id="D_R5N" type="dead_end" x="1977.50" y="3234.10" incLanes="R5N_dn_0 R5N_dn_1 R5N_dn_2" intLanes="" shape="1987.06,3235.02 1977.50,3234.10"/>
-    <junction id="D_R5S" type="dead_end" x="2025.63" y="245.79" incLanes="R5S_dn_0 R5S_dn_1 R5S_dn_2" intLanes="" shape="2016.07,244.87 2025.63,245.79"/>
-    <junction id="D_VN" type="dead_end" x="4003.12" y="1771.98" incLanes="VN_down.250_0 VN_down.250_1 VN_down.250_2" intLanes="" shape="4003.27,1762.38 4003.12,1771.98"/>
-    <junction id="D_X" type="dead_end" x="2271.79" y="498.85" incLanes="X_dn_0 X_dn_1" intLanes="" shape="2265.39,498.75 2271.79,498.85"/>
-    <junction id="N1" type="priority" x="1000.78" y="1723.77" incLanes="VN_up_0 VN_up_1 VN_up_2" intLanes=":N1_0_0 :N1_1_0 :N1_1_1 :N1_1_2" shape="1010.41,1723.93 1010.57,1714.33 1009.64,1714.15 1009.44,1713.94 1009.41,1713.64 1009.55,1713.27 1009.88,1712.82 1007.41,1710.78 1005.61,1712.69 1004.78,1713.36 1004.01,1713.83 1003.29,1714.11 1002.63,1714.20 1002.47,1723.80">
+    <junction id="D_CAL" type="dead_end" x="2949.94" y="1863.78" incLanes="CAL_dn_0 CAL_dn_1" intLanes="" shape="2949.60,1857.39 2949.94,1863.78"/>
+    <junction id="D_OFF" type="dead_end" x="2289.91" y="1570.06" incLanes="R_off_0" intLanes="" shape="2287.24,1568.29 2289.91,1570.06"/>
+    <junction id="D_R5N" type="dead_end" x="2086.86" y="2132.75" incLanes="R5N_dn_0 R5N_dn_1 R5N_dn_2" intLanes="" shape="2095.79,2136.27 2086.86,2132.75"/>
+    <junction id="D_R5S" type="dead_end" x="2289.91" y="1570.06" incLanes="R5S_dn_0 R5S_dn_1 R5S_dn_2" intLanes="" shape="2280.96,1566.58 2289.91,1570.06"/>
+    <junction id="D_VN" type="dead_end" x="5360.71" y="1151.17" incLanes="VN_down.250_0 VN_down.250_1 VN_down.250_2" intLanes="" shape="5356.88,1142.37 5360.71,1151.17"/>
+    <junction id="D_X" type="dead_end" x="2461.56" y="1102.46" incLanes="X_dn_0 X_dn_1" intLanes="" shape="2455.63,1100.06 2461.56,1102.46"/>
+    <junction id="N1" type="priority" x="1807.30" y="1542.97" incLanes="VN_up_0 VN_up_1 VN_up_2" intLanes=":N1_0_0 :N1_1_0 :N1_1_1 :N1_1_2" shape="1810.51,1545.46 1816.52,1538.10 1810.06,1532.97 1804.19,1540.57">
+        <request index="0" response="0000" foes="1100" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0000" foes="0001" cont="0"/>
+        <request index="3" response="0000" foes="0001" cont="0"/>
+    </junction>
+    <junction id="N2" type="priority" x="2198.96" y="1848.35" incLanes="VN_a_0 VN_a_1 VN_a_2 R_R5S_0" intLanes=":N2_0_0 :N2_0_1 :N2_0_2 :N2_3_0" shape="2200.42,1848.70 2203.39,1836.25 2192.97,1834.50 2184.76,1834.15 2177.88,1834.08 2171.42,1833.16 2164.51,1830.27 2156.23,1824.30 2154.92,1827.39 2201.35,1838.93 2197.58,1847.76 2198.60,1848.19 2198.97,1848.32 2199.34,1848.43 2199.80,1848.55">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="N2" type="priority" x="2001.56" y="1739.95" incLanes="VN_a_0 VN_a_1 VN_a_2 R_R5S_0" intLanes=":N2_0_0 :N2_0_1 :N2_0_2 :N2_3_0" shape="2004.84,1740.00 2005.04,1727.20 2002.88,1727.41 2001.34,1727.97 1998.88,1729.48 1997.34,1730.04 1995.18,1730.25 1995.02,1739.84 1996.76,1740.23 1997.30,1740.68 1997.62,1741.31 1997.72,1742.12 1997.60,1743.10 2000.73,1743.78 2001.55,1741.66 2002.17,1740.92 2002.92,1740.40 2003.81,1740.09">
+    <junction id="N3" type="priority" x="2596.22" y="1885.75" incLanes="VN_b.240_0 VN_b.240_1 VN_b.240_2 R_R5N_0" intLanes=":N3_0_0 :N3_0_1 :N3_0_2 :N3_3_0" shape="2597.73,1885.76 2597.81,1872.96 2594.74,1882.53 2594.69,1885.72">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="N3" type="priority" x="2501.96" y="1747.99" incLanes="R_R5N_0 VN_b.240_0 VN_b.240_1 VN_b.240_2" intLanes=":N3_0_0 :N3_1_0 :N3_1_1 :N3_1_2" shape="2504.42,1748.03 2504.62,1735.23 2502.88,1734.89 2502.19,1734.48 2501.62,1733.92 2501.17,1733.20 2500.84,1732.32 2497.76,1733.20 2498.24,1736.05 2498.11,1737.05 2497.74,1737.75 2497.12,1738.17 2496.25,1738.30 2496.09,1747.90">
+    <junction id="N4" type="priority" x="2995.95" y="1870.06" incLanes="R_CAL_0 VN_c.240_0 VN_c.240_1 VN_c.240_2" intLanes=":N4_0_0 :N4_1_0 :N4_1_1 :N4_1_2" shape="2967.00,1872.22 2966.04,1859.46 2957.54,1860.06 2956.82,1863.31 2959.65,1863.16 2961.77,1863.05 2963.19,1862.99 2963.92,1862.96 2963.94,1862.98 2963.25,1863.04 2964.02,1872.61">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="N4" type="priority" x="3002.34" y="1756.01" incLanes="R_CAL_0 VN_c.240_0 VN_c.240_1 VN_c.240_2" intLanes=":N4_0_0 :N4_1_0 :N4_1_1 :N4_1_2" shape="3000.62,1755.98 3000.83,1743.18 2999.44,1742.95 2998.85,1742.67 2998.31,1742.28 2997.84,1741.79 2997.43,1741.19 2994.66,1742.80 2995.55,1744.75 2995.63,1745.43 2995.48,1745.91 2995.08,1746.20 2994.45,1746.28 2994.30,1755.88">
+    <junction id="N6" type="priority" x="1994.56" y="2310.78" incLanes="R5S_up_0 R5S_up_1 R5S_up_2" intLanes=":N6_0_0 :N6_1_0 :N6_1_1 :N6_1_2" shape="1996.05,2307.08 1993.11,2305.88 1991.90,2307.57 1990.35,2308.24 1986.89,2308.57 1985.35,2309.24 1984.17,2310.95 1993.09,2314.49">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="N6" type="priority" x="1785.35" y="2732.82" incLanes="R5S_up_0 R5S_up_1 R5S_up_2" intLanes=":N6_0_0 :N6_0_1 :N6_0_2 :N6_3_0" shape="1791.94,2702.56 1788.81,2701.88 1788.35,2701.81 1778.79,2700.88 1775.69,2736.66 1785.29,2736.82 1785.62,2729.41 1786.31,2723.97 1787.33,2719.54 1788.63,2715.14 1790.18,2709.81">
+    <junction id="N7" type="priority" x="2378.99" y="1390.75" incLanes="R5N_up_0 R5N_up_1 R5N_up_2" intLanes=":N7_0_0 :N7_1_0 :N7_1_1 :N7_1_2" shape="2389.39,1390.55 2380.46,1387.03 2377.52,1394.47 2380.50,1395.65 2381.68,1393.95 2383.22,1393.27 2386.66,1392.93 2388.21,1392.26">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="N7" type="priority" x="2217.75" y="747.07" incLanes="R5N_up_0 R5N_up_1 R5N_up_2" intLanes=":N7_0_0 :N7_1_0 :N7_1_1 :N7_1_2" shape="2226.04,776.26 2229.12,775.39 2228.41,773.01 2227.86,771.24 2227.47,769.77 2227.21,768.28 2227.09,766.45 2227.08,763.98 2217.48,763.83 2217.30,766.35 2216.92,768.18 2216.42,769.66 2215.88,771.14 2215.38,772.97 2215.01,775.47 2224.56,776.40">
-        <request index="0" response="0000" foes="0000" cont="0"/>
-        <request index="1" response="0000" foes="0000" cont="0"/>
-        <request index="2" response="0000" foes="0000" cont="0"/>
-        <request index="3" response="0000" foes="0000" cont="0"/>
-    </junction>
-    <junction id="N8" type="traffic_light" x="2259.77" y="1245.92" incLanes="CAL_up_0 CAL_up_1 X_up_0 X_up_1" intLanes=":N8_0_0 :N8_1_0 :N8_1_1 :N8_3_0 :N8_3_1 :N8_5_0" shape="2263.77,1245.98 2263.87,1239.59 2261.66,1239.10 2260.89,1238.54 2260.35,1237.75 2260.03,1236.75 2259.94,1235.52 2253.54,1235.42 2253.06,1237.63 2252.49,1238.40 2251.70,1238.94 2250.70,1239.26 2249.47,1239.35 2249.37,1245.75 2251.59,1246.23 2252.35,1246.80 2252.90,1247.59 2253.22,1248.59 2253.31,1249.82 2259.71,1249.92 2260.19,1247.70 2260.75,1246.94 2261.54,1246.39 2262.55,1246.08">
+    <junction id="N8" type="traffic_light" x="2233.70" y="1654.77" incLanes="CAL_up_0 CAL_up_1 X_up_0 X_up_1" intLanes=":N8_0_0 :N8_0_1 :N8_6_0 :N8_3_0 :N8_3_1 :N8_7_0" shape="2235.39,1652.03 2229.94,1648.68 2226.74,1652.99 2223.70,1655.50 2220.55,1656.90 2217.02,1657.90 2212.84,1659.20 2207.75,1661.51 2210.79,1667.14 2211.02,1667.46 2215.42,1672.10 2220.15,1667.65 2224.47,1663.63 2228.18,1660.26 2231.07,1657.77 2232.94,1656.37 2233.57,1656.26 2239.95,1656.81">
         <request index="0" response="000000" foes="011000" cont="0"/>
-        <request index="1" response="000000" foes="111000" cont="0"/>
-        <request index="2" response="000000" foes="111000" cont="0"/>
+        <request index="1" response="000000" foes="011000" cont="0"/>
+        <request index="2" response="100000" foes="111000" cont="1"/>
         <request index="3" response="000111" foes="000111" cont="0"/>
         <request index="4" response="000111" foes="000111" cont="0"/>
-        <request index="5" response="000110" foes="000110" cont="0"/>
+        <request index="5" response="000000" foes="000100" cont="1"/>
     </junction>
-    <junction id="N9" type="priority" x="2710.09" y="1253.15" incLanes="CAL_mid_0 CAL_mid_1" intLanes=":N9_0_0 :N9_0_1 :N9_2_0" shape="2712.19,1256.77 2714.96,1255.16 2714.58,1254.08 2714.67,1253.71 2714.96,1253.44 2715.43,1253.29 2716.08,1253.25 2716.19,1246.85 2707.93,1246.71 2707.83,1253.11 2709.32,1253.54 2710.05,1254.05 2710.77,1254.76 2711.49,1255.66">
+    <junction id="N9" type="priority" x="2364.08" y="1816.81" incLanes="CAL_mid_0 CAL_mid_1" intLanes=":N9_0_0 :N9_0_1 :N9_2_0" shape="2371.85,1820.45 2373.21,1817.55 2372.23,1817.06 2371.92,1816.83 2371.65,1816.55 2371.36,1816.18 2371.01,1815.67 2365.69,1819.22 2367.43,1820.40 2368.36,1820.32 2369.38,1820.12 2370.53,1820.08">
+        <request index="0" response="000" foes="100" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="001" cont="0"/>
+    </junction>
+    <junction id="O_CAL" type="dead_end" x="1563.37" y="1338.97" incLanes="" intLanes="" shape="1563.37,1338.97 1567.24,1333.88"/>
+    <junction id="O_R5N" type="dead_end" x="2928.00" y="0.00" incLanes="" intLanes="" shape="2928.00,0.00 2936.93,3.52"/>
+    <junction id="O_R5S" type="dead_end" x="1442.82" y="3700.50" incLanes="" intLanes="" shape="1442.82,3700.50 1433.90,3696.96"/>
+    <junction id="O_VN" type="dead_end" x="0.00" y="1033.55" incLanes="" intLanes="" shape="-0.00,1033.55 -1.19,1024.02"/>
+    <junction id="O_X" type="dead_end" x="2036.13" y="2146.03" incLanes="" intLanes="" shape="2036.13,2146.03 2029.74,2145.70"/>
+    <junction id="VN_b.240" type="priority" x="2436.31" y="1880.22" incLanes="VN_b_0 VN_b_1 VN_b_2 VN_b_3" intLanes=":VN_b.240_0_0 :VN_b.240_0_1 :VN_b.240_0_2" shape="2440.30,1880.55 2441.08,1870.98 2438.13,1869.90 2436.32,1868.21 2435.13,1867.52 2433.37,1867.14 2432.32,1879.89">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="O_CAL" type="dead_end" x="1409.15" y="1232.20" incLanes="" intLanes="" shape="1409.15,1232.20 1409.25,1225.80"/>
-    <junction id="O_R5N" type="dead_end" x="2229.77" y="0.00" incLanes="" intLanes="" shape="2229.77,-0.00 2239.37,0.15"/>
-    <junction id="O_R5S" type="dead_end" x="1773.30" y="3479.89" incLanes="" intLanes="" shape="1773.30,3479.89 1763.70,3479.74"/>
-    <junction id="O_VN" type="dead_end" x="0.00" y="1707.50" incLanes="" intLanes="" shape="0.00,1707.50 0.16,1697.90"/>
-    <junction id="O_X" type="dead_end" x="2246.95" y="2042.80" incLanes="" intLanes="" shape="2246.95,2042.80 2240.55,2042.70"/>
-    <junction id="VN_b.240" type="priority" x="2301.80" y="1744.77" incLanes="VN_b_0 VN_b_1 VN_b_2 VN_b_3" intLanes=":VN_b.240_0_0 :VN_b.240_0_1 :VN_b.240_0_2" shape="2305.80,1744.83 2305.95,1735.24 2302.94,1734.36 2301.02,1732.79 2299.79,1732.17 2298.01,1731.91 2297.80,1744.71">
+    <junction id="VN_c.240" type="priority" x="2836.27" y="1881.90" incLanes="VN_c_0 VN_c_1 VN_c_2 VN_c_3" intLanes=":VN_c.240_0_0 :VN_c.240_0_1 :VN_c.240_0_2" shape="2840.26,1881.67 2839.71,1872.09 2836.64,1871.43 2834.62,1870.00 2833.34,1869.48 2831.54,1869.35 2832.28,1882.13">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="VN_c.240" type="priority" x="2802.19" y="1752.81" incLanes="VN_c_0 VN_c_1 VN_c_2 VN_c_3" intLanes=":VN_c.240_0_0 :VN_c.240_0_1 :VN_c.240_0_2" shape="2806.19,1752.87 2806.34,1743.28 2803.33,1742.40 2801.41,1740.83 2800.18,1740.21 2798.40,1739.95 2798.19,1752.75">
+    <junction id="VN_down.250" type="priority" x="3245.34" y="1851.42" incLanes="VN_down_0 VN_down_1 VN_down_2 VN_down_3" intLanes=":VN_down.250_0_0 :VN_down.250_0_1 :VN_down.250_0_2" shape="3249.33,1851.12 3248.61,1841.55 3245.53,1840.95 3243.48,1839.56 3242.20,1839.06 3240.40,1838.95 3241.35,1851.72">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="VN_down.250" type="priority" x="3102.42" y="1757.61" incLanes="VN_down_0 VN_down_1 VN_down_2 VN_down_3" intLanes=":VN_down.250_0_0 :VN_down.250_0_1 :VN_down.250_0_2" shape="3106.42,1757.67 3106.57,1748.08 3103.56,1747.20 3101.64,1745.63 3100.41,1745.01 3098.63,1744.75 3098.42,1757.55">
-        <request index="0" response="000" foes="000" cont="0"/>
-        <request index="1" response="000" foes="000" cont="0"/>
-        <request index="2" response="000" foes="000" cont="0"/>
-    </junction>
+
+    <junction id=":N8_6_0" type="internal" x="2223.92" y="1659.78" incLanes=":N8_2_0 :N8_5_0" intLanes=":N8_7_0 :N8_3_0 :N8_3_1 :N8_5_0"/>
+    <junction id=":N8_7_0" type="internal" x="2225.24" y="1661.89" incLanes=":N8_5_0" intLanes=":N8_2_0"/>
 
     <connection from="CAL_mid" to="CAL_dn" fromLane="0" toLane="0" via=":N9_0_0" dir="s" state="M"/>
     <connection from="CAL_mid" to="CAL_dn" fromLane="1" toLane="1" via=":N9_0_1" dir="s" state="M"/>
-    <connection from="CAL_mid" to="R_CAL" fromLane="1" toLane="0" via=":N9_2_0" dir="l" state="M"/>
-    <connection from="CAL_up" to="X_dn" fromLane="0" toLane="0" via=":N8_0_0" tl="N8" linkIndex="0" dir="r" state="O"/>
-    <connection from="CAL_up" to="CAL_mid" fromLane="0" toLane="0" via=":N8_1_0" tl="N8" linkIndex="1" dir="s" state="O"/>
-    <connection from="CAL_up" to="CAL_mid" fromLane="1" toLane="1" via=":N8_1_1" tl="N8" linkIndex="2" dir="s" state="O"/>
-    <connection from="R5N_up" to="R_R5N" fromLane="0" toLane="0" via=":N7_0_0" dir="R" state="M"/>
+    <connection from="CAL_mid" to="R_CAL" fromLane="1" toLane="0" via=":N9_2_0" dir="s" state="M"/>
+    <connection from="CAL_up" to="X_dn" fromLane="0" toLane="0" via=":N8_0_0" tl="N8" linkIndex="0" dir="s" state="O"/>
+    <connection from="CAL_up" to="X_dn" fromLane="1" toLane="1" via=":N8_0_1" tl="N8" linkIndex="1" dir="s" state="O"/>
+    <connection from="CAL_up" to="CAL_mid" fromLane="1" toLane="0" via=":N8_2_0" tl="N8" linkIndex="2" dir="l" state="O"/>
+    <connection from="R5N_up" to="R_R5N" fromLane="0" toLane="0" via=":N7_0_0" dir="s" state="M"/>
     <connection from="R5N_up" to="R5N_dn" fromLane="0" toLane="0" via=":N7_1_0" dir="s" state="M"/>
     <connection from="R5N_up" to="R5N_dn" fromLane="1" toLane="1" via=":N7_1_1" dir="s" state="M"/>
     <connection from="R5N_up" to="R5N_dn" fromLane="2" toLane="2" via=":N7_1_2" dir="s" state="M"/>
-    <connection from="R5S_up" to="R5S_dn" fromLane="0" toLane="0" via=":N6_0_0" dir="s" state="M"/>
-    <connection from="R5S_up" to="R5S_dn" fromLane="1" toLane="1" via=":N6_0_1" dir="s" state="M"/>
-    <connection from="R5S_up" to="R5S_dn" fromLane="2" toLane="2" via=":N6_0_2" dir="s" state="M"/>
-    <connection from="R5S_up" to="R_R5S" fromLane="2" toLane="0" via=":N6_3_0" dir="L" state="M"/>
-    <connection from="R_CAL" to="VN_down" fromLane="0" toLane="0" via=":N4_0_0" dir="r" state="M"/>
-    <connection from="R_R5N" to="VN_c" fromLane="0" toLane="0" via=":N3_0_0" dir="r" state="M"/>
-    <connection from="R_R5S" to="VN_b" fromLane="0" toLane="0" via=":N2_3_0" dir="l" state="M"/>
+    <connection from="R5S_up" to="R_R5S" fromLane="0" toLane="0" via=":N6_0_0" dir="s" state="M"/>
+    <connection from="R5S_up" to="R5S_dn" fromLane="0" toLane="0" via=":N6_1_0" dir="s" state="M"/>
+    <connection from="R5S_up" to="R5S_dn" fromLane="1" toLane="1" via=":N6_1_1" dir="s" state="M"/>
+    <connection from="R5S_up" to="R5S_dn" fromLane="2" toLane="2" via=":N6_1_2" dir="s" state="M"/>
+    <connection from="R_CAL" to="VN_down" fromLane="0" toLane="0" via=":N4_0_0" dir="s" state="M"/>
+    <connection from="R_R5N" to="VN_c" fromLane="0" toLane="0" via=":N3_3_0" dir="s" state="M"/>
+    <connection from="R_R5S" to="VN_b" fromLane="0" toLane="0" via=":N2_3_0" dir="s" state="M"/>
     <connection from="VN_a" to="VN_b" fromLane="0" toLane="1" via=":N2_0_0" dir="s" state="M"/>
     <connection from="VN_a" to="VN_b" fromLane="1" toLane="2" via=":N2_0_1" dir="s" state="M"/>
     <connection from="VN_a" to="VN_b" fromLane="2" toLane="3" via=":N2_0_2" dir="s" state="M"/>
     <connection from="VN_b" to="VN_b.240" fromLane="1" toLane="0" via=":VN_b.240_0_0" dir="s" state="M"/>
     <connection from="VN_b" to="VN_b.240" fromLane="2" toLane="1" via=":VN_b.240_0_1" dir="s" state="M"/>
     <connection from="VN_b" to="VN_b.240" fromLane="3" toLane="2" via=":VN_b.240_0_2" dir="s" state="M"/>
-    <connection from="VN_b.240" to="VN_c" fromLane="0" toLane="1" via=":N3_1_0" dir="s" state="M"/>
-    <connection from="VN_b.240" to="VN_c" fromLane="1" toLane="2" via=":N3_1_1" dir="s" state="M"/>
-    <connection from="VN_b.240" to="VN_c" fromLane="2" toLane="3" via=":N3_1_2" dir="s" state="M"/>
+    <connection from="VN_b.240" to="VN_c" fromLane="0" toLane="1" via=":N3_0_0" dir="s" state="M"/>
+    <connection from="VN_b.240" to="VN_c" fromLane="1" toLane="2" via=":N3_0_1" dir="s" state="M"/>
+    <connection from="VN_b.240" to="VN_c" fromLane="2" toLane="3" via=":N3_0_2" dir="s" state="M"/>
     <connection from="VN_c" to="VN_c.240" fromLane="1" toLane="0" via=":VN_c.240_0_0" dir="s" state="M"/>
     <connection from="VN_c" to="VN_c.240" fromLane="2" toLane="1" via=":VN_c.240_0_1" dir="s" state="M"/>
     <connection from="VN_c" to="VN_c.240" fromLane="3" toLane="2" via=":VN_c.240_0_2" dir="s" state="M"/>
@@ -334,47 +345,49 @@
     <connection from="VN_down" to="VN_down.250" fromLane="1" toLane="0" via=":VN_down.250_0_0" dir="s" state="M"/>
     <connection from="VN_down" to="VN_down.250" fromLane="2" toLane="1" via=":VN_down.250_0_1" dir="s" state="M"/>
     <connection from="VN_down" to="VN_down.250" fromLane="3" toLane="2" via=":VN_down.250_0_2" dir="s" state="M"/>
-    <connection from="VN_up" to="R_off" fromLane="0" toLane="0" via=":N1_0_0" dir="r" state="M"/>
+    <connection from="VN_up" to="R_off" fromLane="0" toLane="0" via=":N1_0_0" dir="s" state="M"/>
     <connection from="VN_up" to="VN_a" fromLane="0" toLane="0" via=":N1_1_0" dir="s" state="M"/>
     <connection from="VN_up" to="VN_a" fromLane="1" toLane="1" via=":N1_1_1" dir="s" state="M"/>
     <connection from="VN_up" to="VN_a" fromLane="2" toLane="2" via=":N1_1_2" dir="s" state="M"/>
     <connection from="X_up" to="X_dn" fromLane="0" toLane="0" via=":N8_3_0" tl="N8" linkIndex="3" dir="s" state="o"/>
     <connection from="X_up" to="X_dn" fromLane="1" toLane="1" via=":N8_3_1" tl="N8" linkIndex="4" dir="s" state="o"/>
-    <connection from="X_up" to="CAL_mid" fromLane="1" toLane="1" via=":N8_5_0" tl="N8" linkIndex="5" dir="l" state="o"/>
+    <connection from="X_up" to="CAL_mid" fromLane="1" toLane="1" via=":N8_5_0" tl="N8" linkIndex="5" dir="l" state="O"/>
 
-    <connection from=":N1_0" to="R_off" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":N1_0" to="R_off" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N1_1" to="VN_a" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N1_1" to="VN_a" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":N1_1" to="VN_a" fromLane="2" toLane="2" dir="s" state="M"/>
     <connection from=":N2_0" to="VN_b" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":N2_0" to="VN_b" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":N2_0" to="VN_b" fromLane="2" toLane="3" dir="s" state="M"/>
-    <connection from=":N2_3" to="VN_b" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":N3_0" to="VN_c" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":N3_1" to="VN_c" fromLane="0" toLane="1" dir="s" state="M"/>
-    <connection from=":N3_1" to="VN_c" fromLane="1" toLane="2" dir="s" state="M"/>
-    <connection from=":N3_1" to="VN_c" fromLane="2" toLane="3" dir="s" state="M"/>
-    <connection from=":N4_0" to="VN_down" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":N2_3" to="VN_b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":N3_0" to="VN_c" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":N3_0" to="VN_c" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from=":N3_0" to="VN_c" fromLane="2" toLane="3" dir="s" state="M"/>
+    <connection from=":N3_3" to="VN_c" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":N4_0" to="VN_down" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N4_1" to="VN_down" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":N4_1" to="VN_down" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":N4_1" to="VN_down" fromLane="2" toLane="3" dir="s" state="M"/>
-    <connection from=":N6_0" to="R5S_dn" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":N6_0" to="R5S_dn" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":N6_0" to="R5S_dn" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from=":N6_3" to="R_R5S" fromLane="0" toLane="0" dir="L" state="M"/>
-    <connection from=":N7_0" to="R_R5N" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":N6_0" to="R_R5S" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":N6_1" to="R5S_dn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":N6_1" to="R5S_dn" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":N6_1" to="R5S_dn" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":N7_0" to="R_R5N" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N7_1" to="R5N_dn" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N7_1" to="R5N_dn" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":N7_1" to="R5N_dn" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from=":N8_0" to="X_dn" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":N8_1" to="CAL_mid" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":N8_1" to="CAL_mid" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":N8_0" to="X_dn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":N8_0" to="X_dn" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":N8_2" to="CAL_mid" fromLane="0" toLane="0" via=":N8_6_0" dir="l" state="m"/>
+    <connection from=":N8_6" to="CAL_mid" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":N8_3" to="X_dn" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N8_3" to="X_dn" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":N8_5" to="CAL_mid" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":N8_5" to="CAL_mid" fromLane="0" toLane="1" via=":N8_7_0" dir="l" state="m"/>
+    <connection from=":N8_7" to="CAL_mid" fromLane="0" toLane="1" dir="l" state="M"/>
     <connection from=":N9_0" to="CAL_dn" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":N9_0" to="CAL_dn" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":N9_2" to="R_CAL" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":N9_2" to="R_CAL" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":VN_b.240_0" to="VN_b.240" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":VN_b.240_0" to="VN_b.240" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":VN_b.240_0" to="VN_b.240" fromLane="2" toLane="2" dir="s" state="M"/>

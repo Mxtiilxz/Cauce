@@ -43,6 +43,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | splits hechos (Benjamín, `sumo/semaforos.py`); red OSM completa pendiente (hoy: esquemática sobre trazado OSM, M7) |
 | B6 | P2 | Sensibilidad de capacidad, caída de capacidad y demandas (rangos de `docs/VALIDACION_METRICAS.md`) | hecha (Benjamín): junto con B2 en `resultados/robustez.md` |
 | B7 | P1 | Antes de C2, revisar coherencia del modelo (vista en el visor): 1) en la propuesta `R_off` llega a 266 veh/km/pista, sobre el tope de 140, porque `cap_mult: {R_off: 2.0}` duplica la capacidad sin agregar la 2ª pista (revisar si debe cambiar `pistas` o el cálculo de densidad); 2) a las 07:30 SUMO propuesta muestra fila en Manquehue sur y el CTM la da fluida | hecha (Benjamín): ver `resultados/b7_coherencia.md` |
+| B8 | P1 | Visor: autos SUMO en todos los escenarios (Kennedy y Vespucio), autos tomando los ramales y lazos del trébol de Kennedy, más relieve de edificios y calles | hecha (Benjamín): rama `benjamin/visor-autos`, `sumo/trebol.py` |
 
 ## Oscar (evidencia, datos y calibración)
 | # | P | Tarea | Estado |
