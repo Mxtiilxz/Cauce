@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <tlLogic id="N8" type="static" programID="yaml" offset="0">
+    <phase duration="44.0" state="GGGrrr" />
+    <phase duration="3" state="yyyrrr" />
+    <phase duration="2.0" state="rrrrrr" />
+    <phase duration="36.0" state="rrrGGG" />
+    <phase duration="3" state="rrryyy" />
+    <phase duration="2.0" state="rrrrrr" />
+  </tlLogic>
+</additional>

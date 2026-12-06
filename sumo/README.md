@@ -23,7 +23,8 @@ El entorno de Claude no tiene acceso a openstreetmap.org/overpass. En un PC con 
 5. `demanda.py` y `correr.py`.
 
 ## Salidas (`salidas/<caso>/`)
-- `visor/public/data/fcd_<caso>_actual.json`: copia en formato del visor (lista plana).
+- `visor/public/data/fcd_<caso>_<esc>.json`: copia en formato del visor (lista plana); `python -m gemelo.todo` la reduce a `.min.json`.
+- Trébol (Kennedy): si el caso tiene `movimientos_visor` en `sumo_area.yaml`, los autos que salen o entran a Kennedy se dibujan sobre los ramales y lazos reales OSM (`trebol.py`; solo cambia el dibujo). Para regenerar el JSON sin volver a simular: `python trebol.py --config ../configs/kennedy_manquehue.yaml --escenario <esc>`.
 - `trips_actual.json`: TripsLayer deck.gl. `{t_inicio_s, t_fin_s, trips:[{id, tipo, origen, path:[[lon,lat]], timestamps:[s]}]}`. t=0 es 06:30. Ventana y paso con `--ventana` y `--paso-trips`.
 - `fcd_actual.xml.gz`: posiciones geo por segundo, todos los vehículos y peatones, 06:30-10:30.
 - `kpi_actual.json`: completados, pendientes al fin de punta (09:30), demora media, demora peatonal, fila máx por enlace.

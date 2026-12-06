@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T03:18:08.291502-04:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\red.net.xml"/>
+        <route-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\demanda_solo_incentivo.rou.xml"/>
+        <additional-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\tls_solo_incentivo.add.xml,C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\medidas_edge_solo_incentivo.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\fcd_solo_incentivo.xml.gz"/>
+        <fcd-output.geo value="true"/>
+        <fcd-output.attributes value="x,y,speed,lane"/>
+        <queue-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\queue_solo_incentivo.xml"/>
+        <queue-output.period value="60"/>
+        <summary-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\summary_solo_incentivo.xml"/>
+        <summary-output.period value="60"/>
+        <tripinfo-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\tripinfo_solo_incentivo.xml"/>
+        <statistic-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\estadisticas_solo_incentivo.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="14400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.probability value="1.0"/>
+        <device.fcd.period value="1"/>
+    </fcd_device>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="127491.73" clockEnd="127559.20" clockDuration="67.48" traciDuration="61.93" realTimeFactor="213.41" vehicleUpdatesPerSecond="182578.93" personUpdatesPerSecond="0.00" begin="0.00" end="14400.00" duration="14400.00"/>
+    <vehicles loaded="36010" inserted="36010" running="0" waiting="0"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="387"/>
+    <persons loaded="0" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="36010" routeLength="2652.71" speed="19.16" duration="171.06" waitingTime="1.48" timeLoss="56.12" departDelay="1.48" departDelayWaiting="-1.00" totalTravelTime="6159756.50" totalDepartDelay="53473.93"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

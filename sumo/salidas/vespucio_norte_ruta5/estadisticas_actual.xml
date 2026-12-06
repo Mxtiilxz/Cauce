@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-05T23:07:33.239227+00:00 by Eclipse SUMO sumo 1.29.0
+<!-- generated on 2026-12-06T03:18:08.296240-04:00 by Eclipse SUMO sumo 1.29.0
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/red.net.xml"/>
-        <route-files value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/demanda_actual.rou.xml"/>
-        <additional-files value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/medidas_edge.add.xml"/>
+        <net-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\red.net.xml"/>
+        <route-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\demanda_actual.rou.xml"/>
+        <additional-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\tls_actual.add.xml,C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\medidas_edge.add.xml"/>
     </input>
 
     <output>
-        <fcd-output value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/fcd_actual.xml.gz"/>
+        <fcd-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\fcd_actual.xml.gz"/>
         <fcd-output.geo value="true"/>
         <fcd-output.attributes value="x,y,speed,lane"/>
-        <queue-output value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/queue_actual.xml"/>
+        <queue-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\queue_actual.xml"/>
         <queue-output.period value="60"/>
-        <summary-output value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/summary_actual.xml"/>
+        <summary-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\summary_actual.xml"/>
         <summary-output.period value="60"/>
-        <tripinfo-output value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/tripinfo_actual.xml"/>
-        <statistic-output value="/mnt/attach/project-files/gemelo_digital/sumo/salidas/vespucio_norte_ruta5/estadisticas_actual.xml"/>
+        <tripinfo-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\tripinfo_actual.xml"/>
+        <statistic-output value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\vespucio_norte_ruta5\estadisticas_actual.xml"/>
     </output>
 
     <time>
@@ -49,13 +49,13 @@
 -->
 
 <statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
-    <performance clockBegin="1796512053.24" clockEnd="1796512120.72" clockDuration="67.48" traciDuration="124.44" realTimeFactor="213.40" vehicleUpdatesPerSecond="137394.43" personUpdatesPerSecond="0.00" begin="0.00" end="14400.00" duration="14400.00"/>
+    <performance clockBegin="127491.73" clockEnd="127568.84" clockDuration="77.11" traciDuration="77.75" realTimeFactor="186.74" vehicleUpdatesPerSecond="172449.49" personUpdatesPerSecond="0.00" begin="0.00" end="14400.00" duration="14400.00"/>
     <vehicles loaded="35999" inserted="35999" running="0" waiting="0"/>
     <teleports total="0" jam="0" yield="0" wrongLane="0"/>
-    <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="402"/>
     <persons loaded="0" running="0" jammed="0"/>
     <personTeleports total="0" abortWait="0" wrongDest="0"/>
-    <vehicleTripStatistics count="35999" routeLength="2668.10" speed="21.04" duration="128.77" waitingTime="1.23" timeLoss="13.16" departDelay="0.25" departDelayWaiting="-1.00" totalTravelTime="4635688.00" totalDepartDelay="8866.49"/>
+    <vehicleTripStatistics count="35999" routeLength="2652.84" speed="18.80" duration="184.70" waitingTime="1.51" timeLoss="69.75" departDelay="25.61" departDelayWaiting="-1.00" totalTravelTime="6649135.00" totalDepartDelay="921972.49"/>
     <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
     <rideStatistics number="0"/>
     <transportStatistics number="0"/>

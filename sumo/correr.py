@@ -16,7 +16,8 @@ Salidas en salidas/<caso>/:
 import argparse, gzip, json, subprocess, sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from comun import cargar_config, dir_salida
+from comun import cargar_config, dir_salida, AQUI
+import yaml
 import semaforos
 
 
@@ -28,7 +29,7 @@ def hhmm_a_s(t, h0):
 def fcd_a_trips(fcd, ventana, salida, paso=1, origenes=None):
     """Lee FCD (streaming) y escribe JSON compacto para TripsLayer."""
     t0, t1 = ventana
-    trazas = defaultdict(lambda: {"path": [], "timestamps": []})
+    trazas = defaultdict(lambda: {"path": [], "timestamps": [], "edges": []})
     with gzip.open(fcd) as f:
         for _, el in ET.iterparse(f):
             if el.tag == "timestep":
@@ -39,8 +40,17 @@ def fcd_a_trips(fcd, ventana, salida, paso=1, origenes=None):
                         tr["tipo"] = v.tag
                         tr["path"].append([round(float(v.get("x")), 6), round(float(v.get("y")), 6)])
                         tr["timestamps"].append(int(t))
-                        tr["edge"] = v.get("lane", "").rsplit("_", 1)[0]
+                        ln = v.get("lane") or v.get("edge") or ""
+                        tr["edges"].append(":" if ln.startswith(":") else ln.rsplit("_", 1)[0].split(".")[0])
                 el.clear()
+    # nudo real (trebol): los giros se dibujan sobre los ramales OSM (trebol.py, sumo_area.yaml)
+    caso = salida.parent.name
+    area = (yaml.safe_load(open(AQUI / "sumo_area.yaml", encoding="utf-8")) or {}).get(caso, {})
+    if area.get("movimientos_visor"):
+        import trebol
+        for vid, tr in trazas.items():
+            tr["id"] = vid
+        print("Giros sobre ramales reales:", trebol.ajustar(list(trazas.values()), caso, area))
     out = []
     for vid, tr in trazas.items():
         if len(tr["path"]) < 2:
@@ -51,7 +61,7 @@ def fcd_a_trips(fcd, ventana, salida, paso=1, origenes=None):
     # Copia en formato del visor (lista plana) -> visor/public/data/fcd_<nudo>_<esc>.json
     visor = salida.parents[3] / "visor" / "public" / "data"
     if visor.exists():
-        caso = salida.parent.name; esc = salida.stem.split("_", 1)[1]
+        esc = salida.stem.split("_", 1)[1]
         plano = [{"id": t["id"], "tipo": "peaton" if t["tipo"] == "peaton" else "auto",
                   "path": t["path"], "timestamps": t["timestamps"]} for t in out]
         json.dump(plano, open(visor / f"fcd_{caso}_{esc}.json", "w"), separators=(",", ":"))

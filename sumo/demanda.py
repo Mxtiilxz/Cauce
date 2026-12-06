@@ -10,6 +10,9 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from comun import cargar_config, dir_salida, nombre_caso, AQUI
 import yaml
+import sys
+sys.path.insert(0, str(AQUI.parent))
+from gemelo.scenario import base_profiles, apply_incentive   # mismos perfiles que el CTM
 
 
 def reparto_od(cfg):
@@ -70,8 +73,8 @@ def main():
     dem = cfg["demanda"]
     paso = dem["intervalo_min"] * 60
     forma = dem["forma"]
-    # Mismas rutas en todos los escenarios: la demanda (flujos, semilla) no depende del escenario.
-    # Lo unico que cambia es la bahia escolar: con la medida bahia_escolar la detencion en
+    # Mismas rutas en todos los escenarios con la misma demanda (flujos, semilla). Cambian la bahia
+    # escolar y, en los escenarios complemento, el horario (incentivo / escalonamiento). La bahia: con la medida bahia_escolar la detencion en
     # accesos de colegio se hace fuera de la pista (parking=true) en vez de bloquear la derecha.
     medidas = cfg["escenarios"].get(a.escenario, {}).get("medidas", [])
     bahia = "bahia_escolar" in medidas
@@ -96,10 +99,13 @@ def main():
         for i in range(len(forma)):
             solape = max(0.0, min(t1, (i + 1) * paso) - max(t0, i * paso))
             resta[(o, i)] += ac["veh_h"] * a.escala * solape / 3600.0
+    # Perfiles veh/h por bin iguales a los del CTM: forma propia de cada origen y, si el
+    # escenario los tiene, incentivo tarifario y escalonamiento (mueven viajes entre bins).
+    sc = cfg["escenarios"].get(a.escenario, {})
+    perfiles = apply_incentive(apply_incentive(base_profiles(cfg), cfg, sc.get("incentivo")), cfg, sc.get("escalonamiento"))
     for o, od_o in cfg["origenes"].items():
-        forma_o = od_o.get("forma", forma)
-        for i, f in enumerate(forma_o):
-            vol = od_o["punta_vehh"] * f * a.escala * paso / 3600.0
+        for i, vh in enumerate(perfiles[o]):
+            vol = float(vh) * a.escala * paso / 3600.0
             if resta.get((o, i)):
                 quita = min(vol, resta[(o, i)])
                 if quita < resta[(o, i)] - 1e-9:

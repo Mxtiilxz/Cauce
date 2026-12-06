@@ -49,24 +49,32 @@ function addBuildings(map) {
     if (!style || map.getLayer('edificios-3d')) return;
     const src = Object.entries(style.sources).find(([, s]) => s.type === 'vector');
     if (!src) return;
+    // el mapa base puede ser OpenMapTiles (building / transportation) o Protomaps (buildings / roads)
+    const capas = new Set(style.layers.map(l => l['source-layer']));
+    const slEdif = capas.has('buildings') ? 'buildings' : 'building';
+    const slCalles = capas.has('roads') ? 'roads' : 'transportation';
     // mapa base con siluetas: calles en gris medio, manzanas y edificios con contorno; textos discretos
     style.layers.forEach(l => {
       try {
         const sl = l['source-layer'];
-        if (l.type === 'line' && sl === 'transportation') { map.setPaintProperty(l.id, 'line-color', '#3a4452'); map.setPaintProperty(l.id, 'line-opacity', 0.95); }
-        if (l.type === 'fill' && sl === 'building') { map.setPaintProperty(l.id, 'fill-color', '#1b222c'); map.setPaintProperty(l.id, 'fill-outline-color', '#38424f'); map.setLayerZoomRange(l.id, 13, 15.2); }
+        if (l.type === 'line' && sl === slCalles) { map.setPaintProperty(l.id, 'line-color', '#3a4452'); map.setPaintProperty(l.id, 'line-opacity', 0.95); }
+        if (l.type === 'fill' && sl === slEdif) { map.setPaintProperty(l.id, 'fill-color', '#1b222c'); map.setPaintProperty(l.id, 'fill-outline-color', '#38424f'); map.setLayerZoomRange(l.id, 13, 14.6); }
         if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#0d1116');
         if (l.type === 'symbol') map.setPaintProperty(l.id, 'text-opacity', 0.6);
       } catch (e) { /* capa sin esa propiedad */ }
     });
+    // relieve: luz rasante y edificios extruidos desde zoom 14, más claros cuanto más altos
+    try { map.setLight({ anchor: 'map', color: '#dfe7f2', intensity: 0.42, position: [1.4, 215, 35] }); } catch (e) { /* estilo sin luz */ }
+    // sin altura en OSM: 9 m (3 pisos), supuesto visual
+    const altura = ['coalesce', ['get', 'render_height'], ['get', 'height'], 9];
     map.addLayer({
-      id: 'edificios-3d', type: 'fill-extrusion', source: src[0], 'source-layer': 'building', minzoom: 15,
+      id: 'edificios-3d', type: 'fill-extrusion', source: src[0], 'source-layer': slEdif, minzoom: 14,
       paint: {
-        'fill-extrusion-color': '#2b3441',
+        'fill-extrusion-color': ['interpolate', ['linear'], altura, 0, '#262e3a', 15, '#323d4c', 40, '#435267', 90, '#5a6d86'],
         'fill-extrusion-vertical-gradient': true,
-        'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 8],
+        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.8, altura],
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], ['get', 'min_height'], 0],
-        'fill-extrusion-opacity': 0.88,
+        'fill-extrusion-opacity': 0.9,
       },
     });
   } catch (e) { console.warn('edificios 3D no disponibles', e); }
@@ -201,7 +209,7 @@ export default function App() {
   const cells = useMemo(() => {
     if (!data) return [];
     const out = [];
-    for (const e of data.enlaces) e.celdas.forEach((path, c) => out.push({ path, poly: cellPolygon(path, e.pistas * 3.5), e, c }));
+    for (const e of data.enlaces) e.celdas.forEach((path, c) => out.push({ path, poly: cellPolygon(path, e.pistas * 3.5), losa: cellPolygon(path, e.pistas * 3.5 + 4), e, c }));
     return out;
   }, [data]);
 
@@ -295,6 +303,14 @@ export default function App() {
       id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'pixels',
       getWidth: 22, getColor: [235, 72, 72, 120], capRounded: true, jointRounded: true, parameters: FLAT,
     }));
+    if (cam.p && modoEf !== 'real') {
+      // relieve de las calles modeladas en 3D: losa de calzada con solera (0,7 m), bajo las celdas planas
+      L.push(new SolidPolygonLayer({
+        id: 'losa', data: cells, getPolygon: d => d.losa, extruded: true, getElevation: 0.7,
+        getFillColor: d => (d.e.aledana ? [70, 80, 94, 255] : [58, 66, 78, 255]),
+        material: { ambient: 0.45, diffuse: 0.7, shininess: 6 }, opacity: 1,
+      }));
+    }
     if (modoEf !== 'real') {
       // calles modeladas: halo claro uniforme + borde oscuro, para que se lean sobre el mapa base atenuado
       L.push(new PathLayer({
