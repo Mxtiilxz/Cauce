@@ -1,3 +1,16 @@
-# Solo para Vercel (preset FastAPI): dónde está la app. Las dependencias siguen en requirements.txt.
+# Vercel (preset FastAPI) instala desde aquí cuando existe pyproject.toml: mantener alineado con requirements.txt.
+[project]
+name = "cerotaco"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "fastapi>=0.110",
+    "pydantic>=2.5",
+]
+
 [tool.vercel]
 entrypoint = "servidor.index:app"
