@@ -330,6 +330,14 @@ export default function App() {
   }, [cancelar]);
   const elegirPreset = useCallback(p => {
     setCirculo({ c: [p.lon, p.lat], r: p.radio_m }); setNombreExp(p.nombre); setErrExp(null);
+    if (!p.archivo) {   // cruce guardado sin precalculado (El Cortijo): se analiza en vivo con la API
+      setCargando(true);
+      pedirAnalisis([p.lon, p.lat], p.radio_m, false)
+        .then(r => { if (r.estado === 'error') throw new Error(r.detalle); cargarResultado(r); })
+        .catch(e => setErrExp(String(e.message || e)))
+        .finally(() => setCargando(false));
+      return;
+    }
     fetch(`${BASE}explorar/${p.archivo}`).then(r => r.json()).then(cargarResultado).catch(e => setErrExp(String(e)));
   }, [cargarResultado]);
   // enlace directo a un cruce de ejemplo para la demo: ?nudo=explorar&caso=22b1f4bd2c (id) o &caso=apoquindo (parte del nombre)

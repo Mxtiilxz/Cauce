@@ -1,5 +1,13 @@
 [
  {
+  "id": "elcortijo",
+  "nombre": "El Cortijo: Vespucio x Independencia (en vivo)",
+  "lon": -70.689785,
+  "lat": -33.36587,
+  "radio_m": 300,
+  "estado": "ok"
+ },
+ {
   "id": "22b1f4bd2c",
   "nombre": "Apoquindo x Manquehue Sur",
   "lon": -70.5675,
