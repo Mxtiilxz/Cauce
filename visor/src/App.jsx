@@ -262,11 +262,25 @@ export default function App() {
     const z = Math.round(e.viewState.zoom * 4) / 4, p = e.viewState.pitch > 25 ? 1 : 0;
     setCam(c => (c.z === z && c.p === p ? c : { z, p }));
   }, []);
+  // inclinar al acercar: solo tras un gesto del usuario, con un estudio cargado y cuando la cámara quedó quieta
+  // 300 ms. Sin esto el easeTo peleaba con la rueda, el arrastre y los flyTo del visor, y la cámara se trababa.
+  const gesto = useRef({ usuario: false, timer: null });
+  const onMoveStart = useCallback(e => {
+    clearTimeout(gesto.current.timer);
+    if (e.originalEvent) gesto.current.usuario = true;
+  }, []);
   const onMoveEnd = useCallback(e => {
-    if (!auto3d) return;
-    const m = e.target, z = m.getZoom(), p = m.getPitch();
-    if (z >= Z3D_IN && p < 20) m.easeTo({ pitch: 55, bearing: (data?.rot_deg || 0) - 25, duration: 900 });
-    else if (z < Z3D_OUT && p > 5) m.easeTo({ pitch: 0, bearing: 0, duration: 700 });
+    const g = gesto.current;
+    clearTimeout(g.timer);
+    if (!auto3d || !data || !g.usuario) return;
+    const m = e.target;
+    g.timer = setTimeout(() => {
+      g.usuario = false;
+      if (m.isMoving()) return;
+      const z = m.getZoom(), p = m.getPitch();
+      if (z >= Z3D_IN && p < 20) m.easeTo({ pitch: 55, bearing: (data?.rot_deg || 0) - 25, duration: 900 });
+      else if (z < Z3D_OUT && p > 5) m.easeTo({ pitch: 0, bearing: 0, duration: 700 });
+    }, 300);
   }, [auto3d, data]);
 
   const cargarResultado = useCallback(r => {
@@ -281,27 +295,38 @@ export default function App() {
     if (c) mapRef.current?.flyTo({ center: c, zoom: 15.2, pitch: 0, duration: 1200, offset: [200, 0] });
   }, [circulo.c]);
   const [profundo, setProfundo] = useState(false);
+  const ctlExp = useRef(null);
   const generar = useCallback(() => {
-    setCargando(true); setErrExp(null);
-    pedirAnalisis(circulo.c, circulo.r, profundo)
+    setCargando(true); setErrExp(null); setPlay(false);
+    ctlExp.current = new AbortController();
+    pedirAnalisis(circulo.c, circulo.r, profundo, ctlExp.current)
       .then(r => {
         if (r.estado === 'error') throw new Error(r.detalle);
         if (r.estado === 'calibrado' && r.nudo) { setResExp(null); setNudoId(r.nudo); return; }   // nudo propio calibrado
         cargarResultado(r);
       })
-      .catch(e => setErrExp(e.name === 'AbortError' ? 'tiempo de espera agotado' : String(e.message || e)))
-      .finally(() => setCargando(false));
+      .catch(e => setErrExp(e.name === 'AbortError' ? (ctlExp.current?.cancelado ? 'cancelado' : 'tiempo de espera agotado') : String(e.message || e)))
+      .finally(() => { setCargando(false); ctlExp.current = null; });
   }, [circulo, cargarResultado, profundo]);
+  const cancelar = useCallback(() => {
+    if (ctlExp.current) { ctlExp.current.cancelado = true; ctlExp.current.abort(); }
+  }, []);
+  // vuelve al paso 1 desde cualquier resultado (éxito, no soportado o error): limpia capas y aplana la cámara
+  const nuevaZona = useCallback(() => {
+    cancelar(); setPlay(false); setResExp(null); setData(null); setErrExp(null); setFcd(null);
+    setCirculo(x => ({ ...x, c: null }));
+    mapRef.current?.easeTo({ pitch: 0, bearing: 0, zoom: Math.min(mapRef.current.getZoom(), 14.5), duration: 600 });
+  }, [cancelar]);
   const elegirPreset = useCallback(p => {
     setCirculo({ c: [p.lon, p.lat], r: p.radio_m });
     fetch(`${BASE}explorar/${p.archivo}`).then(r => r.json()).then(cargarResultado).catch(e => setErrExp(String(e)));
   }, [cargarResultado]);
   const onMapClick = useCallback(e => {
-    if (!explorar || cargando) return;
+    if (!explorar || cargando || data) return;     // con un estudio a la vista, "Elegir nueva zona" vuelve a marcar
     const c = [e.lngLat.lng, e.lngLat.lat];
     if (!dentroDeSantiago(c)) { setErrExp('el punto está fuera de Gran Santiago'); return; }
-    setErrExp(null); setCirculo(x => ({ ...x, c }));
-  }, [explorar, cargando]);
+    setErrExp(null); setResExp(null); setCirculo(x => ({ ...x, c }));
+  }, [explorar, cargando, data]);
 
   const S = data?.escenarios[esc];
   const A = data?.escenarios.actual;
@@ -632,7 +657,8 @@ export default function App() {
   );
   const explorarPanel = (
     <Explorar circulo={circulo} setRadio={r => setCirculo(x => ({ ...x, r }))} onGenerar={generar} cargando={cargando}
-      profundo={profundo} setProfundo={setProfundo} error={errExp} res={resExp} presets={presets} onPreset={elegirPreset} />
+      profundo={profundo} setProfundo={setProfundo} error={errExp} res={resExp} presets={presets} onPreset={elegirPreset}
+      onNueva={nuevaZona} onCancelar={cancelar} />
   );
   if (!mapStyle) return <div className="loading"><Logo size={40} /><span>Cargando…</span></div>;
 
@@ -666,9 +692,10 @@ export default function App() {
         onLoad={e => { window.__map = e.target; addBuildings(e.target); }}
         onStyleData={e => e.target.isStyleLoaded() && addBuildings(e.target)}
         onMove={onMove}
+        onMoveStart={onMoveStart}
         onMoveEnd={onMoveEnd}
         onClick={onMapClick}
-        cursor={explorar ? 'crosshair' : undefined}
+        cursor={explorar && !data ? 'crosshair' : undefined}
       >
         <NavigationControl position="bottom-right" visualizePitch />
         <DeckOverlay layers={layers} getTooltip={getTooltip} />

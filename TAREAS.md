@@ -22,6 +22,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | hecha (Matii): ficha con cifras solo del catálogo; IA solo redacta, si inventa cifras se usa plantilla |
 | E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso (Matii): API, Vercel y visor listos en modo demo; falta integrar E1 y los precalculados (`scripts/precalcular_explorar.py`). QC Oscar (6 dic, `resultados/qc_oscar/explorar.md`): Mapbox responde 401 en producción, precalculados sin token; −32 % de reprogramación igual en todos los cruces; `/evidencia/` da 404 |
 | E5 | P1 | Criterios de selección de calles en la respuesta y la UI + `docs/MODELO_GENERAL.md` (modelo según fuente de datos) | Matii (`matii/criterios-calles`) | hecha (Matii) |
+| E6 | P1 | Explorar: pasos guiados, botón "Elegir nueva zona" tras cualquier resultado, cancelar análisis y auto-inclinación sin pelear con los gestos | Matii (`matii/explorar-flujo`) | hecha (Matii) |
 
 ## Dueños por área
 

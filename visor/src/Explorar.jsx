@@ -7,8 +7,7 @@ export const RADIO_MIN = 150, RADIO_MAX = 800;
 export const BBOX = { lon: [-70.85, -70.45], lat: [-33.65, -33.30] };
 export const dentroDeSantiago = ([lon, lat]) => lon >= BBOX.lon[0] && lon <= BBOX.lon[1] && lat >= BBOX.lat[0] && lat <= BBOX.lat[1];
 
-export async function pedirAnalisis(c, r, profundo = false) {
-  const ctl = new AbortController();
+export async function pedirAnalisis(c, r, profundo = false, ctl = new AbortController()) {
   const to = setTimeout(() => ctl.abort(), 280000);
   try {
     const res = await fetch(`${API}/api/analizar`, {
@@ -30,7 +29,7 @@ const SELLO = {
   ok: 'ESTUDIO EXPLORATORIO',
 };
 
-export default function Explorar({ circulo, setRadio, onGenerar, cargando, profundo, setProfundo, error, res, presets, onPreset }) {
+export default function Explorar({ circulo, setRadio, onGenerar, cargando, profundo, setProfundo, error, res, presets, onPreset, onNueva, onCancelar }) {
   const f = res?.ficha;
   const ev = res?.resumen?.evidencia;
   const calibrada = ev?.estado === 'ok';
@@ -38,18 +37,28 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, profu
   return (
     <div className="explorar">
       <h2>Explorar Santiago <span className="h2-note">cualquier cruce</span></h2>
-      {!res && <div className="prop-msg">Haz clic en el mapa sobre un cruce semaforizado y elige el radio. La herramienta arma la red desde OpenStreetMap, simula 24 h actual vs propuesta con la misma demanda y prueba que la fila no se traslade.</div>}
-      <label className="field">Radio <b>{circulo.r} m</b>
-        <input type="range" min={RADIO_MIN} max={RADIO_MAX} step={50} value={circulo.r} onChange={e => setRadio(+e.target.value)} />
-      </label>
-      <label className="field check" title="Prueba más ciclos y variantes del semáforo y, si no hay cruce en el círculo, busca el más cercano">
-        <input type="checkbox" checked={!!profundo} onChange={e => setProfundo(e.target.checked)} /> Estudio profundo (1 a 3 min)
-      </label>
-      <button className="generar" disabled={!circulo.c || cargando} onClick={onGenerar}>
-        {cargando ? (profundo ? 'Estudiando el cruce… (hasta 3 min)' : 'Analizando… (hasta 1 min)') : circulo.c ? 'Generar análisis' : 'Marca un punto en el mapa'}
-      </button>
+      {(res || error) && !cargando && (
+        <button className="nueva" onClick={onNueva}>Elegir nueva zona <small>nuevo estudio</small></button>
+      )}
+      {!res && (<>
+        <ol className="pasos">
+          <li className={circulo.c ? 'hecho' : 'actual'}>Haz clic en el mapa sobre un cruce de avenidas con semáforo.</li>
+          <li className={circulo.c ? 'actual' : ''}>Ajusta el radio para que el círculo cubra solo ese cruce.</li>
+          <li className={cargando ? 'actual' : ''}>Genera el estudio: red OSM, 24 h actual vs propuesta con la misma demanda y prueba de no traslado.</li>
+        </ol>
+        <label className="field">Radio <b>{circulo.r} m</b>
+          <input type="range" min={RADIO_MIN} max={RADIO_MAX} step={50} value={circulo.r} disabled={cargando} onChange={e => setRadio(+e.target.value)} />
+        </label>
+        <label className="field check" title="Prueba más ciclos y variantes del semáforo y, si no hay cruce en el círculo, busca el más cercano">
+          <input type="checkbox" checked={!!profundo} disabled={cargando} onChange={e => setProfundo(e.target.checked)} /> Estudio profundo (1 a 3 min)
+        </label>
+        <button className="generar" disabled={!circulo.c || cargando} onClick={onGenerar}>
+          {cargando ? (profundo ? 'Estudiando el cruce… (hasta 3 min)' : 'Analizando… (hasta 1 min)') : circulo.c ? 'Generar estudio' : 'Marca un cruce en el mapa'}
+        </button>
+        {cargando && <button className="cancelar" onClick={onCancelar}>Cancelar</button>}
+      </>)}
       {error && <div className="warn">No se pudo analizar: {error}{presets?.length ? '. Prueba un círculo precalculado:' : ''}</div>}
-      {!!presets?.length && (error || !API) && (
+      {!!presets?.length && !res && !cargando && (error || !API) && (
         <div className="presets">{presets.map(p => <button key={p.id} onClick={() => onPreset(p)}>{p.nombre}</button>)}</div>
       )}
       {res && (<>
@@ -57,6 +66,7 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, profu
           {SELLO[res.estado] || res.estado}{res.estado === 'ok' ? (calibrada ? ' · demanda calibrada con velocidades observadas' : ' · demanda supuesta, sin velocidades observadas') : ''}
         </div>
         {res.detalle && <div className="prop-msg"><b>Por qué:</b> {res.detalle}</div>}
+        {res.estado === 'no_soportado' && <div className="kpi-note">Haz clic en otro punto del mapa o usa "Elegir nueva zona" para probar otro cruce.</div>}
         {!!res.avisos?.length && <div className="prop-msg">{res.avisos.join(' ')}</div>}
         {!!sel?.calles?.length && (
           <div className="ficha">
