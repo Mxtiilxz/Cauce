@@ -13,7 +13,13 @@ const BASE = `${import.meta.env.BASE_URL}data/`;
 const EVIDENCIA = { kennedy_manquehue: 'case2', vespucio_norte_ruta5: 'case1' };
 const evidenciaHref = id => `${import.meta.env.BASE_URL}evidencia/index.html?caso=${EVIDENCIA[id]}`
   + `&volver=${encodeURIComponent(`../index.html?nudo=${id}`)}`;
-// Mapa base: Carto Dark Matter (sin API key). Cambiar con VITE_MAP_STYLE al construir.
+// Mapa base: Carto Dark Matter. Desde ago 2026 Carto exige API key (gratis, carto.com/basemaps/apikey):
+// VITE_CARTO_KEY en CeroTaco/.env (local) o secret CARTO_KEY (GitHub Pages). Sin clave sale con marca de agua.
+// Cambiar el mapa con VITE_MAP_STYLE al construir.
+const CARTO_KEY = import.meta.env.VITE_CARTO_KEY || '';
+const conClaveCarto = url => (CARTO_KEY && /^https:\/\/([a-z]\.)?(tiles\.)?basemaps\.cartocdn\.com\//.test(url) && !/[?&]key=/.test(url))
+  ? `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(CARTO_KEY)}` : url;
+const transformRequest = url => ({ url: conClaveCarto(url) });
 const MAP_STYLE = import.meta.env.VITE_MAP_STYLE || 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
 const BLANK_STYLE = { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#0b0f14' } }] };
 function useMapStyle() {
@@ -21,7 +27,7 @@ function useMapStyle() {
   useEffect(() => {
     const ctl = new AbortController();
     const to = setTimeout(() => ctl.abort(), 5000);
-    fetch(MAP_STYLE, { signal: ctl.signal }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(conClaveCarto(MAP_STYLE), { signal: ctl.signal }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(setStyle).catch(() => setStyle(BLANK_STYLE)).finally(() => clearTimeout(to));
   }, []);
   return style;
@@ -435,6 +441,7 @@ export default function App() {
         ref={mapRef}
         initialViewState={{ longitude: data?.centro[0] ?? -70.5714, latitude: data?.centro[1] ?? -33.3978, zoom: 14.6, pitch: 0 }}
         mapStyle={mapStyle}
+        transformRequest={transformRequest}
         maxPitch={65}
         onLoad={e => { window.__map = e.target; addBuildings(e.target); }}
         onStyleData={e => e.target.isStyleLoaded() && addBuildings(e.target)}

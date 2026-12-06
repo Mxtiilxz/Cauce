@@ -22,6 +22,14 @@ Nudo principal (predeterminado): Kennedy x Manquehue Norte. Vespucio Norte x Rut
 - `cola_origen`: vehículos esperando entrar (columna roja, altura 1,5 m/veh).
 - KPIs desde `resultados/<nudo>/comparacion.csv` y `prueba_desplazamiento_*.csv`.
 
+## Mapa base (clave Carto)
+Desde agosto 2026 Carto exige una API key gratuita (https://carto.com/basemaps/apikey); sin ella las teselas salen con la marca de agua "API KEY REQUIRED".
+- Local: copiar `.env.example` a `CeroTaco/.env` y completar `VITE_CARTO_KEY=`. `npm run dev`/`build` la leen de ahí (Vite usa `envDir: '..'`).
+- GitHub Pages: secret de Actions `CARTO_KEY` (Settings > Secrets and variables > Actions).
+- Docker: `docker build --build-arg VITE_CARTO_KEY=...`.
+- La clave queda visible en el sitio publicado: restringirla al dominio en dashboard.basemaps.carto.com.
+- Visor de evidencia suelto: `cd evidence && python3 scripts/build_viewer.py` genera `viewer/index_local.html` con la clave (ignorado en git); `viewer/index.html` se versiona sin clave.
+
 ## Evidencia real (M3)
 El panel tiene el enlace **Evidencia real**, que abre el visor de velocidades medidas (Mapbox/TomTom, semana 5–11 oct 2026) en el caso del nudo seleccionado (`evidencia/index.html?caso=case2|case1`), con un botón "← Volver al gemelo".
 - Fuente única: `evidence/viewer/index.html` (Oscar; regenerar con `cd evidence && python3 scripts/build_viewer.py`).

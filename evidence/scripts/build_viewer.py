@@ -79,7 +79,24 @@ for c in ('case1', 'case2'):
                 'movements': d['movements'], 'findings': findings(d), 'methods': METHODS,
                 'official': meta['official'], 'limits': LIMITS}
 html = open(f'{BASE}/viewer/template.html').read().replace('/*__DATA__*/null', json.dumps(cases, ensure_ascii=False, separators=(',', ':')))
-open(f'{BASE}/viewer/index.html', 'w').write(html)
+open(f'{BASE}/viewer/index.html', 'w').write(html)   # versionado: SIN clave Carto
 print('viewer/index.html', round(len(html) / 1024), 'KB; cases:', list(cases))
+
+
+def carto_key():
+    """VITE_CARTO_KEY del entorno o de CeroTaco/.env (no se imprime ni se versiona)."""
+    k = os.environ.get('VITE_CARTO_KEY', '')
+    env = os.path.join(os.path.dirname(BASE), '.env')
+    if not k and os.path.exists(env):
+        k = next((l.split('=', 1)[1].strip() for l in open(env) if l.startswith('VITE_CARTO_KEY=')), '')
+    return k
+
+
+_k = carto_key()
+if _k:   # copia local con clave para abrir con doble clic (ignorada en git)
+    open(f'{BASE}/viewer/index_local.html', 'w').write(html.replace("/*__CARTO_KEY__*/''", json.dumps(_k)))
+    print('viewer/index_local.html con clave Carto (no se versiona)')
+else:
+    print('sin VITE_CARTO_KEY: el mapa base sale con marca de agua "API KEY REQUIRED"')
 for c, v in cases.items():
     print(c); [print('  -', f) for f in v['findings']]
