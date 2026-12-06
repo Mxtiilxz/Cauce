@@ -31,4 +31,4 @@ La propuesta elimina la fila de Manquehue sur (150 m → 0) y no traslada el tac
 - `docs/QUALITY_CHECK.md`, `docs/COORDINACION.md`, `docs/VALIDACION_METRICAS.md`.
 - `SUPUESTOS.md`, `docs/MODELO.md`, `sumo/README.md`, `visor/README.md`.
 
-Equipo: Matii, Benjamín Buzeta, Oscar Pichuman.
+Equipo: Oscar Pichuman, Benjamín Buzeta, Matías López.

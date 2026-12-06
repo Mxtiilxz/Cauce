@@ -6,7 +6,7 @@ Leer completo antes de tocar código. Fuente única de verdad del proyecto; `AGE
 - CeroTaco, "cero taco trasladado": gemelo digital que prueba medidas para reducir congestión en un nudo vial sin empujar la fila a calles vecinas.
 - Hackathon Infrafuturo, track "Digital Twins para la movilidad urbana". Patrocina Patagonia.
 - Pregunta del track: ¿cómo reducirías la congestión sin mover el taco a otra calle? Pruébalo con un gemelo digital.
-- Equipo: Matii (`Mxtiilxz`), Benjamín Buzeta, Oscar Pichuman.
+- Equipo: Oscar Pichuman, Benjamín Buzeta, Matías López (Matii, `Mxtiilxz`).
 
 ## Casos
 - Principal (nuestra solución): Av. Presidente Kennedy x Av. Manquehue Norte, punta AM con colegios, edificios y peatones. `configs/kennedy_manquehue.yaml`.

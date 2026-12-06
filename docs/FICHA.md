@@ -1,6 +1,6 @@
 # CeroTaco: cero taco trasladado · ficha final (C3)
 
-Hackathon Infrafuturo 2026 · Digital Twins para la movilidad urbana · Matii, Benjamín Buzeta, Oscar Pichuman · 6 dic 2026 · **https://certaco.vercel.app/**
+Hackathon Infrafuturo 2026 · Digital Twins para la movilidad urbana · Oscar Pichuman, Benjamín Buzeta, Matías López · 6 dic 2026 · **https://caucevial.vercel.app/**
 Cifras de Kennedy calibradas con velocidades medidas (C2, `docs/RECOMENDACION_COMUN.md`). `[SUPUESTO]` = sin fuente; n/d = falta el dato.
 
 ## Problema (dato real: Mapbox, lun–vie 5–9 oct 2026, franjas de 15 min, `evidence/`)
