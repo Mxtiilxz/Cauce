@@ -79,6 +79,7 @@ class TestAutoconfig(unittest.TestCase):
         runs = es.agregar(cfg, {n: es.correr(cfg, n) for n in ("actual", "propuesta")})
         a = runs["actual"]["summary"]
         self.assertAlmostEqual(a["demora_ctm_vehh"], r0["summary"]["demora_total_vehh"], places=6)   # mismo modelo
+        self.assertAlmostEqual(a["demora_total_vehh"], a["demora_total_con_espera_vehh"], places=6)
         self.assertGreater(a["espera_semaforo_vehh"], 1.0)        # bajo capacidad igual se espera en rojo
         self.assertAlmostEqual(a["demora_total_con_espera_vehh"], a["demora_ctm_vehh"] + a["espera_semaforo_vehh"], places=6)
         self.assertAlmostEqual(sum(e["demora_vehh"] for e in runs["actual"]["elementos"]), a["demora_total_con_espera_vehh"], places=6)
@@ -87,7 +88,10 @@ class TestAutoconfig(unittest.TestCase):
         c24 = dia.expandir(cfg, spec)
         r24 = es.agregar(c24, {"actual": es.correr_dia(c24, spec, "actual")})["actual"]
         el, _ = es.elementos_periodo(r24, 0, 24)
-        self.assertAlmostEqual(sum(e["demora_vehh"] for e in el), r24["summary"]["demora_total_con_espera_vehh"], delta=1.0)
+        self.assertAlmostEqual(sum(e["demora_vehh"] for e in el), r24["summary"]["demora_total_vehh"], delta=1.0)
+        df = es.resumen(c24, spec, {"actual": r24})
+        self.assertAlmostEqual(df.demora_total_vehh.sum(), r24["summary"]["demora_total_vehh"], delta=2.0)
+        self.assertEqual(dia.elementos_periodo.__module__, "gemelo.dia")      # resumen restaura dia
 
     def test_3_brazos(self):
         red = _red()

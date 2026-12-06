@@ -85,7 +85,7 @@ def _permisos_texto(cfg):
 
 
 def _simular(red, key):
-    from gemelo import autoconfig, dia, export_web
+    from gemelo import autoconfig, dia, export_web, espera_semaforo as es
     from gemelo.analista import cargar_catalogo
     from gemelo.report import displacement_test
 
@@ -93,8 +93,9 @@ def _simular(red, key):
     cfg, spec = gen["cfg"], gen["spec_dia"]
     _permisos_texto(cfg)
     c24 = dia.expandir(cfg, spec)
-    runs = {n: dia.correr(c24, spec, n) for n in c24["escenarios"]}
-    df = dia.resumen(c24, spec, runs)
+    # demora = CTM + espera en semáforo bajo saturación (sin ella un cruce bajo capacidad da 0; E2)
+    runs = es.agregar(c24, {n: es.correr_dia(c24, spec, n) for n in c24["escenarios"]})
+    df = es.resumen(c24, spec, runs)
     base = next(iter(runs))
     desp = {n: ([] if n == base else displacement_test(c24, runs[base], r)) for n, r in runs.items()}
     for n, r in runs.items():

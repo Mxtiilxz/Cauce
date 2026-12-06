@@ -14,12 +14,10 @@ Lo usa la autoconfiguración (Explorar); las cifras de Kennedy y Vespucio no cam
 
     from gemelo import espera_semaforo as es
     runs = {n: es.correr(cfg, n) for n in cfg["escenarios"]}        # = scenario.run + registro
-    es.agregar(cfg, runs)       # summary: espera_semaforo_vehh, demora_total_con_espera_vehh;
-                                # elementos con la espera sumada (para report.displacement_test)
+    es.agregar(cfg, runs)       # demora_total_vehh y elementos con la espera sumada; demora_ctm_vehh aparte
+    # 24 h: runs = es.agregar(c24, {n: es.correr_dia(c24, spec, n) ...}); df = es.resumen(c24, spec, runs)
 """
 from __future__ import annotations
-import copy
-
 import numpy as np
 
 from . import scenario as scn
@@ -95,9 +93,12 @@ def espera_por_acceso(run):
 
 
 def agregar(cfg, runs):
-    """Suma la espera semafórica a cada corrida (in situ) y la deja en summary y en elementos.
-    Conserva la demora del CTM en `demora_ctm_vehh` (summary y elementos)."""
+    """Suma la espera semafórica a cada corrida (in situ): elementos y totales del summary quedan con la
+    espera incluida (lo que leen export_web, el visor y report.displacement_test). La demora del CTM se
+    conserva en `demora_ctm_vehh` (summary y elementos) y la espera en `espera_semaforo_vehh`."""
     for r in runs.values():
+        if "espera_semaforo" in r:
+            continue                                   # ya agregada
         esp = {lid: float(np.sum(v)) for lid, v in espera_por_acceso(r).items()}
         r["espera_semaforo"] = esp
         for e in r["elementos"]:
@@ -105,24 +106,24 @@ def agregar(cfg, runs):
             e["espera_semaforo_vehh"] = esp.get(e["id"], 0.0) if e["tipo"] == "enlace" else 0.0
             e["demora_vehh"] = e["demora_ctm_vehh"] + e["espera_semaforo_vehh"]
         s = r["summary"]
+        links = r["net"].links
         tot = sum(esp.values())
-        ale = sum(v for lid, v in esp.items() if r["net"].links[lid].aledana)
+        ale = sum(v for lid, v in esp.items() if links[lid].aledana)
         s["demora_ctm_vehh"] = s["demora_total_vehh"]
         s["espera_semaforo_vehh"] = tot
-        s["demora_total_con_espera_vehh"] = s["demora_total_vehh"] + tot
-        s["demora_aledanas_con_espera_vehh"] = s["demora_aledanas_vehh"] + ale
-        gen = max(s["generados"], 1)
-        s["demora_media_con_espera_min_veh"] = s["demora_total_con_espera_vehh"] * 60 / gen
+        s["demora_total_vehh"] += tot
+        s["demora_aledanas_vehh"] += ale
+        s["demora_principal_vehh"] += tot - ale
+        s["demora_total_con_espera_vehh"] = s["demora_total_vehh"]
+        s["demora_media_min_veh"] = s["demora_total_vehh"] * 60 / max(s["generados"], 1)
     return runs
 
 
 def elementos_periodo(r, a_h, b_h):
     """Como dia.elementos_periodo, con la espera semafórica de las franjas dentro de [a_h, b_h)."""
     from . import dia
-    base = copy.deepcopy(r)
-    for e in base["elementos"]:                     # dia lee demora acumulada del registro del CTM
-        e["demora_vehh"] = e.get("demora_ctm_vehh", e["demora_vehh"])
-    el, comp = dia.elementos_periodo(base, a_h, b_h)
+    ctm = getattr(dia, "_elementos_periodo_ctm", dia.elementos_periodo)
+    el, comp = ctm(r, a_h, b_h)                     # demora del CTM desde su registro acumulado
     net = r["net"]
     h0 = net.reg_t
     esp = espera_por_acceso(r)
@@ -137,3 +138,15 @@ def elementos_periodo(r, a_h, b_h):
         e["espera_semaforo_vehh"] = extra
         e["demora_vehh"] += extra
     return el, comp
+
+
+def resumen(cfg, spec, runs):
+    """Como dia.resumen, con la espera semafórica en cada periodo (demora y prueba de no traslado)."""
+    from . import dia
+    orig = dia.elementos_periodo
+    dia._elementos_periodo_ctm = orig
+    dia.elementos_periodo = elementos_periodo
+    try:
+        return dia.resumen(cfg, spec, runs)
+    finally:
+        dia.elementos_periodo = orig
