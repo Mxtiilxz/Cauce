@@ -89,7 +89,7 @@ select { background: var(--surface-2); color: var(--text); border: 1px solid var
 .warn { font-size: 10.5px; color: var(--faint); margin-top: 12px; line-height: 1.4; }
 
 /* Barra superior sobre el mapa: qué se colorea y qué capas */
-.topbar { position: absolute; top: 12px; left: 412px; right: 12px; z-index: 9; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; pointer-events: none; }
+.topbar { position: absolute; top: 12px; left: 0; right: 0; z-index: 9; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; pointer-events: none; }
 .seg { display: inline-flex; background: rgba(17,22,29,.94); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; pointer-events: auto; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 .seg button { background: transparent; color: var(--muted); border: 0; border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .seg button:hover:not(:disabled) { color: var(--text); }
@@ -186,3 +186,32 @@ select { background: var(--surface-2); color: var(--text); border: 1px solid var
 .ficha ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.4; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .presets button { padding: 4px 8px; border-radius: 6px; border: 1px solid #38424f; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+
+/* Panel plegable: el menú de modo vive arriba a la izquierda, en la cabecera del panel */
+.plegar { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+.plegar:hover { color: var(--text); background: var(--surface-3); }
+.panel .seg.mode { display: flex; width: 100%; margin: 0 0 12px; box-shadow: none; background: var(--surface-2); }
+.panel .seg.mode button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 6px; }
+.seg .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.seg .dot.sim { background: var(--sim); } .seg .dot.real { background: var(--real); }
+.panel.min { bottom: auto; overflow: visible; width: 330px; padding-bottom: 12px; }
+.panel.min .seg.mode { margin-bottom: 8px; }
+.min-resumen { font-size: 12px; color: var(--muted); cursor: pointer; padding: 2px 2px 0; }
+.min-resumen b { color: var(--text); font-weight: 600; }
+.app.panel-min .timebar { left: 12px; }
+/* Secciones plegables */
+.sec h2 { margin: 16px 0 8px; }
+.sec-t { all: unset; cursor: pointer; display: flex; gap: 8px; align-items: baseline; width: 100%; }
+.sec-t:focus-visible { outline: 1px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.sec-t:hover { color: var(--text); }
+.chev { display: inline-block; font-size: 9px; transition: transform .15s; color: var(--faint); }
+.sec.on .chev { transform: rotate(90deg); }
+/* Leyenda plegable */
+.legend-box summary { cursor: pointer; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); list-style: none; }
+.legend-box summary::-webkit-details-marker { display: none; }
+.legend-box summary::before { content: '▸ '; font-size: 9px; }
+.legend-box[open] summary { margin-bottom: 6px; }
+.legend-box[open] summary::before { content: '▾ '; }
+.lg-row i.nosim { background: rgb(120,132,148); height: 3px; vertical-align: 3px; }
+@media (max-width: 1180px) { .topbar { left: 412px; right: 12px; } .app.panel-min .topbar { left: 12px; } }
+@media (max-width: 900px) { .panel.min { height: auto; width: auto; } .app.panel-min .timebar { bottom: 170px; } }

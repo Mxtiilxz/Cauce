@@ -1,0 +1,60 @@
+// Asigna cada tramo OSM real (lazos, retornos, ramales, salidas) a un enlace del gemelo, para que la simulación
+// y el Δ dibujen la misma geometría detallada que el dato real.
+// 1) mapeo explícito de Oscar (evidence/scripts/calibrar_ctm.py, exportado en evidencia.enlaces);
+// 2) si no hay mapeo: enlace más cercano con sentido compatible (voto por puntos muestreados del tramo).
+// Tramos a más de MAX_M del gemelo quedan sin asignar (se dibujan en gris tenue: fuera del modelo).
+const MAX_M = 120;
+// familia de vía por nombre: evita asignar un tramo de Vespucio a un enlace de Ruta 5 solo por cercanía
+function familia(n = '') {
+  n = n.toLowerCase();
+  if (n.includes('kennedy')) return 'kennedy';
+  if (n.includes('manquehue')) return 'manquehue';
+  if (n.includes('ruta 5') || n.includes('central')) return 'ruta5';
+  if (n.includes('vespucio') || n.includes('caletera')) return 'vespucio';
+  return null;
+}
+
+function segInfo(p, a, b, mx) {
+  const ax = (a[0] - p[0]) * mx, ay = (a[1] - p[1]) * 111320, bx = (b[0] - p[0]) * mx, by = (b[1] - p[1]) * 111320;
+  const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2));
+  return { d: Math.hypot(ax + t * dx, ay + t * dy), ux: dx / Math.sqrt(L2), uy: dy / Math.sqrt(L2) };
+}
+
+export function asignarTramos(ev, enlaces) {
+  const out = {};
+  if (!ev || !enlaces?.length) return out;
+  for (const [lid, v] of Object.entries(ev.enlaces || {})) for (const s of v.tramos) out[s] = { lid, metodo: 'mapeo' };
+  const lat = enlaces[0].path[0][1], mx = 111320 * Math.cos((lat * Math.PI) / 180);
+  for (const t of ev.tramos) {
+    if (out[t.id] || t.path.length < 2) continue;
+    const votos = {}, dist = {}, ft = familia(t.nombre);
+    // jerarquía: autopista solo hereda de enlaces expresos (>= 70 km/h); calle de superficie solo de enlaces urbanos o ramales
+    const jer = t.tipo.endsWith('link') ? null : t.tipo.startsWith('motorway') ? 'expresa' : 'urbana';
+    const n = t.path.length - 1, paso = Math.max(1, Math.floor(n / 8));
+    for (let i = 0; i < n; i += paso) {
+      const a = t.path[i], b = t.path[i + 1];
+      const p = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const tx = (b[0] - a[0]) * mx, ty = (b[1] - a[1]) * 111320, tl = Math.hypot(tx, ty) || 1;
+      let best = null;
+      for (const e of enlaces) {
+        for (let j = 0; j < e.path.length - 1; j++) {
+          const s = segInfo(p, e.path[j], e.path[j + 1], mx);
+          const dot = (s.ux * tx + s.uy * ty) / tl;
+          const fe = familia(e.nombre);
+          // sentido contrario (calzada opuesta) o vía distinta: penaliza
+          const score = s.d + (dot < -0.3 ? 200 : 0) + (ft && fe && ft !== fe ? 150 : 0)
+            + (jer && (jer === 'expresa') !== (e.vel_kmh >= 70) ? 150 : 0);
+          if (!best || score < best.score) best = { score, d: s.d, lid: e.id };
+        }
+      }
+      if (best && best.score <= MAX_M) {
+        votos[best.lid] = (votos[best.lid] || 0) + 1;
+        dist[best.lid] = Math.min(dist[best.lid] ?? Infinity, best.d);
+      }
+    }
+    const lid = Object.keys(votos).sort((x, y) => votos[y] - votos[x] || dist[x] - dist[y])[0];
+    if (lid) out[t.id] = { lid, metodo: 'cercania', d: Math.round(dist[lid]) };
+  }
+  return out;
+}
