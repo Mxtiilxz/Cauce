@@ -30,7 +30,8 @@
 
 ## Pendiente de completar (sin fuente, quedan como n/d)
 - Valor social del tiempo (Precios Sociales SNI/MDSF vigentes): no pude descargar el documento oficial desde este entorno. Con ese valor el reporte calcula el beneficio social anual en CLP.
-- CAPEX y OPEX de cada medida, y plazos.
+- CAPEX y OPEX de cada medida, y plazos. Con estimación (M6): CAPEX de la salida a 2 pistas (1.173 UF; rango 47–1.484) y de la bahía escolar (562 UF). Siguen n/d: los OPEX, los plazos y el CAPEX de metering y semáforos.
+- [SUPUESTO] Costos M6 (`docs/investigacion/benjamin/costos_m6.md`): precios unitarios del SERVIU Valparaíso 2025 (Res. Ex. 3803), usados como proxy de Santiago porque no hay un listado abierto del SERVIU Metropolitano. Cantidades sin diseño: 2ª pista de 3,5 m × 100 m más transición (400 m2), y bahía de 60 × 2,5 m más transiciones (190 m2). No incluyen servicios, expropiación ni ingeniería.
 - Tarifas de Costanera Norte en el eje Kennedy.
 
 ## Limitaciones del modelo
