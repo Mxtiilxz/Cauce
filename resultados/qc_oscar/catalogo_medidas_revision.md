@@ -24,3 +24,25 @@ Revisado contra `configs/catalogo_medidas.yaml` de main (PR #26, idéntico a `ma
 
 ## Lo que sigue n/d
 OPEX de todas las medidas, plazo de la bahía y del ensanche, CAPEX del metering y costo del convenio con colegios. No se encontraron fuentes nuevas.
+
+## Validación 6 dic (C3/E1, Oscar): fuente y link por cifra, permiso e incentivo
+
+Links verificados el 6 dic 2026 (HTTP 200): La Tercera, Guía MTT (PDF), DS 900 art. 19 (iura.cl), SERVIU Valparaíso Res. Ex. 3803 (PDF), CPI tarifas de saturación. Cada clave de `fuentes:` ahora trae la cita y el link; las fuentes internas (`c2`, `costos_permisos`) dicen que no son fuente externa.
+
+| Medida | Campo | Antes | Ahora | Por qué |
+|---|---|---|---|---|
+| semaforo_adaptativo | capex_uf | 10–40 UF/controlador (La Tercera) | null [SUPUESTO] | Releído el artículo: los 10–40 UF son la "reconfiguración de cada aparato" (reprogramar un controlador), no un control adaptativo con detectores. Controlador nuevo: ~CLP 5 MM por unidad (misma nota), queda en comentario |
+| reprogramacion_semaforica | capex_uf | null | 10–40 UF/controlador, La Tercera | Es exactamente el servicio que cita el artículo |
+| semaforo_adaptativo, reprogramacion_semaforica | plazo_meses | 1–3 (costos_permisos) / null | 5–14, Guía MTT | Guía MTT: evaluación 1–2 + estudio técnico 2–6 + revisión UOCT 2–6 meses. La Tercera: "plazos de varios meses" para reconfigurar |
+| ramp_metering | plazo_meses | 6–12 (costos_permisos) | null [SUPUESTO] | El estudio dice "sin fuente chilena encontrada" |
+| incentivo_tarifario | capex_uf | 0 (costos_permisos) | null [SUPUESTO] | El estudio no dice 0: hay compensación (VPN = 0) y costos de cobro no cuantificados |
+| incentivo_tarifario | escenario | sin marca | [SUPUESTO] en comentario | Sin elasticidad medida |
+| escalonamiento_escolar | capex/opex 0 | fuente c2 | [SUPUESTO] en comentario | c2 es resultado del gemelo, no fuente de costo |
+| bahia_escolar | 3 permisos, 1 incentivo | 1 marcado | 3 permisos y el incentivo con [SUPUESTO] | DOM/Tránsito y SERVIU: el estudio dice "sin fuente abierta"; convenio con colegio: idea del equipo |
+| escalonamiento_escolar | permiso e incentivo | sin marca | [SUPUESTO] | Sin fuente |
+| ensanche_salida | permiso SERVIU/DOM | sin marca | [SUPUESTO] | Sin fuente abierta |
+| incentivo_tarifario | 2 incentivos | sin link | comentario con `ds900_art19` y `cpi_saturacion` | Tienen fuente; ahora con link |
+
+Con fuente y link y sin cambios: bahía 562 UF y ensanche 1.173 UF (47–1.484) del SERVIU 2025 (M6); permisos UOCT y Dirección de Tránsito (Guía MTT); permisos MOP-DGC (DS 900 art. 19); nota de concesión (DS 900 art. 19).
+
+Efecto en la ficha de Explorar: la reprogramación, que es la medida que Explorar recomienda en los 5 círculos, ahora muestra 10–40 UF por controlador en vez de n/d; el adaptativo pasa a n/d. Los precalculados (`visor/public/data/explorar/`) tienen la ficha vieja: regenerarlos con `python scripts/precalcular_explorar.py` (Matii, con `MAPBOX_TOKEN`; ver `resultados/qc_oscar/explorar.md`).
