@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidencia de congestión</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --s1:#257de0; --s2:#f47230;
+  --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d; --nodata:#b5b5b5;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+    --s1:#338ced; --s2:#e76624; --nodata:#555555;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --s1:#338ced; --s2:#e76624; --nodata:#555555;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 20px 8px;max-width:1500px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px;font-weight:650}
+.sub{color:var(--ink2);margin:0;max-width:900px}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tab{border:1px solid var(--axis);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+main{max-width:1500px;margin:0 auto;padding:8px 20px 30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:14px}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px;border:1px solid var(--grid)}
+#mapwrap{position:relative;padding:0;overflow:hidden;min-height:520px}
+#map{position:absolute;inset:0}
+.maptools{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.btn{border:1px solid var(--axis);background:var(--surface);color:var(--ink);padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.legend{position:absolute;bottom:10px;left:10px;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:12px;z-index:2}
+.legend div{display:flex;align-items:center;gap:6px;margin:2px 0}
+.sw{width:22px;height:5px;border-radius:3px;display:inline-block}
+.timebar{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.clock{font-variant-numeric:tabular-nums;min-width:190px}
+.clock b{font-size:22px;display:block}
+.clock span{color:var(--ink2)}
+.days{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.days button{font-size:12px;padding:3px 8px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{border:1px solid var(--grid);border-radius:8px;padding:10px}
+.kpi .v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--ink2);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--ink2);font-weight:500;border-bottom:1px solid var(--grid);padding:5px 4px}
+td{padding:6px 4px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+td:nth-child(n+2){white-space:nowrap}
+.mapmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink2);padding:20px;text-align:center}
+tr.mv{cursor:pointer}
+tr.mv[aria-selected="true"] td{background:color-mix(in srgb,var(--s1) 12%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:999px;font-size:12px;border:1px solid var(--grid)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+h2{font-size:15px;margin:0 0 2px}
+.note{color:var(--ink2);font-size:12px;margin:0 0 8px}
+.charts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+svg text{fill:var(--ink2);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:10;display:none;max-width:300px}
+#tip b{font-size:14px}
+.key{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+.src{grid-column:1/-1;color:var(--ink2);font-size:12px}
+.src h3{color:var(--ink);font-size:13px;margin:10px 0 4px}
+.src ul{margin:0;padding-left:18px}
+canvas{width:100%;display:block;border-radius:4px}
+.stlabels{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--ink2);font-size:11px;margin-top:3px}
+.maplibregl-ctrl-attrib{font-size:10px}
+@media (max-width:900px){
+  main{grid-template-columns:1fr;padding:8px 16px 24px}
+  header{padding:14px 16px 6px}
+  .charts{grid-template-columns:1fr}
+  .timebar{grid-template-columns:1fr}
+  #mapwrap{min-height:420px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Evidencia de congestión en dos nudos viales de Santiago</h1>
+  <p class="sub">Velocidades típicas medidas con GPS de vehículos reales (perfil histórico por día de la semana) en una semana escolar, lunes 5 a domingo 11 de octubre de 2026, en franjas de 15 minutos. No es una simulación.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<main>
+  <section class="card" id="mapwrap">
+    <div id="map" role="img" aria-label="Mapa de tramos coloreados por velocidad respecto del flujo libre"></div>
+    <div class="maptools">
+      <button class="btn" id="srcMb" aria-pressed="true">Fuente: Mapbox</button>
+      <button class="btn" id="srcTt" aria-pressed="false">Fuente: TomTom</button>
+      <button class="btn" id="tilt" aria-pressed="false">Vista 3D</button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <aside class="card">
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kCong">–</div><div class="l">de los km del nudo bajo 40% de su velocidad libre</div></div>
+      <div class="kpi"><div class="v" id="kWorst">–</div><div class="l" id="kWorstL">peor movimiento ahora</div></div>
+    </div>
+    <h2>Movimientos del nudo</h2>
+    <p class="note">Tiempo para cruzar el nudo a esta hora vs. a flujo libre. Clic en una fila para ver su semana.</p>
+    <table><thead><tr><th>Movimiento</th><th>Ahora</th><th>Libre</th><th>Estado</th></tr></thead><tbody id="mvtable"></tbody></table>
+  </aside>
+  <section class="card timebar">
+    <div class="clock"><b id="clockT">–</b><span id="clockD">–</span></div>
+    <div>
+      <div class="days" id="days"></div>
+      <input type="range" id="slider" min="0" max="671" value="32" aria-label="Hora de la semana">
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn" id="play" aria-pressed="false">▶ Reproducir</button>
+    </div>
+  </section>
+  <div class="charts">
+    <section class="card">
+      <h2 id="lcTitle">Índice de tiempo de viaje</h2>
+      <p class="note">Tiempo real ÷ tiempo a flujo libre. 1,0 = sin congestión; 2,0 = el viaje toma el doble. <span class="key" style="background:var(--s1)"></span>Mapbox <span class="key" style="background:var(--s2);margin-left:8px"></span>TomTom (mismos tramos cubiertos)</p>
+      <svg id="lc" width="100%" height="230" role="img" aria-label="Índice de tiempo de viaje durante la semana"></svg>
+    </section>
+    <section class="card">
+      <h2 id="stTitle">Diagrama espacio-tiempo</h2>
+      <p class="note">Cada fila es un tramo del recorrido (arriba = entrada al nudo, abajo = salida); cada columna, 15 minutos. El rojo que nace en un ramal y se extiende hacia arriba es una cola que retrocede.</p>
+      <canvas id="st" height="220" aria-label="Diagrama espacio-tiempo del movimiento"></canvas>
+      <div class="stlabels" id="stlabels"></div>
+    </section>
+  </div>
+  <section class="card src" id="sources"></section>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const CASES = /*__DATA__*/null;
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const DAYS_L=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const CLS=[{min:0.8,k:'--good',l:'Fluido (≥80% vel. libre)'},{min:0.6,k:'--warn',l:'Moderado (60–80%)'},{min:0.4,k:'--serious',l:'Lento (40–60%)'},{min:-1,k:'--crit',l:'Congestionado (<40%)'}];
+function cls(r){if(r==null)return null;r=r/100;return CLS.find(c=>r>=c.min)}
+function colorOf(r){const c=cls(r);return c?css(c.k):css('--nodata')}
+function stateLabel(r){const c=cls(r);return c?c.l.split(' (')[0]:'Sin dato'}
+
+let state={case:Object.keys(CASES)[0],i:32,src:'mb',mv:null,playing:null};
+const D=()=>CASES[state.case];
+const tip=document.getElementById('tip');
+function showTip(x,y,nodes){tip.replaceChildren(...nodes);tip.style.display='block';
+  const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(x+14,innerWidth-w-8)+'px';tip.style.top=Math.max(8,y-h-10)+'px'}
+function hideTip(){tip.style.display='none'}
+function el(t,txt,st){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(st)e.style.cssText=st;return e}
+
+// ---------- tabs ----------
+const tabs=document.getElementById('tabs');
+for(const k of Object.keys(CASES)){const b=el('button',CASES[k].title);b.className='tab';b.setAttribute('role','tab');
+  b.onclick=()=>{state.case=k;state.mv=null;loadCase()};b.dataset.k=k;tabs.append(b)}
+// ---------- days ----------
+const daysEl=document.getElementById('days');
+DAYS.forEach((d,k)=>{const b=el('button',d);b.className='btn';b.onclick=()=>setI(k*96+Math.floor(state.i%96));daysEl.append(b)});
+// ---------- legend ----------
+const lg=document.getElementById('legend');
+function drawLegend(){lg.replaceChildren(...CLS.map(c=>{const d=el('div');const s=el('span');s.className='sw';s.style.background=css(c.k);d.append(s,el('span',c.l));return d}),
+  (()=>{const d=el('div');const s=el('span');s.className='sw';s.style.background=css('--nodata');d.append(s,el('span','Sin dato en esta fuente'));return d})())}
+
+// ---------- map ----------
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const map=new maplibregl.Map({container:'map',center:[-70.70,-33.366],zoom:14.4,attributionControl:{compact:true},
+  style:{version:8,sources:{base:{type:'raster',tileSize:256,
+    tiles:['a','b','c'].map(s=>`https://${s}.basemaps.cartocdn.com/${dark()?'dark_all':'light_all'}/{z}/{x}/{y}@2x.png`),
+    attribution:'© OpenStreetMap contributors © CARTO'}},layers:[{id:'base',type:'raster',source:'base'}]}});
+map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');
+let mapReady=false;
+map.on('error',e=>console.warn(e&&e.error));
+if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const m=el('div','Este navegador no tiene WebGL: el mapa no puede dibujarse. La tabla, los gráficos y el diagrama siguen funcionando.');m.className='mapmsg';document.getElementById('mapwrap').append(m)}
+map.on('load',()=>{
+  map.addSource('segs',{type:'geojson',data:{type:'FeatureCollection',features:[]},promoteId:'id'});
+  map.addLayer({id:'casing',type:'line',source:'segs',layout:{'line-cap':'round','line-join':'round'},
+    paint:{'line-color':css('--surface'),'line-width':['match',['get','highway'],'motorway',9,7],'line-offset':['match',['get','highway'],'motorway',4,3]}});
+  map.addLayer({id:'segs',type:'line',source:'segs',layout:{'line-cap':'round','line-join':'round'},
+    paint:{'line-color':['coalesce',['feature-state','c'],css('--nodata')],
+      'line-width':['case',['boolean',['feature-state','sel'],false],8,['match',['get','highway'],'motorway',6,4.5]],
+      'line-offset':['match',['get','highway'],'motorway',4,3]}});
+  mapReady=true;loadCase();
+});
+map.on('mousemove','segs',e=>{map.getCanvas().style.cursor='pointer';const p=e.features[0].properties;const s=srcData()[p.id];
+  const r=s?s.r[state.i]:null,kmh=s?s.kmh[state.i]:null;
+  const t=el('div');t.append(el('b',kmh!=null?`${Math.round(kmh)} km/h`:'Sin dato'),el('div',`${p.name||p.highway}${p.destination?' → '+p.destination:''}`),
+    el('div',s?`Flujo libre ${Math.round(s.ff)} km/h · ${r!=null?r:'–'}% de la velocidad libre`:'Esta fuente no cubre este tramo','color:var(--ink2)'),
+    el('div',`${stateLabel(r)} · ${Math.round(p.length_m)} m${p.lanes?' · '+p.lanes+' pista(s)':''}`,'color:var(--ink2)'));
+  showTip(e.originalEvent.clientX,e.originalEvent.clientY,[t])});
+map.on('mouseleave','segs',()=>{map.getCanvas().style.cursor='';hideTip()});
+document.getElementById('tilt').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);
+  map.easeTo({pitch:on?60:0,bearing:on?-25:0,duration:900})};
+function srcData(){return state.src==='mb'?D().mb:D().tt}
+for(const [id,src] of [['srcMb','mb'],['srcTt','tt']])document.getElementById(id).onclick=()=>{state.src=src;
+  document.getElementById('srcMb').setAttribute('aria-pressed',src==='mb');document.getElementById('srcTt').setAttribute('aria-pressed',src==='tt');render()};
+
+function loadCase(){
+  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===state.case));
+  const d=D();
+  if(mapReady){map.getSource('segs').setData({type:'FeatureCollection',features:d.features});
+    map.jumpTo({center:[d.center[1],d.center[0]],zoom:d.zoom||14.6});}
+  if(!state.mv)state.mv=d.defaultMv||Object.keys(d.movements)[0];
+  buildTable();render();drawSources();
+}
+// ---------- time ----------
+const slider=document.getElementById('slider');
+slider.oninput=()=>setI(+slider.value);
+function setI(i){state.i=Math.max(0,Math.min(D().slots.length-1,i));render()}
+document.getElementById('play').onclick=e=>{if(state.playing){clearInterval(state.playing);state.playing=null;e.target.textContent='▶ Reproducir';e.target.setAttribute('aria-pressed','false');return}
+  e.target.textContent='❚❚ Pausa';e.target.setAttribute('aria-pressed','true');state.playing=setInterval(()=>setI((state.i+1)%D().slots.length),180)};
+
+function mvTT(m,i,src){const s=src==='tt'?m.tt:m.mb;if(!s)return null;const t=s.tt[i],f=s.ff[i];return t&&f?{t,f,x:t/f}:null}
+function buildTable(){const tb=document.getElementById('mvtable');tb.replaceChildren();
+  for(const [k,m] of Object.entries(D().movements)){const tr=el('tr');tr.className='mv';tr.dataset.k=k;tr.tabIndex=0;
+    tr.onclick=tr.onkeydown=ev=>{if(ev.type==='keydown'&&ev.key!=='Enter')return;state.mv=k;render()};
+    tr.append(el('td',m.label),el('td'),el('td'),el('td'));tb.append(tr)}}
+function chip(x){const c=x==null?null:(x>=2.5?CLS[3]:x>=1.67?CLS[2]:x>=1.25?CLS[1]:CLS[0]);const s=el('span');s.className='chip';const i=el('i');
+  i.style.background=c?css(c.k):css('--nodata');s.append(i,el('span',x==null?'Sin dato':`×${x.toFixed(2)}`));return s}
+
+function render(){
+  const d=D(),i=state.i;slider.max=d.slots.length-1;slider.value=i;
+  const t=new Date(d.slots[i]+':00');const dow=(t.getDay()+6)%7;
+  document.getElementById('clockT').textContent=d.slots[i].slice(11,16);
+  document.getElementById('clockD').textContent=`${DAYS_L[dow]} · semana tipo escolar`;
+  [...daysEl.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===dow));
+  // map colours
+  const sd=srcData();let km=0,kmc=0;
+  for(const f of d.features){const id=f.properties.id,s=sd[id];const r=s?s.r[i]:null;
+    if(mapReady)map.setFeatureState({source:'segs',id},{c:r==null?null:colorOf(r),sel:d.movements[state.mv].segments.includes(id)});
+    if(r!=null){km+=f.properties.length_m;if(r<40)kmc+=f.properties.length_m}}
+  document.getElementById('kCong').textContent=km?`${Math.round(100*kmc/km)}%`:'–';
+  // table
+  let worst=null;
+  for(const tr of document.getElementById('mvtable').children){const m=d.movements[tr.dataset.k];const v=mvTT(m,i,'mb');
+    tr.setAttribute('aria-selected',tr.dataset.k===state.mv);
+    tr.children[1].textContent=v?`${(v.t/60).toFixed(1)} min`:'–';tr.children[2].textContent=v?`${(v.f/60).toFixed(1)} min`:'–';
+    tr.children[3].replaceChildren(chip(v?v.x:null));if(v&&(!worst||v.x>worst.x))worst={...v,label:m.label}}
+  document.getElementById('kWorst').textContent=worst?`×${worst.x.toFixed(1)}`:'–';
+  document.getElementById('kWorstL').textContent=worst?`peor movimiento ahora: ${worst.label} (${(worst.t/60).toFixed(1)} vs ${(worst.f/60).toFixed(1)} min)`:'peor movimiento ahora';
+  drawLine();drawST();
+}
+
+// ---------- line chart (TTI over the week) ----------
+const lc=document.getElementById('lc');
+function drawLine(){
+  const d=D(),m=d.movements[state.mv],N=d.slots.length;
+  document.getElementById('lcTitle').textContent=`Índice de tiempo de viaje · ${m.label}`;
+  const W=lc.clientWidth||600,H=230,ml=34,mr=10,mt=10,mb=24,pw=W-ml-mr,ph=H-mt-mb;
+  const s1=[],s2=[];for(let i=0;i<N;i++){const a=mvTT(m,i,'mb'),b=mvTT(m,i,'tt');s1.push(a?a.x:null);s2.push(b&&m.ttShared!==false?b.x:null)}
+  const ymax=Math.max(2,Math.ceil(Math.max(...s1.filter(x=>x),...s2.filter(x=>x))*2)/2);
+  const X=i=>ml+pw*i/(N-1),Y=v=>mt+ph*(1-(v-1)/(ymax-1));
+  const ns='http://www.w3.org/2000/svg';const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  lc.replaceChildren();lc.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(let v=1;v<=ymax+1e-9;v+=0.5){lc.append(mk('line',{x1:ml,x2:W-mr,y1:Y(v),y2:Y(v),stroke:v===1?css('--axis'):css('--grid'),'stroke-width':1}));
+    const tx=mk('text',{x:ml-6,y:Y(v)+4,'text-anchor':'end'});tx.textContent=v.toFixed(1).replace('.',',');lc.append(tx)}
+  for(let k=0;k<7;k++){const x=X(k*96);lc.append(mk('line',{x1:x,x2:x,y1:mt,y2:H-mb,stroke:css('--grid')}));
+    const tx=mk('text',{x:X(k*96+48),y:H-6,'text-anchor':'middle'});tx.textContent=DAYS[k];lc.append(tx)}
+  const path=s=>{let p='',pen=false;s.forEach((v,i)=>{if(v==null){pen=false;return}p+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(Math.min(v,ymax)).toFixed(1);pen=true});return p};
+  lc.append(mk('path',{d:path(s2),fill:'none',stroke:css('--s2'),'stroke-width':1.5,'stroke-linejoin':'round'}));
+  lc.append(mk('path',{d:path(s1),fill:'none',stroke:css('--s1'),'stroke-width':2,'stroke-linejoin':'round'}));
+  const cx=X(state.i);lc.append(mk('line',{x1:cx,x2:cx,y1:mt,y2:H-mb,stroke:css('--ink'),'stroke-width':1}));
+  const hover=mk('line',{x1:0,x2:0,y1:mt,y2:H-mb,stroke:css('--ink2'),'stroke-dasharray':'3 3',visibility:'hidden'});lc.append(hover);
+  const hit=mk('rect',{x:ml,y:mt,width:pw,height:ph,fill:'transparent',style:'cursor:crosshair'});lc.append(hit);
+  const idxAt=ev=>{const r=lc.getBoundingClientRect();return Math.round((ev.clientX-r.left-ml*r.width/W)/(pw*r.width/W)*(N-1))};
+  hit.onpointermove=ev=>{const i=Math.max(0,Math.min(N-1,idxAt(ev)));hover.setAttribute('x1',X(i));hover.setAttribute('x2',X(i));hover.setAttribute('visibility','visible');
+    const a=mvTT(m,i,'mb'),b=mvTT(m,i,'tt');const t=new Date(d.slots[i]+':00');
+    const box=el('div');box.append(el('div',`${DAYS_L[(t.getDay()+6)%7]} ${d.slots[i].slice(11,16)}`,'color:var(--ink2)'));
+    const row=(c,v,txt)=>{const r=el('div');const k=el('span');k.className='key';k.style.background=css(c);r.append(k,el('b',v),el('span',' '+txt));return r};
+    box.append(row('--s1',a?`×${a.x.toFixed(2)}`:'–',a?`Mapbox · ${(a.t/60).toFixed(1)} min (libre ${(a.f/60).toFixed(1)})`:'Mapbox'));
+    box.append(row('--s2',b?`×${b.x.toFixed(2)}`:'–','TomTom · tramos cubiertos'));
+    box.append(el('div','Clic para mover el mapa a esta hora','color:var(--ink2);margin-top:3px'));
+    showTip(ev.clientX,ev.clientY,[box])};
+  hit.onpointerleave=()=>{hover.setAttribute('visibility','hidden');hideTip()};
+  hit.onclick=ev=>setI(idxAt(ev));
+}
+
+// ---------- space-time heatmap ----------
+const cv=document.getElementById('st');
+function drawST(){
+  const d=D(),m=d.movements[state.mv],N=d.slots.length,segs=m.segments,sd=srcData();
+  document.getElementById('stTitle').textContent=`Diagrama espacio-tiempo · ${m.label}`;
+  const W=cv.clientWidth||600,H=220,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const F=Object.fromEntries(d.features.map(f=>[f.properties.id,f.properties]));
+  const tot=segs.reduce((a,s)=>a+F[s].length_m,0);let y=0;
+  g.fillStyle=css('--surface');g.fillRect(0,0,W,H);
+  const rows=[];
+  for(const s of segs){const h=H*F[s].length_m/tot;const r=sd[s]?sd[s].r:null;
+    for(let i=0;i<N;i++){g.fillStyle=r&&r[i]!=null?colorOf(r[i]):css('--nodata');g.fillRect(W*i/N,y,W/N+0.6,Math.max(h-0.6,0.6))}
+    rows.push({s,y0:y,y1:y+h});y+=h}
+  g.strokeStyle=css('--surface');g.lineWidth=2;for(let k=1;k<7;k++){g.beginPath();g.moveTo(W*k*96/N,0);g.lineTo(W*k*96/N,H);g.stroke()}
+  g.strokeStyle=css('--ink');g.lineWidth=1.5;g.beginPath();g.moveTo(W*(state.i+0.5)/N,0);g.lineTo(W*(state.i+0.5)/N,H);g.stroke();
+  document.getElementById('stlabels').replaceChildren(...DAYS.map(x=>el('span',x)));
+  cv.onpointermove=ev=>{const r=cv.getBoundingClientRect();const i=Math.floor((ev.clientX-r.left)/r.width*N);const yy=(ev.clientY-r.top)/r.height*H;
+    const row=rows.find(o=>yy>=o.y0&&yy<o.y1);if(!row||i<0||i>=N)return hideTip();const p=F[row.s],v=sd[row.s];const t=new Date(d.slots[i]+':00');
+    const box=el('div');box.append(el('b',v&&v.kmh[i]!=null?`${Math.round(v.kmh[i])} km/h`:'Sin dato'),el('div',`${p.name||p.highway}${p.destination?' → '+p.destination:''}`),
+      el('div',`${DAYS_L[(t.getDay()+6)%7]} ${d.slots[i].slice(11,16)} · ${v&&v.r[i]!=null?v.r[i]+'% de vel. libre':''}`,'color:var(--ink2)'));showTip(ev.clientX,ev.clientY,[box])};
+  cv.onpointerleave=hideTip;cv.onclick=ev=>{const r=cv.getBoundingClientRect();setI(Math.floor((ev.clientX-r.left)/r.width*N))};
+}
+
+function drawSources(){const s=document.getElementById('sources');s.replaceChildren();const d=D();
+  const add=(h,items)=>{s.append(el('h3',h));const ul=el('ul');for(const it of items){const li=el('li');if(Array.isArray(it)){li.append(el('span',it[0]));const a=el('a',it[1]);a.href=it[1];a.target='_blank';a.rel='noopener';li.append(a)}else li.textContent=it;ul.append(li)}s.append(ul)};
+  add('Hallazgos de este caso',d.findings||[]);
+  add('Fuentes y método',d.methods||[]);
+  add('Respaldo oficial',d.official||[]);
+  add('Limitaciones',d.limits||[]);
+}
+addEventListener('resize',()=>{drawLine();drawST()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawLegend();render()});
+drawLegend();loadCase();
+</script>
+</body>
+</html>

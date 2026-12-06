@@ -23,3 +23,9 @@ visor/public/data/fcd_*.json
 Thumbs.db
 .vscode/
 .idea/
+
+# evidence/ (Oscar): crudos sin comprimir, logs y caches; se versionan los .csv.gz
+evidence/raw/**/*.csv
+evidence/raw/**/*.log
+evidence/raw/osm/*_norm.json
+evidence/**/test_*.csv

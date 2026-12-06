@@ -1,0 +1,605 @@
+{
+ "case": "case1",
+ "slots": 672,
+ "first_slot": "2026-10-05T00:00",
+ "last_slot": "2026-10-11T23:45",
+ "movements": {
+  "S->N": {
+   "label": "Autopista Central (sur) → Ruta 5 Norte",
+   "length_m": 2407,
+   "freeflow_min": 1.49,
+   "peak": {
+    "slot": "2026-10-05T18:00",
+    "day": "Lunes",
+    "hour": "18:00",
+    "tt_min": 2.94,
+    "tti": 1.97,
+    "extra_min": 1.45
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 11.25,
+    "Martes": 11.5,
+    "Miércoles": 11.25,
+    "Jueves": 11.5,
+    "Viernes": 11.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.944,
+    "shared_length_m": 2407,
+    "peak_tti": 2.03,
+    "peak_tti_mapbox_same_segments": 1.95
+   }
+  },
+  "S->E": {
+   "label": "Autopista Central (sur) → Vespucio Norte (oriente)",
+   "length_m": 2195,
+   "freeflow_min": 1.59,
+   "peak": {
+    "slot": "2026-10-05T17:30",
+    "day": "Lunes",
+    "hour": "17:30",
+    "tt_min": 3.56,
+    "tti": 2.24,
+    "extra_min": 1.97
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 11.5,
+    "Martes": 11.25,
+    "Miércoles": 11.5,
+    "Jueves": 11.25,
+    "Viernes": 11.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 1.0,
+    "Martes": 1.0,
+    "Miércoles": 1.0,
+    "Jueves": 1.0,
+    "Viernes": 1.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.931,
+    "shared_length_m": 1018,
+    "peak_tti": 3.02,
+    "peak_tti_mapbox_same_segments": 2.91
+   }
+  },
+  "S->W": {
+   "label": "Autopista Central (sur) → Vespucio Norte (poniente)",
+   "length_m": 2773,
+   "freeflow_min": 2.57,
+   "peak": {
+    "slot": "2026-10-05T17:45",
+    "day": "Lunes",
+    "hour": "17:45",
+    "tt_min": 5.43,
+    "tti": 2.11,
+    "extra_min": 2.86
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 12.0,
+    "Martes": 12.0,
+    "Miércoles": 12.0,
+    "Jueves": 12.0,
+    "Viernes": 12.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.75,
+    "Martes": 0.75,
+    "Miércoles": 0.75,
+    "Jueves": 0.75,
+    "Viernes": 0.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.919,
+    "shared_length_m": 1347,
+    "peak_tti": 2.95,
+    "peak_tti_mapbox_same_segments": 2.7
+   }
+  },
+  "N->S": {
+   "label": "Ruta 5 Norte → Autopista Central (sur)",
+   "length_m": 2415,
+   "freeflow_min": 1.51,
+   "peak": {
+    "slot": "2026-10-09T17:45",
+    "day": "Viernes",
+    "hour": "17:45",
+    "tt_min": 5.51,
+    "tti": 3.65,
+    "extra_min": 4.0
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 12.5,
+    "Martes": 12.5,
+    "Miércoles": 12.5,
+    "Jueves": 12.5,
+    "Viernes": 12.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 10.25,
+    "Martes": 10.25,
+    "Miércoles": 10.25,
+    "Jueves": 10.25,
+    "Viernes": 10.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.915,
+    "shared_length_m": 2094,
+    "peak_tti": 3.56,
+    "peak_tti_mapbox_same_segments": 3.35
+   }
+  },
+  "N->E": {
+   "label": "Ruta 5 Norte → Vespucio Norte (oriente)",
+   "length_m": 2864,
+   "freeflow_min": 2.13,
+   "peak": {
+    "slot": "2026-10-09T08:00",
+    "day": "Viernes",
+    "hour": "08:00",
+    "tt_min": 6.5,
+    "tti": 3.05,
+    "extra_min": 4.37
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 12.75,
+    "Martes": 12.75,
+    "Miércoles": 12.75,
+    "Jueves": 12.75,
+    "Viernes": 12.75,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 11.5,
+    "Martes": 11.5,
+    "Miércoles": 11.5,
+    "Jueves": 11.5,
+    "Viernes": 11.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.916,
+    "shared_length_m": 2543,
+    "peak_tti": 3.33,
+    "peak_tti_mapbox_same_segments": 2.9
+   }
+  },
+  "N->W": {
+   "label": "Ruta 5 Norte → Vespucio Norte (poniente)",
+   "length_m": 2480,
+   "freeflow_min": 2.17,
+   "peak": {
+    "slot": "2026-10-08T17:30",
+    "day": "Jueves",
+    "hour": "17:30",
+    "tt_min": 5.37,
+    "tti": 2.47,
+    "extra_min": 3.2
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 12.25,
+    "Martes": 12.25,
+    "Miércoles": 12.25,
+    "Jueves": 12.25,
+    "Viernes": 12.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 7.0,
+    "Martes": 7.0,
+    "Miércoles": 7.0,
+    "Jueves": 7.0,
+    "Viernes": 7.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.882,
+    "shared_length_m": 2160,
+    "peak_tti": 3.93,
+    "peak_tti_mapbox_same_segments": 2.26
+   }
+  },
+  "E->S": {
+   "label": "Vespucio Norte (oriente) → Autopista Central (sur)",
+   "length_m": 2643,
+   "freeflow_min": 2.15,
+   "peak": {
+    "slot": "2026-10-05T17:30",
+    "day": "Lunes",
+    "hour": "17:30",
+    "tt_min": 5.3,
+    "tti": 2.47,
+    "extra_min": 3.15
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 12.25,
+    "Martes": 12.25,
+    "Miércoles": 12.25,
+    "Jueves": 12.25,
+    "Viernes": 12.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 3.25,
+    "Martes": 3.25,
+    "Miércoles": 3.5,
+    "Jueves": 3.5,
+    "Viernes": 3.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.745,
+    "shared_length_m": 774,
+    "peak_tti": 2.94,
+    "peak_tti_mapbox_same_segments": 2.63
+   }
+  },
+  "E->N": {
+   "label": "Vespucio Norte (oriente) → Ruta 5 Norte",
+   "length_m": 2320,
+   "freeflow_min": 1.81,
+   "peak": {
+    "slot": "2026-10-05T07:45",
+    "day": "Lunes",
+    "hour": "07:45",
+    "tt_min": 4.29,
+    "tti": 2.37,
+    "extra_min": 2.48
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 11.5,
+    "Martes": 11.5,
+    "Miércoles": 11.5,
+    "Jueves": 11.5,
+    "Viernes": 11.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 1.0,
+    "Martes": 1.0,
+    "Miércoles": 1.0,
+    "Jueves": 1.0,
+    "Viernes": 1.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.76,
+    "shared_length_m": 984,
+    "peak_tti": 2.95,
+    "peak_tti_mapbox_same_segments": 2.54
+   }
+  },
+  "E->W": {
+   "label": "Vespucio Norte (oriente) → Vespucio Norte (poniente)",
+   "length_m": 2479,
+   "freeflow_min": 1.6,
+   "peak": {
+    "slot": "2026-10-05T08:15",
+    "day": "Lunes",
+    "hour": "08:15",
+    "tt_min": 2.7,
+    "tti": 1.69,
+    "extra_min": 1.1
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 1.0,
+    "Martes": 1.0,
+    "Miércoles": 1.0,
+    "Jueves": 1.0,
+    "Viernes": 1.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 0.0,
+    "Martes": 0.0,
+    "Miércoles": 0.0,
+    "Jueves": 0.0,
+    "Viernes": 0.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.713,
+    "shared_length_m": 2479,
+    "peak_tti": 2.22,
+    "peak_tti_mapbox_same_segments": 1.67
+   }
+  },
+  "W->S": {
+   "label": "Vespucio Norte (poniente) → Autopista Central (sur)",
+   "length_m": 2092,
+   "freeflow_min": 1.49,
+   "peak": {
+    "slot": "2026-10-05T08:15",
+    "day": "Lunes",
+    "hour": "08:15",
+    "tt_min": 3.26,
+    "tti": 2.19,
+    "extra_min": 1.77
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 10.5,
+    "Martes": 10.25,
+    "Miércoles": 10.5,
+    "Jueves": 10.25,
+    "Viernes": 10.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 3.0,
+    "Martes": 3.0,
+    "Miércoles": 3.25,
+    "Jueves": 3.25,
+    "Viernes": 3.0,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.855,
+    "shared_length_m": 977,
+    "peak_tti": 4.03,
+    "peak_tti_mapbox_same_segments": 3.1
+   }
+  },
+  "W->N": {
+   "label": "Vespucio Norte (poniente) → Ruta 5 Norte",
+   "length_m": 2754,
+   "freeflow_min": 2.17,
+   "peak": {
+    "slot": "2026-10-06T08:00",
+    "day": "Martes",
+    "hour": "08:00",
+    "tt_min": 6.15,
+    "tti": 2.83,
+    "extra_min": 3.98
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 12.25,
+    "Martes": 12.25,
+    "Miércoles": 12.25,
+    "Jueves": 12.25,
+    "Viernes": 12.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 7.5,
+    "Martes": 7.25,
+    "Miércoles": 7.25,
+    "Jueves": 7.25,
+    "Viernes": 7.25,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.869,
+    "shared_length_m": 1232,
+    "peak_tti": 4.29,
+    "peak_tti_mapbox_same_segments": 2.97
+   }
+  },
+  "W->E": {
+   "label": "Vespucio Norte (poniente) → Vespucio Norte (oriente)",
+   "length_m": 2304,
+   "freeflow_min": 1.5,
+   "peak": {
+    "slot": "2026-10-06T08:00",
+    "day": "Martes",
+    "hour": "08:00",
+    "tt_min": 3.65,
+    "tti": 2.44,
+    "extra_min": 2.15
+   },
+   "hours_tti_ge_1_5": {
+    "Lunes": 9.5,
+    "Martes": 9.5,
+    "Miércoles": 9.5,
+    "Jueves": 9.5,
+    "Viernes": 9.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "hours_tti_ge_2_0": {
+    "Lunes": 3.5,
+    "Martes": 3.5,
+    "Miércoles": 3.5,
+    "Jueves": 3.5,
+    "Viernes": 3.5,
+    "Sábado": 0.0,
+    "Domingo": 0.0
+   },
+   "tomtom": {
+    "corr_tti_same_segments": 0.877,
+    "shared_length_m": 2304,
+    "peak_tti": 2.95,
+    "peak_tti_mapbox_same_segments": 2.42
+   }
+  }
+ },
+ "hot_segments": [
+  {
+   "segment": "c1-s013",
+   "name": "motorway_link",
+   "destination": "La Serena",
+   "highway": "motorway_link",
+   "weekday_hours_below_40pct": 11.25,
+   "ff_kmh": 50.9,
+   "min_kmh": 11.2,
+   "min_at": "2026-10-05T07:45"
+  },
+  {
+   "segment": "c1-s025",
+   "name": "Ruta 5 Norte",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 10.5,
+   "ff_kmh": 93.6,
+   "min_kmh": 20.8,
+   "min_at": "2026-10-09T17:45"
+  },
+  {
+   "segment": "c1-s026",
+   "name": "Ruta 5 Norte",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 10.3,
+   "ff_kmh": 80.7,
+   "min_kmh": 22.1,
+   "min_at": "2026-10-05T07:30"
+  },
+  {
+   "segment": "c1-s023",
+   "name": "Ruta 5 Norte",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 9.75,
+   "ff_kmh": 104.0,
+   "min_kmh": 19.0,
+   "min_at": "2026-10-05T17:45"
+  },
+  {
+   "segment": "c1-s024",
+   "name": "Ruta 5 Norte",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 9.75,
+   "ff_kmh": 104.1,
+   "min_kmh": 19.0,
+   "min_at": "2026-10-05T17:45"
+  },
+  {
+   "segment": "c1-s011",
+   "name": "motorway_link",
+   "destination": "Quilicura",
+   "highway": "motorway_link",
+   "weekday_hours_below_40pct": 9.35,
+   "ff_kmh": 44.1,
+   "min_kmh": 12.2,
+   "min_at": "2026-10-05T17:30"
+  },
+  {
+   "segment": "c1-s028",
+   "name": "motorway_link",
+   "destination": "Las Condes",
+   "highway": "motorway_link",
+   "weekday_hours_below_40pct": 7.55,
+   "ff_kmh": 51.0,
+   "min_kmh": 15.0,
+   "min_at": "2026-10-05T07:45"
+  },
+  {
+   "segment": "c1-s029",
+   "name": "motorway_link",
+   "destination": "Las Condes",
+   "highway": "motorway_link",
+   "weekday_hours_below_40pct": 7.55,
+   "ff_kmh": 52.9,
+   "min_kmh": 15.3,
+   "min_at": "2026-10-09T07:45"
+  },
+  {
+   "segment": "c1-s017",
+   "name": "Autopista Vespucio Norte",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 5.5,
+   "ff_kmh": 96.0,
+   "min_kmh": 28.0,
+   "min_at": "2026-10-05T08:00"
+  },
+  {
+   "segment": "c1-s018",
+   "name": "Autopista Vespucio Norte",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 4.2,
+   "ff_kmh": 90.9,
+   "min_kmh": 30.1,
+   "min_at": "2026-10-05T11:15"
+  },
+  {
+   "segment": "c1-s014",
+   "name": "Autopista Central",
+   "destination": "",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 4.0,
+   "ff_kmh": 94.0,
+   "min_kmh": 28.7,
+   "min_at": "2026-10-05T18:00"
+  },
+  {
+   "segment": "c1-s037",
+   "name": "Avenida Américo Vespucio",
+   "destination": "",
+   "highway": "primary",
+   "weekday_hours_below_40pct": 2.65,
+   "ff_kmh": 55.8,
+   "min_kmh": 18.8,
+   "min_at": "2026-10-05T17:30"
+  },
+  {
+   "segment": "c1-s039",
+   "name": "motorway_link",
+   "destination": "La Serena",
+   "highway": "motorway_link",
+   "weekday_hours_below_40pct": 2.45,
+   "ff_kmh": 51.0,
+   "min_kmh": 13.1,
+   "min_at": "2026-10-05T07:45"
+  },
+  {
+   "segment": "c1-s051",
+   "name": "Autopista Central",
+   "destination": "Al Sur",
+   "highway": "motorway",
+   "weekday_hours_below_40pct": 2.25,
+   "ff_kmh": 90.2,
+   "min_kmh": 25.4,
+   "min_at": "2026-10-05T17:30"
+  },
+  {
+   "segment": "c1-s052",
+   "name": "motorway_link",
+   "destination": "Las Condes;Quilicura",
+   "highway": "motorway_link",
+   "weekday_hours_below_40pct": 2.25,
+   "ff_kmh": 49.2,
+   "min_kmh": 15.6,
+   "min_at": "2026-10-05T07:30"
+  }
+ ],
+ "segment_corr_mapbox_tomtom_median": 0.886
+}
