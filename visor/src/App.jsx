@@ -192,11 +192,19 @@ export default function App() {
     }).catch(e => setErr(`No se pudo leer ${archivo} (${e})`));
   }, [nudoId, index, ventana]);
 
+  // micro SUMO: teselas por hora de la jornada completa si existen (detalle permanente); si no, la ventana corta
+  const teselas = data?.fcd_dia?.[esc];
+  const horaAbs = data ? Math.min(23, Math.max(0, Math.floor(data.hora_inicio + tSec / 3600))) : 0;
+  useEffect(() => { setFcd(null); }, [data, esc]);
   useEffect(() => {
-    setFcd(null);
     if (!data) return;
-    loadFcd(BASE, data.fcd?.[esc]).then(setFcd);
-  }, [data, esc]);
+    if (!teselas) { loadFcd(BASE, data.fcd?.[esc]).then(setFcd); return; }
+    const off = data.hora_inicio * 3600, hh = h => `${teselas}${String(h).padStart(2, '0')}.min.json`;
+    let vivo = true;
+    loadFcd(BASE, hh(horaAbs), off).then(d => vivo && d && setFcd(d));
+    if (horaAbs < 23) loadFcd(BASE, hh(horaAbs + 1), off); // precarga la hora siguiente
+    return () => { vivo = false; };
+  }, [data, esc, teselas, horaAbs]);
 
   useEffect(() => {
     if (!play || !data) return;
@@ -220,7 +228,7 @@ export default function App() {
     return i < 0 ? data.t_min.length - 1 : i;
   }, [data, tSec]);
   const setTi = useCallback(i => data && setTSec(data.t_min[i] * 60), [data]);
-  const fr = useMemo(() => fcdRange(fcd), [fcd]);
+  const fr = useMemo(() => (teselas && data ? [0, data.t_min[data.t_min.length - 1] * 60] : fcdRange(fcd)), [fcd, teselas, data]);
   const slot = data ? Math.min(95, Math.floor((data.hora_inicio * 60 + tSec / 60) / 15)) : 0;
 
   const onMove = useCallback(e => {
@@ -292,13 +300,17 @@ export default function App() {
     if (p) mapRef.current?.flyTo({ center: p, zoom: 16, duration: 900, offset: [200, 0] });
   }, [data]);
   const microOn = !!(microVis && fcd && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
+  const zonaRef = useRef(null);
   const microZona = useMemo(() => {
     if (!fcd?.length || !data) return null;
+    if (zonaRef.current?.k === `${data.id}|${esc}`) return zonaRef.current.z; // estable entre teselas horarias
     const c = vista(data), mo = 111320 * Math.cos((c[1] * Math.PI) / 180), ds = [];
     for (let i = 0; i < fcd.length; i += Math.max(1, Math.floor(fcd.length / 400))) for (const p of fcd[i].path) ds.push(Math.hypot((p[0] - c[0]) * mo, (p[1] - c[1]) * 111320));
     ds.sort((a, b) => a - b);
-    return { c, r: Math.min(700, ds[Math.floor(ds.length * 0.8)] || 300) };
-  }, [fcd, data]);
+    const z = { c, r: Math.min(700, ds[Math.floor(ds.length * 0.8)] || 300) };
+    if (fcd.length > 200) zonaRef.current = { k: `${data.id}|${esc}`, z };
+    return z;
+  }, [fcd, data, esc]);
 
   const cellColor = useCallback(d => {
     const k = S.dens[d.e.id][ti][d.c];
@@ -532,7 +544,7 @@ export default function App() {
   const focusMedida = m => m.pos[0] && mapRef.current?.flyTo({ center: m.pos[0], zoom: 16.8, pitch: 50, duration: 1000, offset: [200, 0] });
   const verMicro = () => {
     if (!fr) return;
-    setMicroVis(true); setTSec(fr[0]); setSpeed(10); setPlay(true);
+    setMicroVis(true); if (!teselas) setTSec(fr[0]); setSpeed(10); setPlay(true);
     mapRef.current?.flyTo({ center: microZona?.c || vista(data), zoom: 16.4, pitch: 58, bearing: (data.rot_deg || 0) - 25, offset: [200, 0] });
   };
   // gemelo vs real por enlace a la hora actual (escenario actual = lo que debería parecerse a lo medido)

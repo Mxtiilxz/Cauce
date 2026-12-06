@@ -98,6 +98,12 @@ def reduce_fcd(src, dst, dt_min=8.0, ang=12.0):
     with open(src, encoding="utf-8") as fh:
         d = json.load(fh)
     d = d.get("trips", d) if isinstance(d, dict) else d
+    out = reduce_trips(d, dt_min, ang)
+    with open(dst, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, separators=(",", ":"))
+
+
+def reduce_trips(d, dt_min=8.0, ang=12.0):
     out = []
     for v in d:
         P, T = v["path"], v["timestamps"]
@@ -115,8 +121,7 @@ def reduce_fcd(src, dst, dt_min=8.0, ang=12.0):
         tipo = v.get("tipo", "auto")
         out.append({"id": v["id"], "tipo": "auto" if tipo == "vehiculo" else tipo,
                     "path": [[round(x, 5), round(y, 5)] for x, y in kp], "timestamps": kt})
-    with open(dst, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, separators=(",", ":"))
+    return out
 
 
 def prepare_fcd(out_dir, key):
@@ -131,6 +136,38 @@ def prepare_fcd(out_dir, key):
             reduce_fcd(raw, raw[:-5] + ".min.json")
             os.remove(raw)
     return {f[len(pre):-9]: f for f in sorted(os.listdir(out_dir)) if f.startswith(pre) and f.endswith(".min.json")}
+
+
+def codificar_tesela(trips):
+    """Formato compacto de tesela horaria (~3x menos que la lista plana): coordenadas enteras en 1e-5 grados,
+    deltas respecto del punto anterior y del origen de la tesela, pasos de tiempo como texto base 36.
+    {"o": [lon0, lat0] (1e-5), "v": [[tipo, t0, [dx...], [dy...], "dts"]]}; tipo 0 auto, 1 peatón, 2 bus.
+    Lo decodifica visor/src/fcd.js."""
+    if not trips:
+        return {"o": [0, 0], "v": []}
+    q = lambda x: int(round(x * 1e5))
+    o = [q(trips[0]["path"][0][0]), q(trips[0]["path"][0][1])]
+    tipos = {"auto": 0, "peaton": 1, "bus": 2}
+    dig = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = []
+    for v in trips:
+        P, T = v["path"], v["timestamps"]
+        xs, ys, px, py = [], [], o[0], o[1]
+        for lon, lat in P:
+            x, y = q(lon), q(lat)
+            xs.append(x - px); ys.append(y - py); px, py = x, y
+        dts = "".join(dig[min(35, b - a)] for a, b in zip(T, T[1:]))
+        out.append([tipos.get(v.get("tipo"), 0), T[0], xs, ys, dts])
+    return {"o": o, "v": out}
+
+
+def teselas_dia(out_dir, key):
+    """{escenario: "fcd_dia/<nudo>/<esc>/"} para los escenarios con las 24 teselas horarias."""
+    base = os.path.join(out_dir, "fcd_dia", key)
+    if not os.path.isdir(base):
+        return {}
+    return {e: f"fcd_dia/{key}/{e}/" for e in sorted(os.listdir(base))
+            if all(os.path.exists(os.path.join(base, e, f"{h:02d}.min.json")) for h in range(24))}
 
 
 def _f(v):
@@ -284,6 +321,8 @@ def export(cfg_path, out_dir, geo_path=None, cfg=None, runs=None, sufijo="", des
                        **cfg.get("prueba_desplazamiento", {})},
         # trayectorias SUMO: {escenario: "fcd_<nudo>_<escenario>.min.json"} (reducidas para web)
         "fcd": {} if sufijo else prepare_fcd(out_dir, key),
+        # SUMO día completo en teselas por hora (sumo/correr.py --dia): micro en toda la jornada, ambas ventanas
+        "fcd_dia": teselas_dia(out_dir, key),
         "ventana": "dia" if sufijo else "am",
         **(extra or {}),
     }

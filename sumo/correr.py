@@ -16,7 +16,7 @@ Salidas en salidas/<caso>/:
 import argparse, gzip, json, subprocess, sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from comun import cargar_config, dir_salida, AQUI
+from comun import cargar_config, cargar_config_dia, dir_salida, nombre_caso, AQUI
 import yaml
 import semaforos
 
@@ -68,6 +68,59 @@ def fcd_a_trips(fcd, ventana, salida, paso=1, origenes=None):
     return len(out)
 
 
+def fcd_a_teselas(fcd, caso, esc, paso=2):
+    """Día completo: FCD -> una tesela por hora para la web, visor/public/data/fcd_dia/<caso>/<esc>/<HH>.min.json.
+    Lee en streaming y vacía cada hora (un vehículo que cruza la hora queda partido en dos teselas).
+    Tiempos en segundos desde las 00:00."""
+    sys.path.insert(0, str(AQUI.parent))
+    from gemelo.export_web import reduce_trips, codificar_tesela
+    area = (yaml.safe_load(open(AQUI / "sumo_area.yaml", encoding="utf-8")) or {}).get(caso, {})
+    dt_min = float(area.get("dt_teselas_s", 16))   # paso mínimo entre puntos para la web (giros se conservan)
+    dest = AQUI.parent / "visor" / "public" / "data" / "fcd_dia" / caso / esc
+    dest.mkdir(parents=True, exist_ok=True)
+    resumen = {}
+
+    def vaciar(h, trazas):
+        if area.get("movimientos_visor"):
+            import trebol
+            for vid, tr in trazas.items():
+                tr["id"] = vid
+            trebol.ajustar(list(trazas.values()), caso, area)
+        lista = [{"id": vid, "tipo": "peaton" if tr.get("tipo") == "person" else "vehiculo",
+                  "path": tr["path"], "timestamps": tr["timestamps"]} for vid, tr in trazas.items() if len(tr["path"]) >= 2]
+        red = reduce_trips(lista, dt_min)
+        json.dump(codificar_tesela(red), open(dest / f"{h:02d}.min.json", "w"), separators=(",", ":"))
+        resumen[f"{h:02d}"] = len(red)
+
+    hora, trazas = 0, defaultdict(lambda: {"path": [], "timestamps": [], "edges": []})
+    with gzip.open(fcd) as f:
+        for _, el in ET.iterparse(f):
+            if el.tag == "timestep":
+                t = float(el.get("time"))
+                h = int(t // 3600)
+                if h != hora:
+                    if h >= 24:
+                        el.clear()
+                        break
+                    vaciar(hora, trazas)
+                    hora, trazas = h, defaultdict(lambda: {"path": [], "timestamps": [], "edges": []})
+                if int(t) % paso == 0:
+                    for v in list(el.findall("vehicle")) + list(el.findall("person")):
+                        tr = trazas[v.get("id")]
+                        tr["tipo"] = v.tag
+                        tr["path"].append([round(float(v.get("x")), 6), round(float(v.get("y")), 6)])
+                        tr["timestamps"].append(int(t))
+                        ln = v.get("lane") or v.get("edge") or ""
+                        tr["edges"].append(":" if ln.startswith(":") else ln.rsplit("_", 1)[0].split(".")[0])
+                el.clear()
+    if trazas and hora < 24:
+        vaciar(hora, trazas)
+    for h in range(24):   # horas sin vehículos: tesela vacía, para que el visor no la pida en vano
+        if not (dest / f"{h:02d}.min.json").exists():
+            (dest / f"{h:02d}.min.json").write_text('{"o":[0,0],"v":[]}')
+    return resumen
+
+
 def kpis(out, esc, fin_punta_s, t_fin):
     ti = ET.parse(out / f"tripinfo_{esc}.xml").getroot()
     llegadas = [float(t.get("arrival")) for t in ti.iter("tripinfo")]
@@ -117,8 +170,9 @@ def main():
     ap.add_argument("--peso-mqn", type=float, help="peso propio de Manquehue norte (MQN_up, MQN_mid)")
     ap.add_argument("--verde-min", type=float, help="verde minimo (s) de los semaforos adaptativos")
     ap.add_argument("--red", help="archivo de red en salidas/<caso>/ (por defecto red_<esc> o red)")
+    ap.add_argument("--dia", action="store_true", help="día completo 24 h; FCD en teselas por hora para el visor")
     a = ap.parse_args()
-    cfg = cargar_config(a.config)
+    cfg = cargar_config_dia(a.config, a.escenario) if a.dia else cargar_config(a.config)
     out = dir_salida(a.config)
     dem = cfg["demanda"]
     h0 = dem["hora_inicio"]
@@ -131,7 +185,7 @@ def main():
         esc["peso_enlace"] = {"MQN_up": a.peso_mqn, "MQN_mid": a.peso_mqn}
     if a.verde_min is not None:
         esc["verde_min_s"] = a.verde_min
-    e = a.variante or a.escenario    # nombre de las salidas
+    e = a.variante or (f"dia_{a.escenario}" if a.dia else a.escenario)    # nombre de las salidas
     red = out / (a.red or f"red_{a.escenario}.net.xml")
     if not red.exists():
         red = out / "red.net.xml"
@@ -142,11 +196,11 @@ def main():
     if esc.get("ramp_metering"):
         print("AVISO: ramp metering no implementado en SUMO (en el CTM no restringe; ver resultados/robustez.md)")
     cmd = ["sumo-gui" if a.gui else "sumo", "-n", str(red),
-           "-r", str(out / f"demanda_{a.escenario}.rou.xml"),
+           "-r", str(out / f"demanda_{'dia_' if a.dia else ''}{a.escenario}.rou.xml"),
            "--begin", "0", "--end", str(t_fin), "--step-length", "0.5", "--seed", str(a.semilla),
            "--time-to-teleport", "300",           # SUPUESTO: teleporte tras 5 min bloqueado (evita gridlock artificial)
            "--fcd-output", str(out / f"fcd_{e}.xml.gz"), "--fcd-output.geo",
-           "--device.fcd.period", "1", "--device.fcd.probability", str(a.fcd_prob),
+           "--device.fcd.period", "2" if a.dia else "1", "--device.fcd.probability", str(a.fcd_prob),
            "--fcd-output.attributes", "x,y,speed,lane",
            "--tripinfo-output", str(out / f"tripinfo_{e}.xml"),
            "--summary-output", str(out / f"summary_{e}.xml"), "--summary-output.period", "60",
@@ -172,6 +226,11 @@ def main():
         print("Max-pressure:", len(mp.historial), "reprogramaciones")
     else:
         subprocess.run(cmd, check=True, cwd=out)
+    if a.dia:
+        print("Teselas FCD por hora:", fcd_a_teselas(out / f"fcd_{e}.xml.gz", nombre_caso(a.config), a.escenario))
+        (out / f"fcd_{e}.xml.gz").unlink()   # crudo de 24 h: pesado, se regenera
+        print(json.dumps(kpis(out, e, fin_punta_s, t_fin), indent=1, ensure_ascii=False))
+        return
     v0, v1 = a.ventana.split("-")
     n = fcd_a_trips(out / f"fcd_{e}.xml.gz", (hhmm_a_s(v0, h0), hhmm_a_s(v1, h0)),
                     out / f"trips_{e}.json", a.paso_trips)

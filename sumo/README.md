@@ -11,6 +11,13 @@ pip install eclipse-sumo pyyaml
 ./correr_todo.sh kennedy_manquehue osm/kennedy_manquehue.osm   # red real OSM
 
 Pasos sueltos: `descargar_osm.py` -> `construir_red.py [--escenario propuesta]` -> `demanda.py --escenario <esc>` -> `correr.py --escenario <esc>` -> `comparar.py`.
+Día completo (micro permanente en el visor, todos los escenarios):
+```bash
+python demanda.py --config ../configs/kennedy_manquehue.yaml --escenario actual --dia
+python correr.py  --config ../configs/kennedy_manquehue.yaml --escenario actual --dia   # ~6-10 min por escenario
+```
+Escribe teselas por hora `visor/public/data/fcd_dia/<caso>/<esc>/<HH>.min.json` (formato compacto, `gemelo/export_web.py: codificar_tesela`; un punto cada ≥16 s o en giros) y borra el FCD crudo. `python -m gemelo.todo` las registra en el JSON del nudo.
+
 `correr_todo.sh` corre actual y propuesta y escribe `salidas/<caso>/comparacion_sumo.md` (KPIs, demora y fila por enlace y prueba de no traslado).
 
 ## Red real desde OSM (pendiente)

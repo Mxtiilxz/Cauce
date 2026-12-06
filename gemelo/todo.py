@@ -37,6 +37,8 @@ def main():
         dia = [k + "_dia.json" for k in keys if os.path.exists(os.path.join(a.web, k + "_dia.json"))]
         for f in ["index.json"] + [k + ".json" for k in keys] + fcd + dia:
             shutil.copy(os.path.join(a.web, f), dist)
+        if os.path.isdir(os.path.join(a.web, "fcd_dia")):
+            shutil.copytree(os.path.join(a.web, "fcd_dia"), os.path.join(dist, "fcd_dia"), dirs_exist_ok=True)
         print(f"JSON copiados tambien a {dist}")
 
 

@@ -34,3 +34,11 @@ evidence/raw/**/*.log
 evidence/raw/osm/*_norm.json
 evidence/**/test_*.csv
 /public/
+# SUMO día completo: pesados regenerables (se versionan kpi y estadísticas; el visor usa visor/public/data/fcd_dia/)
+sumo/salidas/*/queue_dia_*
+sumo/salidas/*/summary_dia_*
+sumo/salidas/*/edgedata_dia_*
+sumo/salidas/*/demanda_dia_*
+sumo/salidas/*/medidas_edge_dia_*
+sumo/salidas/*/tls_dia_*
+sumo/salidas/*/verdes_dia_*

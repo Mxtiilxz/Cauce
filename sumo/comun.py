@@ -19,6 +19,17 @@ def cargar_config(ruta):
         return yaml.safe_load(f)
 
 
+def cargar_config_dia(ruta, escenario):
+    """cfg de 24 h (hora_inicio 0) con la misma construcción que el CTM del día (gemelo/dia.py):
+    la ventana AM del YAML tal cual y configs/dia/<nudo>.yaml fuera de ella."""
+    sys.path.insert(0, str(RAIZ))
+    from gemelo import dia
+    spec = dia.cargar_spec(str(ruta))
+    if spec is None:
+        raise SystemExit(f"Sin configs/dia para {ruta}")
+    return dia.cfg_escenario(dia.expandir(cargar_config(ruta), spec), spec, escenario)
+
+
 def nombre_caso(ruta_cfg):
     return Path(ruta_cfg).stem
 
