@@ -1,5 +1,5 @@
 # QC benjamin – 2026-12-05 22:40 (Santiago)
-Estudio base: **pendiente**. Los estudios previos de Benjamín (viabilidad de intersecciones, tecnologías, métricas) no estaban en el repo ni en el equipo al momento de este QC; se copiarán a `docs/investigacion/benjamin/` y se revisarán las filas marcadas "(re-evaluar con estudio)".
+Estudio base: no hay estudio propio de Benjamín (confirmado por él el 2026-12-05). El QC se hizo con las fuentes del repo y la literatura enlazada abajo.
 Commit evaluado: `c9a82c7` (main). Rama: `qc-benjamin`.
 Fuentes usadas mientras tanto: `docs/VALIDACION_METRICAS.md`, `SUPUESTOS.md`, `evidence/HALLAZGOS.md`, salidas SUMO en `sumo/salidas/kennedy_manquehue/`, y literatura enlazada abajo.
 
@@ -48,14 +48,14 @@ Convención: `[Supuesto]` = sin fuente. Todas las cifras son del CTM con demanda
 ## Resultado por punto
 | # | Estado | Evidencia | Comentario |
 |---|---|---|---|
-| M1 | Aprobado | `VALIDACION_METRICAS.md` §1 | Demora, fila, completados y pendientes son las del track. Observación: la fila usa umbral 1,05·kc; documentar. (re-evaluar con estudio) |
+| M1 | Aprobado | `VALIDACION_METRICAS.md` §1 | Demora, fila, completados y pendientes son las del track. Observación: la fila usa umbral 1,05·kc; documentar. |
 | M2 | Observado | `sens_peso_escolar`, `sens_escolar_tol` | Umbrales razonables, pero la prueba es binaria y salta con cambios chicos (O_ESC 300 vs 450). Reportar el margen (Δ veh-h y Δ m), no solo ✓/✗. Sin reasignación de rutas. |
 | M3 | Aprobado | `mc20/comparacion.csv` | `generados` = 20.115 en los 4 escenarios. |
 | P1 | Observado | `sens_cap_demanda`, `sens_fd` | `caida_cap=0` y `dens_jam=120` cambian la conclusión (de mejora a neutra/peor). |
 | P2 | Observado | `sens_cap_demanda`, `mc_demanda_kennedy`, `evidence/HALLAZGOS.md` | `O_K` sin conteo y la evidencia sugiere sobrestimación; con 4.000 la propuesta empeora. Punta escolar respaldada cualitativamente por la evidencia (peor congestión AM en Manquehue al sur). |
 | P3 | Observado | `configs/kennedy_manquehue.yaml` | Giros y ciclos `[Supuesto]`. Ciclo 100 s sin fuente UOCT. |
 | G1 | Observado | `evidence/HALLAZGOS.md` | OSM muestra expresa + laterales + rotonda; el CTM usa diamante de 2 semáforos (tarea O5). |
-| V1 | Condicional | ver tabla de medidas | (re-evaluar con estudio) |
+| V1 | Condicional | ver tabla de medidas | |
 | V2 | Condicional | `configs` → `medidas.*.permisos` | Actores plausibles; falta confirmar si los ramales están en área concesionada de Costanera Norte. |
 | V3 | Observado | `medidas.*.capex_uf = null` | Sin costos con fuente (M6, Matii). |
 | V4 | n/d | – | Kennedy sin tarifas en el YAML; no se puede evaluar efecto en ingresos. |
@@ -68,7 +68,7 @@ Convención: `[Supuesto]` = sin fuente. Todas las cifras son del CTM con demanda
 | `parametros.caida_cap` | 0,08 | mantener, reportar rango 0–0,15 | Cassidy y Bertini 1999; Chung et al. 2007; Anderson y Davis 2020 | 0 → −5 %; 0,15 → −38 % | 0 → no; 0,15 → sí |
 | `origenes.O_K.punta_vehh` | 4.800 | calibrar con velocidades de Oscar (O3); probar 4.400 | `evidence/HALLAZGOS.md` (TTI 1,75) | 4.400 → −23 % (MC); 4.000 → +16 % (MC) | sí |
 | `escenarios.propuesta.peso_aledana` | 2,5 | mantener 2,5; agregar en el pitch el barrido como "costo de proteger Manquehue" | `sens_peso_escolar` | 3,0 → −11 % | 3,0 → sí en todo el rango |
-| `parametros.dens_jam_vehkm_pista` | 140 | mantener, reportar rango | `[Supuesto]` (re-evaluar con estudio) | 120 → ≈0 %; 160 → −45 % | 120 depende |
+| `parametros.dens_jam_vehkm_pista` | 140 | mantener, reportar rango | `[Supuesto]` | 120 → ≈0 %; 160 → −45 % | 120 depende |
 
 Idea para B2 (no implementada): peso adaptativo (2,0 con fila baja en Manquehue, 3,0 con fila alta). Toca `gemelo/engine.py`, zona de conflicto: coordinar antes.
 
@@ -76,7 +76,7 @@ Idea para B2 (no implementada): peso adaptativo (2,0 con fila baja en Manquehue,
 | Medida | Viable | Tecnología / caso real | Actor y permiso | Costo con fuente |
 |---|---|---|---|---|
 | Max-pressure en T1/T2 | Condicional | Varaiya 2013; integrado en controlador comercial (Q-Free MaxTime) en Minnesota, pocas pruebas de campo. UOCT controla ~99 % de los semáforos de Santiago; piloto Google Green Light (2025) solo recomienda planes | UOCT / SEREMITT; DT Las Condes | n/d |
-| Ramp metering Manquehue→Kennedy | Condicional | Tecnología madura en otros países; caso en Chile n/d (re-evaluar con estudio) | Costanera Norte / MOP-DGC si es área concesionada; UOCT | n/d |
+| Ramp metering Manquehue→Kennedy | Condicional | Tecnología madura en otros países; caso en Chile n/d | Costanera Norte / MOP-DGC si es área concesionada; UOCT | n/d |
 | Ensanche salida a 2 pistas | Condicional | Obra menor de demarcación y solera `[Supuesto]`; PIIMEP Las Condes 2025 cita mejoramiento del nudo Manquehue–Kennedy | Concesionaria / SERVIU / DOM Las Condes | n/d |
 | Bahía escolar | Sí (gestión), sin efecto en CTM | Kiss & ride con inspectores `[Supuesto]` | DT Las Condes + colegios | n/d |
 | Escalonamiento escolar | Sí | Acuerdo con colegios | Colegios, SEREMI Educación | 0 |
