@@ -17,10 +17,8 @@ if os.path.exists(_env):
             if _v:
                 os.environ.setdefault(_k, _v)
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from servidor import pipeline
@@ -66,18 +64,9 @@ def analizar(c: Circulo):
         return {"estado": "error", "detalle": f"{type(e).__name__}: {e}"}
 
 
-# Visor estático en la raíz del mismo dominio. Va al final: /api/* tiene prioridad.
-if os.environ.get("VERCEL"):
-    # En Vercel el build copia visor/dist a public/ y la plataforma lo sirve desde la CDN (/assets/..., /data/...).
-    # No montar public/ con app.mount (docs Vercel FastAPI): con el middleware CORS los mounts quedan en la función,
-    # el bundle JS daba 404 y el visor quedaba en negro; además la función no responde archivos > 4,5 MB (FCD SUMO).
-    # La raíz "/" no es un archivo y llega a la función: redirige al index.html de la CDN, con la misma consulta.
-    @app.get("/", include_in_schema=False)
-    def raiz(request: Request):
-        q = request.url.query
-        return RedirectResponse("/index.html" + (f"?{q}" if q else ""), status_code=307)
-else:
-    for _d in (os.path.join(RAIZ, "visor", "dist"), os.path.join(RAIZ, "public")):
-        if os.path.isfile(os.path.join(_d, "index.html")):
-            app.mount("/", StaticFiles(directory=_d, html=True), name="visor")
-            break
+# Visor estático en la raíz del mismo dominio (receta de Vercel para FastAPI): app.frontend con la ruta literal
+# "visor/dist" (relativa a la raíz del repo, desde donde corre uvicorn y la función). Vercel lo detecta al
+# compilar y lo sube a la CDN (pyproject: [tool.vercel.fastapi.static] cdn = true por el middleware CORS), así
+# que los JSON de más de 4,5 MB (FCD SUMO) no pasan por la función. Las rutas /api/* tienen prioridad.
+# Antes: la copia a public/ hecha en el build no llegaba a la CDN (todo daba 404 y el visor quedaba en negro).
+app.frontend("/", directory="visor/dist", check_dir=False)
