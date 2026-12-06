@@ -33,3 +33,4 @@ evidence/raw/**/*.csv
 evidence/raw/**/*.log
 evidence/raw/osm/*_norm.json
 evidence/**/test_*.csv
+/public/

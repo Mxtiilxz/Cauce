@@ -1,10 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd visor && npm ci --no-audit --no-fund && npm run build",
-  "functions": {
-    "api/index.py": {
-      "maxDuration": 300,
-      "excludeFiles": "{visor/node_modules,visor/public/evidencia,sumo,evidence,resultados,docs}/**"
-    }
-  }
+  "buildCommand": "cd visor && npm ci --no-audit --no-fund && npm run build && rm -rf ../public && cp -r dist ../public"
 }
