@@ -111,14 +111,27 @@ def _fmt(x):
 def texto_plantilla(f, red):
     ctx = _contexto(red)
     act = (f["resumen"] or {}).get("actual") or {}
-    prop = {k: v for k, v in (f["resumen"] or {}).items() if k != "actual"}
+    prop = {k: v for k, v in (f["resumen"] or {}).items() if k != "actual" and isinstance(v, dict) and "demora_total_vehh" in v}
     partes = [f"Cruce en {ctx['comuna']}."]
     if act.get("demora_total_vehh") is not None:
         partes.append(f"Demora actual en 24 h: {_fmt(act['demora_total_vehh'])} veh-h.")
+    sube = False
     for n, r in prop.items():
         if r.get("demora_total_vehh") is not None:
             tras = "sin trasladar la fila" if r.get("no_traslada") else "pero traslada fila a una calle vecina"
-            partes.append(f"Escenario {n}: {_fmt(r['demora_total_vehh'])} veh-h, {tras}.")
+            var = r.get("variacion_pct")
+            dv = "" if var is None else f" ({'+' if var > 0 else ''}{_fmt(var)} % vs actual)"
+            partes.append(f"{r.get('etiqueta') or n}: {_fmt(r['demora_total_vehh'])} veh-h{dv}, {tras}.")
+            sube = sube or (var is not None and var >= 0)
+    rec = (f["resumen"] or {}).get("recomendacion")
+    if rec and rec in prop:
+        r = prop[rec]
+        partes.append(f"Recomendación: {r.get('etiqueta') or rec}, la de menor demora sin trasladar la fila.")
+    elif prop and act:
+        partes.append("Ninguna medida probada reduce la demora total sin trasladar la fila: se recomienda "
+                      "mantener la programación actual y medir con conteos.")
+    if sube:
+        partes.append("Las alternativas que suben la demora redistribuyen la espera hacia la vía principal.")
     if f["medidas"]:
         partes.append("Medidas: " + "; ".join(m["nombre"] for m in f["medidas"]) + ".")
         c = f["costos"]
@@ -134,7 +147,8 @@ PROMPT = """Eres analista de tránsito en Santiago de Chile. Redacta en español
 para una autoridad municipal sobre una propuesta para reducir la congestión de un cruce sin trasladar la fila
 a calles vecinas. Usa SOLO los datos del JSON. No escribas ningún número que no aparezca en el JSON (ni
 porcentajes calculados, ni plazos, ni montos). Si un dato es null, di que no está disponible. Menciona
-costos, permisos e incentivos. Responde un JSON {"texto": "..."}.
+costos, permisos e incentivos. Si variacion_pct de una propuesta es positivo o cero, di claramente
+que no reduce la demora total. Empieza por la recomendación (campo resumen.recomendacion). Responde un JSON {"texto": "..."}.
 
 DATOS:
 """
