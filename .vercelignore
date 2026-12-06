@@ -1,0 +1,6 @@
+# Fuera del bundle de la función Python (Vercel). El visor se copia a public/ en el build.
+sumo/
+evidence/
+resultados/
+docs/
+visor/public/evidencia/

@@ -107,9 +107,9 @@ Gran Santiago (lon -70.85 a -70.45, lat -33.65 a -33.30).
 ## Despliegue
 
 Vercel Hobby, gratis y sin tarjeta ([límites](https://vercel.com/docs/functions/limitations)): un solo proyecto
-con el visor estático (`visor/dist`) y la API como función Python (FastAPI en `api/index.py`).
+con el visor estático (`visor/dist`) y la API como función Python (FastAPI en `servidor/index.py`).
 Límites que el código debe respetar: 2 GB de RAM y 1 vCPU, 300 s por request, paquete Python de hasta 500 MB,
 respuesta de hasta 4,5 MB (el JSON 24 h de Kennedy pesa ~0,5 MB), disco solo escribible en `/tmp`
 (la caché vive ahí y se pierde entre instancias). Uso no comercial en Hobby.
-Respaldo en la mesa: `uvicorn api.index:app` en el PC de Matii. GitHub Pages sigue como respaldo estático.
+Respaldo en la mesa: `uvicorn servidor.index:app` en el PC de Matii. GitHub Pages sigue como respaldo estático.
 Claves: `GEMINI_API_KEY`, `GROQ_API_KEY` como variables del proyecto, nunca en el repo.

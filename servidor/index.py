@@ -1,5 +1,5 @@
 """API de CeroTaco (Explorar Santiago). En Vercel corre como función Python; en local:
-    uvicorn api.index:app --reload --port 8000
+    uvicorn servidor.index:app --reload --port 8000
 Contrato: api/CONTRATO.md.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from api import pipeline
+from servidor import pipeline
 
 app = FastAPI(title="CeroTaco API", version="0.1.0")
 app.add_middleware(
@@ -65,8 +65,8 @@ def analizar(c: Circulo):
         return {"estado": "error", "detalle": f"{type(e).__name__}: {e}"}
 
 
-# Visor estático (npm run build -> visor/dist) en la raíz del mismo dominio. En Vercel (preset FastAPI) los
-# archivos montados con StaticFiles se publican en la CDN al construir. Va al final: /api/* tiene prioridad.
+# Visor estático en la raíz del mismo dominio. En Vercel el build copia visor/dist a public/ y la CDN lo
+# sirve (no se monta). En local se monta visor/dist. Va al final: /api/* tiene prioridad.
 _dist = os.path.join(RAIZ, "visor", "dist")
-if os.path.isdir(_dist):
+if os.path.isdir(_dist) and not os.environ.get("VERCEL"):
     app.mount("/", StaticFiles(directory=_dist, html=True), name="visor")

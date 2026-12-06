@@ -7,7 +7,7 @@ import json, os, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
-from api import pipeline  # noqa: E402
+from servidor import pipeline  # noqa: E402
 
 # [SUPUESTO] cruces elegidos para la demo; confirmar con E1 que son semaforizados a nivel.
 CIRCULOS = [
