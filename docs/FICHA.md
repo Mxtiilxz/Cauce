@@ -1,4 +1,4 @@
-# CeroTaco: cero taco trasladado · ficha final (C3)
+# Cauce: que el taco no se desborde · ficha final (C3)
 
 Hackathon Infrafuturo 2026 · Digital Twins para la movilidad urbana · Oscar Pichuman, Benjamín Buzeta, Matías López · 6 dic 2026 · **https://caucevial.vercel.app/**
 Cifras de Kennedy calibradas con velocidades medidas (C2, `docs/RECOMENDACION_COMUN.md`). `[SUPUESTO]` = sin fuente; n/d = falta el dato.
@@ -41,4 +41,4 @@ Probado hoy en producción (`resultados/qc_oscar/explorar.md`): Apoquindo × Man
 **Límites:** resultado exploratorio, no calibrado. Hoy Mapbox responde 401 en producción, así que la demanda es por clase de vía, y el −32 % sale casi igual en los 3 cruces porque refleja el ciclo supuesto (100 s), no el cruce. Para calibrar un cruce: conteos o programación UOCT.
 
 ## Supuestos y límites
-Sin conteos: Kennedy 4.400–4.800 veh/h inferido de velocidades; apoderados 484 veh/h (165–1.058) desde matrícula y factores `[SUPUESTO]`; giros `[SUPUESTO]`. Geometría esquemática (diamante). SUMO: 1 semilla. Día 24 h: perfil fuera de la punta `[SUPUESTO]`. n/d: OPEX, tarifa por pórtico del nudo. Detalle: `SUPUESTOS.md` · https://github.com/Mxtiilxz/CeroTaco
+Sin conteos: Kennedy 4.400–4.800 veh/h inferido de velocidades; apoderados 484 veh/h (165–1.058) desde matrícula y factores `[SUPUESTO]`; giros `[SUPUESTO]`. Geometría esquemática (diamante). SUMO: 1 semilla. Día 24 h: perfil fuera de la punta `[SUPUESTO]`. n/d: OPEX, tarifa por pórtico del nudo. Detalle: `SUPUESTOS.md` · https://github.com/Mxtiilxz/Cauce

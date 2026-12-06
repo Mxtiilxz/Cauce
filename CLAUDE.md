@@ -1,9 +1,10 @@
-# CeroTaco: contexto para agentes (Claude Code, Codex, Cursor, etc.)
+# Cauce (antes CeroTaco): contexto para agentes (Claude Code, Codex, Cursor, etc.)
 
 Leer completo antes de tocar código. Fuente única de verdad del proyecto; `AGENTS.md` apunta aquí.
 
 ## Producto
-- CeroTaco, "cero taco trasladado": gemelo digital que prueba medidas para reducir congestión en un nudo vial sin empujar la fila a calles vecinas.
+- Cauce (antes CeroTaco), lema "Que el taco no se desborde": gemelo digital que prueba medidas para reducir congestión en un nudo vial sin empujar la fila a calles vecinas.
+- Producción: https://caucevial.vercel.app/ · repo https://github.com/Mxtiilxz/Cauce
 - Hackathon Infrafuturo, track "Digital Twins para la movilidad urbana". Patrocina Patagonia.
 - Pregunta del track: ¿cómo reducirías la congestión sin mover el taco a otra calle? Pruébalo con un gemelo digital.
 - Equipo: Oscar Pichuman, Benjamín Buzeta, Matías López (Matii, `Mxtiilxz`).
