@@ -123,6 +123,8 @@ function Kpi({ label, value, base, d = 0, unit, better = 'lower', note }) {
 export default function App() {
   const [index, setIndex] = useState(null);
   const [nudoId, setNudoId] = useState(null);
+  // ventana simulada: punta AM (YAML) o día completo 24 h (gemelo/dia.py); ?ventana=dia la abre directo
+  const [ventana, setVentana] = useState(() => (new URLSearchParams(location.search).get('ventana') === 'dia' ? 'dia' : 'am'));
   const [data, setData] = useState(null);
   const [ev, setEv] = useState(null);
   const [esc, setEsc] = useState('actual');
@@ -151,13 +153,15 @@ export default function App() {
     const ent = index.nudos.find(n => n.id === nudoId);
     setEv(null);
     if (ent.evidencia) fetch(`${BASE}${ent.evidencia}`).then(r => (r.ok ? r.json() : null)).then(setEv).catch(() => setEv(null));
-    fetch(`${BASE}${ent.archivo}`).then(r => r.json()).then(d => {
+    const archivo = ventana === 'dia' && ent.dia ? ent.dia : ent.archivo;
+    fetch(`${BASE}${archivo}`).then(r => r.json()).then(d => {
       setData(d);
-      setEsc(d.escenarios.actual ? 'actual' : Object.keys(d.escenarios)[0]);
-      setTSec(120 * 60);
+      setEsc(e => (d.escenarios[e] ? e : d.escenarios.actual ? 'actual' : Object.keys(d.escenarios)[0]));
+      if (d.ventana === 'dia') { setTSec((17.5 - d.hora_inicio) * 3600); setSpeed(s => Math.max(s, 600)); }
+      else setTSec(120 * 60);
       mapRef.current?.flyTo({ center: vista(d), zoom: 14.6, pitch: 0, bearing: 0, duration: 1200, offset: [200, 0] });
-    }).catch(e => setErr(`No se pudo leer ${ent.archivo} (${e})`));
-  }, [nudoId, index]);
+    }).catch(e => setErr(`No se pudo leer ${archivo} (${e})`));
+  }, [nudoId, index, ventana]);
 
   useEffect(() => {
     if (!data) return;
@@ -484,6 +488,11 @@ export default function App() {
               {index.nudos.map(n => <option key={n.id} value={n.id}>{n.rol === 'referencia' ? 'Referencia · ' : ''}{n.nombre}</option>)}
             </select>
           </label>
+          <div className="seg ventana" role="tablist" aria-label="Ventana simulada">
+            <button className={data.ventana !== 'dia' ? 'on' : ''} onClick={() => setVentana('am')}>Punta AM <small>06:30–09:30</small></button>
+            <button className={data.ventana === 'dia' ? 'on' : ''} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
+              onClick={() => setVentana('dia')} title="Mismo gemelo de 00:00 a 24:00: incluye la punta PM">Día completo <small>24 h</small></button>
+          </div>
 
           <h2>Escenario <span className="h2-note">misma demanda</span></h2>
           <div className="escs">
@@ -506,7 +515,7 @@ export default function App() {
 
           <div className={`prop ${isBase ? 'prop-base' : ''}`}>
             <div className="prop-head">{isBase ? 'Situación actual' : 'Qué cambia en este escenario'}</div>
-            {isBase ? <div className="prop-msg">Sin medidas: así opera hoy el nudo con la demanda de punta AM. Es la base contra la que se compara cada propuesta.</div> : (
+            {isBase ? <div className="prop-msg">Sin medidas: así opera hoy el nudo con la demanda de {data.ventana === 'dia' ? 'un día hábil completo' : 'punta AM'}. Es la base contra la que se compara cada propuesta.</div> : (
               <ol className="prop-list">
                 {(S.medidas_geo || []).map((m, i) => (
                   <li key={m.id} onClick={() => focusMedida(m)} title={m.descripcion}>
@@ -521,7 +530,7 @@ export default function App() {
 
           <NoTraslado S={S} isBase={isBase} tol={data.prueba_tol} onFocus={focusTramo} />
 
-          <h2>Indicadores <span className="h2-note">punta AM, determinista</span></h2>
+          <h2>Indicadores <span className="h2-note">{data.ventana === 'dia' ? 'día completo 00–24 h, determinista' : 'punta AM, determinista'}</span></h2>
           <div className="kpis">
             <Kpi label="Demora total" value={k.demora_total_vehh} base={isBase ? null : ka.demora_total_vehh} unit=" veh-h"
               note={k.demora_total_mc_mediana != null ? `Monte Carlo p10–p90: ${fmt(k.demora_total_p10)}–${fmt(k.demora_total_p90)}` : null} />
@@ -535,6 +544,30 @@ export default function App() {
               {k.medidas_sin_costo ? ` · sin costo cargado: ${k.medidas_sin_costo}` : ''}
             </div>
           )}
+
+          {data.resumen_periodos && (<>
+            <h2>Por periodo del día <span className="h2-note">{isBase ? 'actual' : 'vs actual'}</span></h2>
+            <table className="calib periodos">
+              <thead><tr><th>Periodo</th><th>Demora</th>{!isBase && <th>Δ</th>}{!isBase && <th>Traslado</th>}</tr></thead>
+              <tbody>
+                {data.periodos.map(p => {
+                  const x = data.resumen_periodos.find(f => f.periodo === p.id && f.escenario === esc);
+                  const b = data.resumen_periodos.find(f => f.periodo === p.id && f.escenario === 'actual');
+                  if (!x) return null;
+                  const dv = b && b.demora_total_vehh >= 5 ? pct(x.demora_total_vehh, b.demora_total_vehh) : null;
+                  return (
+                    <tr key={p.id} onClick={() => setTSec((p.desde_h - data.hora_inicio) * 3600)} title={x.calles_con_traslado ? `Traslado en: ${x.calles_con_traslado}` : ''}>
+                      <td>{p.id.replace('_', ' ')} <small>{clock(0, p.desde_h * 60)}–{clock(0, p.hasta_h * 60)}</small></td>
+                      <td>{fmt(Math.max(0, x.demora_total_vehh))} veh-h</td>
+                      {!isBase && <td className={dv != null && dv > 0 ? 'bad' : ''}>{dv == null ? '–' : `${dv > 0 ? '+' : ''}${fmt(dv)} %`}</td>}
+                      {!isBase && <td className={x.no_traslada === false ? 'bad' : ''}>{x.no_traslada == null ? '–' : x.no_traslada ? 'no' : 'sí'}</td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <div className="kpi-note">Fuera de 06:30–09:30 la demanda es un perfil horario [SUPUESTO] (configs/dia/). Clic en un periodo para ir a esa hora.</div>
+          </>)}
 
           <h2>Vehículos en el sistema</h2>
           <Sparkline
@@ -590,7 +623,7 @@ export default function App() {
           <div className="clock-big">{clock(data.hora_inicio, tSec / 60)}</div>
           <div className="tl">
             <input type="range" min={0} max={data.t_min[data.t_min.length - 1] * 60} step={1} value={tSec} onChange={e => setTSec(+e.target.value)} aria-label="Hora" />
-            <div className="tl-ticks">{[0, 60, 120, 180, 240].filter(m => m <= data.t_min[data.t_min.length - 1]).map(m => <span key={m} style={{ left: `${(m / data.t_min[data.t_min.length - 1]) * 100}%` }}>{clock(data.hora_inicio, m)}</span>)}
+            <div className="tl-ticks">{Array.from({ length: Math.floor(data.t_min[data.t_min.length - 1] / (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)) + 1 }, (_, i) => i * (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)).map(m => <span key={m} style={{ left: `${(m / data.t_min[data.t_min.length - 1]) * 100}%` }}>{clock(data.hora_inicio, m)}</span>)}
               {fr && <span className="tl-micro" style={{ left: `${(fr[0] / 60 / data.t_min[data.t_min.length - 1]) * 100}%`, width: `${((fr[1] - fr[0]) / 60 / data.t_min[data.t_min.length - 1]) * 100}%` }} title="Ventana con micro SUMO" />}
             </div>
           </div>

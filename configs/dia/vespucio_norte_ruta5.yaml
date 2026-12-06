@@ -1,0 +1,26 @@
+# Día completo (24 h) de Vespucio Norte x Ruta 5 Norte. Lo usa gemelo/dia.py (no cambia el YAML principal).
+#
+# Regla: la ventana AM del YAML principal (06:30–09:30) se respeta tal cual; fuera de ella
+# demanda = punta_vehh x factor horario (24 valores, 00h..23h, interpolados a 15 min).
+#
+# Horario: velocidades medidas (evidence/, Mapbox lun–vie 5–9 oct 2026): autopistas cargadas de 07 a 18 h
+# (0,55–0,70 de la vel. libre) con lo peor a las 17 h; libre de 21 a 05 h. Ojo: el dato mezcla ambos sentidos.
+# Magnitud de cada factor: [SUPUESTO].
+factores_horarios:
+  #        00    01    02    03    04    05    06    07    08    09    10    11    12    13    14    15    16    17    18    19    20    21    22    23
+  O_VN:  [0.15, 0.10, 0.08, 0.08, 0.12, 0.30, 0.65, 0.95, 1.00, 0.90, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.90, 1.00, 0.90, 0.65, 0.45, 0.35, 0.25, 0.20]
+  O_R5S: [0.15, 0.10, 0.08, 0.08, 0.12, 0.30, 0.65, 0.95, 1.00, 0.90, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.90, 1.00, 0.90, 0.65, 0.45, 0.35, 0.25, 0.20]
+  O_R5N: [0.15, 0.10, 0.08, 0.08, 0.12, 0.30, 0.65, 0.95, 1.00, 0.90, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0.90, 1.00, 0.90, 0.65, 0.45, 0.35, 0.25, 0.20]
+  O_CAL: [0.10, 0.05, 0.05, 0.05, 0.08, 0.20, 0.55, 0.90, 1.00, 0.85, 0.80, 0.80, 0.85, 0.85, 0.80, 0.85, 0.90, 1.00, 0.90, 0.65, 0.45, 0.30, 0.20, 0.15]
+  O_X:   [0.10, 0.05, 0.05, 0.05, 0.08, 0.20, 0.55, 0.90, 1.00, 0.85, 0.80, 0.80, 0.85, 0.85, 0.80, 0.85, 0.90, 1.00, 0.90, 0.65, 0.45, 0.30, 0.20, 0.15]
+
+# La berma del escenario "integral" se habilita sólo en punta (AM y PM), no las 24 h. [SUPUESTO]
+cap_mult_en_ventanas:
+  integral: [[6.5, 9.5], [17.0, 20.0]]
+
+periodos:
+  madrugada: [0.0, 6.5]
+  punta_am: [6.5, 9.5]
+  mediodia: [9.5, 16.0]
+  punta_pm: [16.0, 20.0]
+  noche: [20.0, 24.0]

@@ -23,6 +23,7 @@ Leer completo antes de tocar código. Fuente única de verdad del proyecto; `AGE
 - Micro: SUMO (`sumo/`), red esquemática desde el YAML; actual y propuesta de Kennedy exportados como trayectorias (FCD) al visor; max-pressure de la propuesta por TraCI. Acople CTM-SUMO por TraCI: no implementado.
 - Visor: React + deck.gl + MapLibre (`visor/`), lee JSON precalculados en `visor/public/data/`. Zoom 2D a 3D, botón "ver micro".
 - Todo precalculado: la demo no depende de correr simulaciones en vivo.
+- Ventanas: punta AM (YAML principal) y día completo 24 h (`gemelo/dia.py` + `configs/dia/<nudo>.yaml`; la AM del día es la del YAML). El visor cambia con "Punta AM / Día completo" o `?ventana=dia`.
 
 ```
 configs/*.yaml  ->  gemelo/ (CTM)  ->  resultados/<nudo>/  (CSV, PNG, reporte.html)
@@ -35,6 +36,7 @@ sumo/ (SUMO)    ->  sumo/salidas/<nudo>/  ->  visor/public/data/fcd_*.min.json
 pip install -r requirements.txt
 python -m gemelo.todo                 # COMANDO ÚNICO: ambos nudos + reportes + Monte Carlo + JSON visor (~2 min)
 python -m gemelo configs/kennedy_manquehue.yaml --mc 10    # un nudo
+python -m gemelo.dia configs/kennedy_manquehue.yaml       # día completo 24 h de un nudo (todo lo corre solo)
 cd visor && npm install && npm run dev                      # visor en desarrollo
 cd visor && npm run build                                   # sitio estático en visor/dist
 cd sumo && ./correr_todo.sh kennedy_manquehue               # micro (pip install eclipse-sumo), ~5 min
