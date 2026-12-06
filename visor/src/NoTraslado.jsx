@@ -16,7 +16,7 @@ export default function NoTraslado({ S, isBase, tol, onFocus }) {
     return (
       <div className="nt nt-base">
         <div className="nt-head">Prueba de no traslado</div>
-        <div className="nt-msg">Escenario actual = referencia. Elige una medida para ver si mueve el taco a otra calle.</div>
+        <div className="nt-msg">El escenario actual es la referencia. Elige una propuesta para ver si mueve el taco a otra calle.</div>
       </div>
     );
   }

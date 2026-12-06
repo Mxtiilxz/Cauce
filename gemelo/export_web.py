@@ -11,6 +11,7 @@ import pandas as pd
 import yaml
 
 from . import scenario as scn
+from . import export_evidencia
 from .engine import Network
 from .scenario import load_config
 
@@ -242,8 +243,12 @@ def main():
     idx = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {"nudos": []}
     for c in a.configs:
         key, nombre, fn = export(c, a.out)
+        ev = export_evidencia.export(key, a.out)
         old = {x["id"]: x for x in idx["nudos"]}.get(key, {})
-        idx["nudos"] = [x for x in idx["nudos"] if x["id"] != key] + [{"id": key, "nombre": nombre, "archivo": f"{key}.json", "rol": old.get("rol", "principal" if key == "kennedy_manquehue" else "referencia")}]
+        ent = {"id": key, "nombre": nombre, "archivo": f"{key}.json", "rol": old.get("rol", "principal" if key == "kennedy_manquehue" else "referencia")}
+        if ev:
+            ent["evidencia"] = os.path.basename(ev)
+        idx["nudos"] = [x for x in idx["nudos"] if x["id"] != key] + [ent]
         print(f"{fn}  ({os.path.getsize(fn)/1024:.0f} KB)")
     idx["nudos"].sort(key=lambda x: x.get("rol") != "principal")  # principal = predeterminado en el visor
     with open(idx_path, "w", encoding="utf-8") as fh:
