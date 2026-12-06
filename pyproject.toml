@@ -14,3 +14,7 @@ dependencies = [
 
 [tool.vercel]
 entrypoint = "servidor.index:app"
+
+# No empaquetar el repo (varias carpetas de nivel superior): solo instalar dependencias.
+[tool.uv]
+package = false
