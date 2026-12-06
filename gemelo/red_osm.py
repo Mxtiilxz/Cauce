@@ -363,8 +363,26 @@ def red(lon, lat, radio_m):
                    f"(otras: {', '.join(otras)})")
     if out["contexto"]["comunas"] == ["n/d"]:
         sup.append("comuna n/d: no hay límites comunales en data/osm/comunas.json.gz")
+    out["calles_circulo"] = calles_circulo(ways, pr, radio_m)
     out["supuestos"] = list(dict.fromkeys(sup))
     return out
+
+
+def calles_circulo(ways, pr, radio_m):
+    """Vías del extracto (motorway, primary, secondary y ramales) con algún punto dentro del círculo,
+    para explicar cuáles quedaron fuera del cruce simulado. [{nombre, clase, dist_m}] por nombre."""
+    vistas = {}
+    for w in ways.values():
+        t = w["t"]
+        ds = [math.hypot(*pr.xy(p)) for p in w["g"]]
+        d = min(ds) if ds else 1e9
+        if d > radio_m:
+            continue
+        n = t.get("name") or t.get("ref") or "n/d"
+        h = t.get("highway", "")
+        if n not in vistas or d < vistas[n]["dist_m"]:
+            vistas[n] = {"nombre": n, "clase": h, "dist_m": round(d)}
+    return sorted(vistas.values(), key=lambda c: c["dist_m"])
 
 
 def vias_de_paso(g, radio_m, sup):

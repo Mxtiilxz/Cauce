@@ -200,6 +200,56 @@ def _ejes(red):
     return f"Ambas vías tienen la misma jerarquía en OSM; se toma {eje} como eje principal del semáforo (más pistas de entrada o primera listada)."
 
 
+JERARQUIA = {"motorway": "autopista", "trunk": "troncal", "primary": "avenida principal", "secondary": "avenida secundaria"}
+
+# Criterios con que Explorar elige qué calles simula cuando el círculo abarca muchas (docs/MODELO_GENERAL.md)
+CRITERIOS_SELECCION = [
+    "Solo vías del extracto OSM: autopistas, avenidas principales y secundarias (calles locales no entran).",
+    "Nudo: el cruce a nivel entre dos calles distintas más cercano al centro (dentro del 80 % del radio); "
+    "se prefiere el que tiene semáforo en OSM a menos de 35 m.",
+    "Calzadas separadas: intersecciones a menos de 45 m son un mismo nudo; tramos con rumbo a menos de 40° son un mismo brazo.",
+    "En cada brazo y sentido se toma el tramo de mayor jerarquía (no ramal), luego más pistas, luego más largo.",
+    "Eje principal del semáforo: la vía de mayor jerarquía OSM; si empatan, la de más pistas de entrada.",
+    "Las demás calles del cruce son aledañas: la prueba de no traslado vigila que su demora y fila no suban.",
+    "Las velocidades medidas (Mapbox) no cambian qué calles se eligen: fijan la demanda de cada acceso.",
+    "Un colegio a menos de 300 m no agrega calles: activa la punta escolar y la bahía en la secundaria.",
+]
+
+
+def seleccion_calles(red, evid=None):
+    """Qué calles del círculo se simulan, con qué rol y por qué; y cuáles quedan fuera."""
+    flujo = {}
+    for a in (evid or {}).get("accesos", []) if (evid or {}).get("estado") == "ok" else []:
+        flujo[a.get("enlace")] = a.get("despues_vehh")
+    calles = {}
+    for e in red.get("enlaces", []):
+        n = e.get("nombre") or e["brazo"]
+        c = calles.setdefault(n, {"calle": n, "clase": e["clase"], "principal": False, "pistas_entrada": 0,
+                                  "brazos": set(), "flujo_vehh": None})
+        c["principal"] |= bool(e.get("principal"))
+        c["brazos"].add(e["brazo"])
+        if e["sentido"] == "entra":
+            c["pistas_entrada"] += e["pistas"]
+            if flujo.get(e["id"]) is not None:
+                c["flujo_vehh"] = (c["flujo_vehh"] or 0) + flujo[e["id"]]
+    filas = []
+    for c in sorted(calles.values(), key=lambda c: (not c["principal"], c["calle"])):
+        jer = JERARQUIA.get(c["clase"].split("_")[0], c["clase"])
+        por = [f"{jer} en OSM", f"llega al cruce por {len(c['brazos'])} brazo(s)", f"{c['pistas_entrada']} pistas de entrada"]
+        if c["flujo_vehh"] is not None:
+            por.append(f"{round(c['flujo_vehh'])} veh/h medidos en punta")
+        filas.append({"calle": c["calle"], "rol": "Eje principal" if c["principal"] else "Aledaña (vigilada: no traslado)",
+                      "por_que": ", ".join(por)})
+    usadas = set(calles)
+    fuera = [{"calle": c["nombre"], "por_que": ("ramal de enlace" if c["clase"].endswith("_link")
+                                               else "está en el círculo pero no llega al cruce simulado")}
+             for c in red.get("calles_circulo", []) if c["nombre"] not in usadas and c["nombre"] != "n/d"]
+    ctx = red.get("contexto") or {}
+    cols = [c for c in ctx.get("colegios") or [] if (c.get("dist_m") or 1e9) < 300]
+    entorno = (f"{len(cols)} colegio(s) a menos de 300 m: se activa la punta escolar." if cols else None)
+    return {"calles": filas, "fuera": fuera, "entorno": entorno, "criterios": CRITERIOS_SELECCION}
+
+
 def _evidencia(red, cfg):
     """Velocidades típicas Mapbox por acceso y calibración de la demanda (gemelo/evidencia_cruce.py)."""
     from gemelo import evidencia_cruce as ev
@@ -298,6 +348,7 @@ def _simular(red, key, profundo=False):
         sup.append(f"Semáforo adaptativo ajustado entre {len(variantes)} variantes con la misma demanda: "
                    f"peso a calles aledañas {e['peso_aledana']}, verde mínimo {e['verde_min_s']} s.")
     resumen["evidencia"] = evid
+    resumen["seleccion"] = seleccion_calles(red, evid)
     return visor, resumen, medidas, sup
 
 
