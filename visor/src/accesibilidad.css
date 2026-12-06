@@ -35,3 +35,21 @@ select { min-height: 34px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* Filas e ítems clicables con teclado */
+tr[role=button]:focus-visible td, li[role=button]:focus-visible { background: rgba(198,244,50,.08); }
+tr[role=button]:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.min-resumen { cursor: pointer; }
+.play svg { display: block; margin: auto; }
+
+/* Línea de tiempo: tramo de vaciado después del cierre de la punta */
+.tl-ticks .tl-vaciado { transform: none; top: -16px; height: 3px; background: repeating-linear-gradient(90deg, var(--faint) 0 3px, transparent 3px 6px); }
+.tl-ticks .tl-vaciado em { position: absolute; right: 0; top: -13px; font-style: normal; font-size: 10px; color: var(--faint); }
+
+/* Móvil: el panel plegado queda anclado abajo (antes quedaba fuera de la vista) y los controles del mapa
+   suben bajo la barra superior para no quedar tapados por el panel ni la línea de tiempo */
+@media (max-width: 900px) {
+  .panel.min { top: auto; bottom: 12px; left: 12px; right: 12px; }
+  .maplibregl-ctrl-bottom-right { bottom: auto; top: 64px; }
+}
+.lg-row i.tras { background: repeating-linear-gradient(90deg, rgba(235,72,72,.85) 0 3px, rgba(255,214,214,.9) 3px 5px); }
