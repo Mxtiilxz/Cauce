@@ -1,6 +1,6 @@
 # Cauce (antes CeroTaco)
 
-Cero taco trasladado. Gemelo digital que prueba medidas para bajar la congestión en un nudo vial y verifica que la fila no se mueva a calles vecinas. Hackathon Infrafuturo, track Digital Twins.
+Que el taco no se desborde. Gemelo digital que prueba medidas para bajar la congestión en un nudo vial y verifica que la fila no se mueva a calles vecinas. Hackathon Infrafuturo, track Digital Twins.
 
 Caso principal: Av. Presidente Kennedy x Av. Manquehue Norte. Referencia: Vespucio Norte x Ruta 5.
 

@@ -761,7 +761,7 @@ export default function App() {
         <aside className="panel">
           <header className="brand">
             <Logo size={34} />
-            <div><h1>Cauce</h1><div className="slogan">Cero taco trasladado</div></div>
+            <div><h1>Cauce</h1><div className="slogan">Que el taco no se desborde</div></div>
             <ModeBadge tipo="sim" />
           </header>
           {selector}
@@ -774,7 +774,7 @@ export default function App() {
             <Logo size={34} />
             <div>
               <h1>Cauce</h1>
-              <div className="slogan">Cero taco trasladado</div>
+              <div className="slogan">Que el taco no se desborde</div>
             </div>
             <button className="plegar" onClick={() => setPanelAbierto(v => !v)} aria-expanded={panelAbierto}
               title={panelAbierto ? 'Plegar panel: más mapa' : 'Abrir panel'}>{panelAbierto ? '‹' : '›'}</button>

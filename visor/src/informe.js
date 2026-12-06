@@ -32,7 +32,7 @@ th{background:#f4f7fa;font-weight:600}td.r,th.r{text-align:right;font-variant-nu
 .kpi b{display:block;font-size:20px}.imprimir{background:#12b886;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
 @media print{.imprimir{display:none}body{margin:0}}
 </style></head><body>
-<header><div><div class="marca">Cauce · cero taco trasladado</div><h1>${esc(titulo)}</h1><div class="sub">${esc(subtitulo)} · ${hoy}</div></div>
+<header><div><div class="marca">Cauce · que el taco no se desborde</div><h1>${esc(titulo)}</h1><div class="sub">${esc(subtitulo)} · ${hoy}</div></div>
 <button class="imprimir" onclick="print()">Guardar como PDF</button></header>
 ${cuerpo}
 <h2>Cómo leer este informe</h2>
