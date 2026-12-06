@@ -1,0 +1,37 @@
+/* Ajustes de accesibilidad (auditoría UI/UX). Se carga después de styles.css y solo sobrescribe:
+   no cambia la escala de congestión ni los acentos de modo (docs/DISENO.md). */
+
+/* Contraste: texto secundario y rojo de UI a >= 4,5:1 sobre las superficies del panel.
+   El rojo del mapa vive en colors.js y no cambia. */
+:root { --faint: #7f8d9c; --bad: #f06262; }
+
+/* Foco visible para teclado (no aparece con el mouse) */
+:where(button, select, input, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px;
+}
+.esc:focus-visible { outline-offset: 1px; }
+.tl input:focus-visible { outline-offset: 4px; }
+
+/* Botones deshabilitados legibles: se ven apagados pero el texto se puede leer */
+.seg button:disabled, .seg.ventana button:disabled { opacity: .55; }
+
+/* Objetivos de toque: mínimo 32 px con mouse y 44 px en pantallas táctiles */
+.seg button { min-height: 32px; }
+select { min-height: 34px; }
+@media (pointer: coarse) {
+  .seg button, .presets button { min-height: 44px; }
+  select { min-height: 44px; }
+  .play { width: 44px; height: 44px; }
+}
+
+/* Texto mínimo de 10,5 px en etiquetas pequeñas */
+.badge.sm, .tt-tag, .spark .ax { font-size: 10.5px; }
+.tl-ticks { font-size: 10.5px; }
+
+/* Leyenda sobre los controles de MapLibre: deja ver la atribución */
+.maplibregl-ctrl-bottom-right { z-index: 10; }
+
+/* Movimiento reducido: sin transiciones de interfaz (MapLibre ya omite flyTo no esenciales) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}
