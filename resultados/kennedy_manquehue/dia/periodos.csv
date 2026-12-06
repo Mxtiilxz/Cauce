@@ -1,0 +1,21 @@
+periodo,desde,hasta,escenario,etiqueta,completados,demora_total_vehh,demora_aledanas_vehh,no_traslada,calles_con_traslado
+madrugada,0.0,6.5,actual,Actual,6850,0.2,0.0,,
+madrugada,0.0,6.5,semaforos,Solo semaforos adaptativos + metering,6850,0.2,0.0,True,
+madrugada,0.0,6.5,propuesta,Propuesta (misma demanda),6850,0.2,0.0,True,
+madrugada,0.0,6.5,propuesta_escalonada,Propuesta + entrada escolar escalonada (complemento),6850,0.2,0.0,True,
+punta_am,6.5,9.5,actual,Actual,20507,431.1,29.1,,
+punta_am,6.5,9.5,semaforos,Solo semaforos adaptativos + metering,20503,457.5,63.8,False,MQN_up
+punta_am,6.5,9.5,propuesta,Propuesta (misma demanda),20508,411.2,0.0,True,
+punta_am,6.5,9.5,propuesta_escalonada,Propuesta + entrada escolar escalonada (complemento),20518,387.5,0.0,True,
+mediodia,9.5,16.0,actual,Actual,40046,1.3,0.0,,
+mediodia,9.5,16.0,semaforos,Solo semaforos adaptativos + metering,40050,1.4,0.0,True,
+mediodia,9.5,16.0,propuesta,Propuesta (misma demanda),40045,1.2,0.0,True,
+mediodia,9.5,16.0,propuesta_escalonada,Propuesta + entrada escolar escalonada (complemento),40035,0.9,0.0,True,
+punta_pm,16.0,20.0,actual,Actual,29732,379.0,0.0,,
+punta_pm,16.0,20.0,semaforos,Solo semaforos adaptativos + metering,29732,399.5,20.4,False,MQS_mid MQN_up
+punta_pm,16.0,20.0,propuesta,Propuesta (misma demanda),29732,379.0,0.0,True,
+punta_pm,16.0,20.0,propuesta_escalonada,Propuesta + entrada escolar escalonada (complemento),29732,379.0,0.0,True,
+noche,20.0,24.0,actual,Actual,12085,0.0,0.0,,
+noche,20.0,24.0,semaforos,Solo semaforos adaptativos + metering,12085,0.0,0.0,True,
+noche,20.0,24.0,propuesta,Propuesta (misma demanda),12085,0.0,0.0,True,
+noche,20.0,24.0,propuesta_escalonada,Propuesta + entrada escolar escalonada (complemento),12085,0.0,0.0,True,

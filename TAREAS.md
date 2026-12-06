@@ -55,13 +55,14 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | O5 | P2 | Validar geometría Kennedy x Manquehue (pistas, largos, ramales) con imagen satelital | pendiente |
 | O6 | P2 | Solicitud por Transparencia de flujos UOCT / pórticos (dejar constancia aunque no llegue a tiempo) | pendiente |
 | O7 | P1 | Validar vista "Dato real" y tabla gemelo vs real del visor (horas, tramos, cortes 80/60/40) | hecha (Oscar): evidencia bien usada (`resultados/qc_oscar/validacion_dato_real.md`). **Para Matii (visor):** la tabla sale casi toda roja porque el CTM marca 100 % sin fila; marcar rojo sólo si uno tiene taco (< 40 %) y el otro no (≥ 60 %), y usar media armónica en `linkR`. El taco fantasma en R_off/K_up se corrige en C2 |
+| O8 | P1 | Día completo 24 h (AM + PM) en ambos nudos: `gemelo/dia.py`, `configs/dia/`, selector "Punta AM / Día completo" en el visor, resumen por periodo y prueba de no traslado por periodo | hecha (Oscar), sobre la configuración C2: `resultados/<nudo>/dia/resumen.md`. Validado con `validar_dato_real.py --ventana dia`: acierta las horas con taco (08 y 17–18 h); falta la fila PM de Manquehue sur y sobra taco en Kennedy aguas abajo (`D_K`). Factores PM [SUPUESTO] |
 
 ## Comunes
 | # | P | Tarea | Responsable | Estado |
 |---|---|---|---|---|
 | C1 | P1 | Verificar `python -m gemelo.todo` y `npm run build` en cada PC | Todos | pendiente |
 | C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Benjamín | hecha: `docs/RECOMENDACION_COMUN.md` (mejor ajuste O3, propuesta AM en Manquehue sur, metering y ensanche para PM) |
-| C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | pendiente |
+| C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | hecha: `docs/FICHA.md` (cifras C2, SUMO, robustez, día 24 h; beneficio social con VST MDSF 2025; tarifas Costanera Norte). Pendiente M5 (Matii): enlazarla en README |
 | C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | pendiente |
 | C4 | P3 | Reto opcional El Cortijo | - | pendiente |
 | C5 | P3 | Acople CTM-SUMO por TraCI | - | pendiente |

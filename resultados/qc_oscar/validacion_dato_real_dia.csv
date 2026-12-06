@@ -1,0 +1,1057 @@
+hora,enlace,nombre,celdas,gemelo_visor,gemelo_armonica,real,real_calibracion_O3,dif_visor,clase_gemelo,clase_real,gemelo_en_flujo_libre
+00:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.883,,0.117,Fluido,Fluido,True
+00:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.889,,0.111,Fluido,Fluido,True
+00:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.881,,0.119,Fluido,Fluido,True
+00:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.889,,0.111,Fluido,Fluido,True
+00:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.987,,0.013,Fluido,Fluido,True
+00:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.943,,0.057,Fluido,Fluido,True
+00:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.968,,0.032,Fluido,Fluido,True
+00:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.878,,0.122,Fluido,Fluido,True
+00:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+00:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.921,,0.079,Fluido,Fluido,True
+00:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,1.017,,-0.017,Fluido,Fluido,True
+00:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+00:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.903,,0.097,Fluido,Fluido,True
+00:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.896,,0.104,Fluido,Fluido,True
+00:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.854,,0.146,Fluido,Fluido,True
+00:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,1.001,,-0.001,Fluido,Fluido,True
+00:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.948,,0.052,Fluido,Fluido,True
+00:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.977,,0.023,Fluido,Fluido,True
+00:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.888,,0.112,Fluido,Fluido,True
+00:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.897,,0.103,Fluido,Fluido,True
+00:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.917,,0.083,Fluido,Fluido,True
+00:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,1.021,,-0.021,Fluido,Fluido,True
+00:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.889,,0.111,Fluido,Fluido,True
+00:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.916,,0.084,Fluido,Fluido,True
+00:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.909,,0.091,Fluido,Fluido,True
+00:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.808,,0.192,Fluido,Fluido,True
+00:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.994,,0.006,Fluido,Fluido,True
+00:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.954,,0.046,Fluido,Fluido,True
+00:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.974,,0.026,Fluido,Fluido,True
+00:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+00:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.909,,0.091,Fluido,Fluido,True
+00:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.921,,0.079,Fluido,Fluido,True
+00:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,1.017,,-0.017,Fluido,Fluido,True
+00:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.884,,0.116,Fluido,Fluido,True
+00:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.914,,0.086,Fluido,Fluido,True
+00:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.908,,0.092,Fluido,Fluido,True
+00:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.76,,0.24,Fluido,Moderado,True
+00:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.967,,0.033,Fluido,Fluido,True
+00:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+00:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.968,,0.032,Fluido,Fluido,True
+00:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.908,,0.092,Fluido,Fluido,True
+00:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.917,,0.083,Fluido,Fluido,True
+00:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.931,,0.069,Fluido,Fluido,True
+00:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,1.0,,0.0,Fluido,Fluido,True
+01:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.874,,0.126,Fluido,Fluido,True
+01:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+01:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.896,,0.104,Fluido,Fluido,True
+01:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.711,,0.289,Fluido,Moderado,True
+01:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.923,,0.077,Fluido,Fluido,True
+01:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.957,,0.043,Fluido,Fluido,True
+01:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.96,,0.04,Fluido,Fluido,True
+01:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.923,,0.077,Fluido,Fluido,True
+01:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.92,,0.08,Fluido,Fluido,True
+01:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.925,,0.075,Fluido,Fluido,True
+01:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.97,,0.03,Fluido,Fluido,True
+01:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.869,,0.131,Fluido,Fluido,True
+01:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.885,,0.115,Fluido,Fluido,True
+01:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.883,,0.117,Fluido,Fluido,True
+01:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.666,,0.334,Fluido,Moderado,True
+01:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.885,,0.115,Fluido,Fluido,True
+01:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.964,,0.036,Fluido,Fluido,True
+01:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.959,,0.041,Fluido,Fluido,True
+01:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.931,,0.069,Fluido,Fluido,True
+01:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.924,,0.076,Fluido,Fluido,True
+01:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.921,,0.079,Fluido,Fluido,True
+01:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.936,,0.064,Fluido,Fluido,True
+01:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.875,,0.125,Fluido,Fluido,True
+01:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+01:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.886,,0.114,Fluido,Fluido,True
+01:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.644,,0.356,Fluido,Moderado,True
+01:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+01:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.979,,0.021,Fluido,Fluido,True
+01:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.977,,0.023,Fluido,Fluido,True
+01:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.939,,0.061,Fluido,Fluido,True
+01:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.937,,0.063,Fluido,Fluido,True
+01:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.915,,0.085,Fluido,Fluido,True
+01:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.912,,0.088,Fluido,Fluido,True
+01:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.894,,0.106,Fluido,Fluido,True
+01:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+01:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+01:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.645,,0.355,Fluido,Moderado,True
+01:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.88,,0.12,Fluido,Fluido,True
+01:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.998,,0.002,Fluido,Fluido,True
+01:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,1.001,,-0.001,Fluido,Fluido,True
+01:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.948,,0.052,Fluido,Fluido,True
+01:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.945,,0.055,Fluido,Fluido,True
+01:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.917,,0.083,Fluido,Fluido,True
+01:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.901,,0.099,Fluido,Fluido,True
+02:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.919,,0.081,Fluido,Fluido,True
+02:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.924,,0.076,Fluido,Fluido,True
+02:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.923,,0.077,Fluido,Fluido,True
+02:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.657,,0.343,Fluido,Moderado,True
+02:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.903,,0.097,Fluido,Fluido,True
+02:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,1.02,,-0.02,Fluido,Fluido,True
+02:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,1.015,,-0.015,Fluido,Fluido,True
+02:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.954,,0.046,Fluido,Fluido,True
+02:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.95,,0.05,Fluido,Fluido,True
+02:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.921,,0.079,Fluido,Fluido,True
+02:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.897,,0.103,Fluido,Fluido,True
+02:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.935,,0.065,Fluido,Fluido,True
+02:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.937,,0.063,Fluido,Fluido,True
+02:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.94,,0.06,Fluido,Fluido,True
+02:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.663,,0.337,Fluido,Moderado,True
+02:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.932,,0.068,Fluido,Fluido,True
+02:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,1.026,,-0.026,Fluido,Fluido,True
+02:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,1.003,,-0.003,Fluido,Fluido,True
+02:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.958,,0.042,Fluido,Fluido,True
+02:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.943,,0.057,Fluido,Fluido,True
+02:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.913,,0.087,Fluido,Fluido,True
+02:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.894,,0.106,Fluido,Fluido,True
+02:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.945,,0.055,Fluido,Fluido,True
+02:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.945,,0.055,Fluido,Fluido,True
+02:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.951,,0.049,Fluido,Fluido,True
+02:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.66,,0.34,Fluido,Moderado,True
+02:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.945,,0.055,Fluido,Fluido,True
+02:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,1.014,,-0.014,Fluido,Fluido,True
+02:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.958,,0.042,Fluido,Fluido,True
+02:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.966,,0.034,Fluido,Fluido,True
+02:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.938,,0.062,Fluido,Fluido,True
+02:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+02:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.894,,0.106,Fluido,Fluido,True
+02:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.943,,0.057,Fluido,Fluido,True
+02:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.939,,0.061,Fluido,Fluido,True
+02:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.947,,0.053,Fluido,Fluido,True
+02:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.655,,0.345,Fluido,Moderado,True
+02:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.946,,0.054,Fluido,Fluido,True
+02:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.981,,0.019,Fluido,Fluido,True
+02:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.89,,0.11,Fluido,Fluido,True
+02:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.974,,0.026,Fluido,Fluido,True
+02:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.932,,0.068,Fluido,Fluido,True
+02:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+02:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.888,,0.112,Fluido,Fluido,True
+03:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.941,,0.059,Fluido,Fluido,True
+03:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.93,,0.07,Fluido,Fluido,True
+03:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.941,,0.059,Fluido,Fluido,True
+03:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.655,,0.345,Fluido,Moderado,True
+03:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.935,,0.065,Fluido,Fluido,True
+03:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.939,,0.061,Fluido,Fluido,True
+03:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.809,,0.191,Fluido,Fluido,True
+03:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.977,,0.023,Fluido,Fluido,True
+03:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.922,,0.078,Fluido,Fluido,True
+03:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.816,,0.184,Fluido,Fluido,True
+03:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.882,,0.118,Fluido,Fluido,True
+03:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.94,,0.06,Fluido,Fluido,True
+03:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.926,,0.074,Fluido,Fluido,True
+03:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.941,,0.059,Fluido,Fluido,True
+03:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.657,,0.343,Fluido,Moderado,True
+03:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.933,,0.067,Fluido,Fluido,True
+03:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.898,,0.102,Fluido,Fluido,True
+03:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+03:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.973,,0.027,Fluido,Fluido,True
+03:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.91,,0.09,Fluido,Fluido,True
+03:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.762,,0.238,Fluido,Moderado,True
+03:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.873,,0.127,Fluido,Fluido,True
+03:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.946,,0.054,Fluido,Fluido,True
+03:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.933,,0.067,Fluido,Fluido,True
+03:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.947,,0.053,Fluido,Fluido,True
+03:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.661,,0.339,Fluido,Moderado,True
+03:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.938,,0.062,Fluido,Fluido,True
+03:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.874,,0.126,Fluido,Fluido,True
+03:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.695,,0.305,Fluido,Moderado,True
+03:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.965,,0.035,Fluido,Fluido,True
+03:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.901,,0.099,Fluido,Fluido,True
+03:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.723,,0.277,Fluido,Moderado,True
+03:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.871,,0.129,Fluido,Fluido,True
+03:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.951,,0.049,Fluido,Fluido,True
+03:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.939,,0.061,Fluido,Fluido,True
+03:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+03:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.659,,0.341,Fluido,Moderado,True
+03:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.943,,0.057,Fluido,Fluido,True
+03:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.864,,0.136,Fluido,Fluido,True
+03:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.677,,0.323,Fluido,Moderado,True
+03:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.955,,0.045,Fluido,Fluido,True
+03:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.895,,0.105,Fluido,Fluido,True
+03:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.717,,0.283,Fluido,Moderado,True
+03:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.878,,0.122,Fluido,Fluido,True
+04:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+04:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.943,,0.057,Fluido,Fluido,True
+04:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.961,,0.039,Fluido,Fluido,True
+04:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.653,,0.347,Fluido,Moderado,True
+04:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.946,,0.054,Fluido,Fluido,True
+04:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.864,,0.136,Fluido,Fluido,True
+04:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.67,,0.33,Fluido,Moderado,True
+04:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+04:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.894,,0.106,Fluido,Fluido,True
+04:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.734,,0.266,Fluido,Moderado,True
+04:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.884,,0.116,Fluido,Fluido,True
+04:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.952,,0.048,Fluido,Fluido,True
+04:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.935,,0.065,Fluido,Fluido,True
+04:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+04:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.642,,0.358,Fluido,Moderado,True
+04:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.939,,0.061,Fluido,Fluido,True
+04:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.862,,0.138,Fluido,Fluido,True
+04:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.672,,0.328,Fluido,Moderado,True
+04:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.953,,0.047,Fluido,Fluido,True
+04:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.9,,0.1,Fluido,Fluido,True
+04:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.755,,0.245,Fluido,Moderado,True
+04:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+04:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.949,,0.051,Fluido,Fluido,True
+04:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.924,,0.076,Fluido,Fluido,True
+04:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.947,,0.053,Fluido,Fluido,True
+04:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.636,,0.364,Fluido,Moderado,True
+04:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.924,,0.076,Fluido,Fluido,True
+04:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+04:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.671,,0.329,Fluido,Moderado,True
+04:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.949,,0.051,Fluido,Fluido,True
+04:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+04:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.755,,0.245,Fluido,Moderado,True
+04:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.882,,0.118,Fluido,Fluido,True
+04:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.948,,0.052,Fluido,Fluido,True
+04:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.916,,0.084,Fluido,Fluido,True
+04:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.94,,0.06,Fluido,Fluido,True
+04:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.646,,0.354,Fluido,Moderado,True
+04:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.914,,0.086,Fluido,Fluido,True
+04:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+04:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.68,,0.32,Fluido,Moderado,True
+04:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.946,,0.054,Fluido,Fluido,True
+04:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.885,,0.115,Fluido,Fluido,True
+04:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.731,,0.269,Fluido,Moderado,True
+04:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+05:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.955,,0.045,Fluido,Fluido,True
+05:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.926,,0.074,Fluido,Fluido,True
+05:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.948,,0.052,Fluido,Fluido,True
+05:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.66,,0.34,Fluido,Moderado,True
+05:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.917,,0.083,Fluido,Fluido,True
+05:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.864,,0.136,Fluido,Fluido,True
+05:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.689,,0.311,Fluido,Moderado,True
+05:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.947,,0.053,Fluido,Fluido,True
+05:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.872,,0.128,Fluido,Fluido,True
+05:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.699,,0.301,Fluido,Moderado,True
+05:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.845,,0.155,Fluido,Fluido,True
+05:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.969,,0.031,Fluido,Fluido,True
+05:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.952,,0.048,Fluido,Fluido,True
+05:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.971,,0.029,Fluido,Fluido,True
+05:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.67,,0.33,Fluido,Moderado,True
+05:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.926,,0.074,Fluido,Fluido,True
+05:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.869,,0.131,Fluido,Fluido,True
+05:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.697,,0.303,Fluido,Moderado,True
+05:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.944,,0.056,Fluido,Fluido,True
+05:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.868,,0.132,Fluido,Fluido,True
+05:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.693,,0.307,Fluido,Moderado,True
+05:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.842,,0.158,Fluido,Fluido,True
+05:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.982,,0.018,Fluido,Fluido,True
+05:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.979,,0.021,Fluido,Fluido,True
+05:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.995,,0.005,Fluido,Fluido,True
+05:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.668,,0.332,Fluido,Moderado,True
+05:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.936,,0.064,Fluido,Fluido,True
+05:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.868,,0.132,Fluido,Fluido,True
+05:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.697,,0.303,Fluido,Moderado,True
+05:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.941,,0.059,Fluido,Fluido,True
+05:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.884,,0.116,Fluido,Fluido,True
+05:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.746,,0.254,Fluido,Moderado,True
+05:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+05:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.991,,0.009,Fluido,Fluido,True
+05:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,1.0,,0.0,Fluido,Fluido,True
+05:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,1.014,,-0.014,Fluido,Fluido,True
+05:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.651,,0.349,Fluido,Moderado,True
+05:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.939,,0.061,Fluido,Fluido,True
+05:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.857,,0.143,Fluido,Fluido,True
+05:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.682,,0.318,Fluido,Moderado,True
+05:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.934,,0.066,Fluido,Fluido,True
+05:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.916,,0.084,Fluido,Fluido,True
+05:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.846,,0.154,Fluido,Fluido,True
+05:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.909,,0.091,Fluido,Fluido,True
+06:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.989,,0.011,Fluido,Fluido,True
+06:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,1.002,,-0.002,Fluido,Fluido,True
+06:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,1.015,,-0.015,Fluido,Fluido,True
+06:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.63,,0.37,Fluido,Moderado,True
+06:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.924,,0.076,Fluido,Fluido,True
+06:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.838,,0.162,Fluido,Fluido,True
+06:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.661,,0.339,Fluido,Moderado,True
+06:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.911,,0.089,Fluido,Fluido,True
+06:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.933,,0.067,Fluido,Fluido,True
+06:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.958,,0.042,Fluido,Fluido,True
+06:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.945,,0.055,Fluido,Fluido,True
+06:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.986,,0.014,Fluido,Fluido,True
+06:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,1.0,,0.0,Fluido,Fluido,True
+06:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,1.01,,-0.01,Fluido,Fluido,True
+06:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.635,,0.365,Fluido,Moderado,True
+06:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.914,,0.086,Fluido,Fluido,True
+06:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.83,,0.17,Fluido,Fluido,True
+06:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.656,,0.344,Fluido,Moderado,True
+06:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.879,,0.121,Fluido,Fluido,True
+06:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.912,,0.088,Fluido,Fluido,True
+06:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,1.04,,-0.04,Fluido,Fluido,True
+06:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.955,,0.045,Fluido,Fluido,True
+06:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.985,0.985,0.015,Fluido,Fluido,True
+06:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,1.0,1.0,0.0,Fluido,Fluido,True
+06:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,1.001,1.001,-0.001,Fluido,Fluido,True
+06:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.672,0.672,0.328,Fluido,Moderado,True
+06:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.909,0.909,0.091,Fluido,Fluido,True
+06:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.834,0.834,0.166,Fluido,Fluido,True
+06:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.681,0.681,0.319,Fluido,Moderado,True
+06:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.845,0.845,0.155,Fluido,Fluido,True
+06:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.869,0.869,0.131,Fluido,Fluido,True
+06:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,1.041,1.041,-0.041,Fluido,Fluido,True
+06:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.932,0.932,0.068,Fluido,Fluido,True
+06:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.987,0.987,0.013,Fluido,Fluido,True
+06:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,1.011,1.011,-0.011,Fluido,Fluido,True
+06:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.995,0.995,0.005,Fluido,Fluido,True
+06:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.725,0.725,0.275,Fluido,Moderado,True
+06:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.909,0.909,0.091,Fluido,Fluido,True
+06:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.846,0.846,0.154,Fluido,Fluido,True
+06:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.723,0.723,0.277,Fluido,Moderado,True
+06:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.803,0.803,0.197,Fluido,Fluido,True
+06:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.808,0.808,0.192,Fluido,Fluido,True
+06:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.968,0.968,0.032,Fluido,Fluido,True
+06:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.876,0.876,0.124,Fluido,Fluido,True
+07:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.983,0.983,0.017,Fluido,Fluido,True
+07:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,1.011,1.011,-0.011,Fluido,Fluido,True
+07:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.977,0.977,0.023,Fluido,Fluido,True
+07:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.765,0.765,0.235,Fluido,Moderado,True
+07:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.878,0.878,0.122,Fluido,Fluido,True
+07:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.801,0.801,0.199,Fluido,Fluido,True
+07:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.766,0.766,0.234,Fluido,Moderado,True
+07:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.712,0.712,0.288,Fluido,Moderado,True
+07:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.711,0.711,0.289,Fluido,Moderado,True
+07:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.85,0.85,0.15,Fluido,Fluido,True
+07:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.757,0.757,0.243,Fluido,Moderado,True
+07:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.961,0.961,0.039,Fluido,Fluido,True
+07:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.985,0.985,0.015,Fluido,Fluido,True
+07:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.933,0.933,0.067,Fluido,Fluido,True
+07:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.774,0.773,0.226,Fluido,Moderado,True
+07:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.826,0.826,0.174,Fluido,Fluido,True
+07:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.772,0.772,0.228,Fluido,Moderado,True
+07:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.77,0.77,0.23,Fluido,Moderado,True
+07:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.664,0.664,0.336,Fluido,Moderado,True
+07:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.664,0.664,0.336,Fluido,Moderado,True
+07:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.73,0.73,0.27,Fluido,Moderado,True
+07:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.68,0.68,0.32,Fluido,Moderado,True
+07:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.914,0.914,0.086,Fluido,Fluido,True
+07:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.911,0.911,0.089,Fluido,Fluido,True
+07:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.851,0.851,0.149,Fluido,Fluido,True
+07:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.744,0.744,0.256,Fluido,Moderado,True
+07:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.759,0.759,0.241,Fluido,Moderado,True
+07:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.722,0.722,0.278,Fluido,Moderado,True
+07:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.726,0.726,0.274,Fluido,Moderado,True
+07:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.627,0.627,0.373,Fluido,Moderado,True
+07:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.642,0.642,0.358,Fluido,Moderado,True
+07:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.667,0.667,0.333,Fluido,Moderado,True
+07:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.635,0.635,0.365,Fluido,Moderado,True
+07:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.842,0.842,0.158,Fluido,Fluido,True
+07:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.793,0.793,0.207,Fluido,Moderado,True
+07:45,K_dn,Kennedy expresa (poniente de Manquehue),13,0.911,0.819,0.736,0.736,0.175,Fluido,Moderado,False
+07:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.697,0.697,0.303,Fluido,Moderado,True
+07:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.689,0.689,0.311,Fluido,Moderado,True
+07:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.658,0.658,0.342,Fluido,Moderado,True
+07:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,0.945,0.942,0.63,0.63,0.315,Fluido,Moderado,False
+07:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.586,0.586,0.414,Fluido,Lento,True
+07:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.65,0.65,0.35,Fluido,Moderado,True
+07:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.669,0.669,0.331,Fluido,Moderado,True
+07:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.642,0.642,0.358,Fluido,Moderado,True
+08:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.76,0.76,0.24,Fluido,Moderado,True
+08:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.663,0.663,0.337,Fluido,Moderado,True
+08:00,K_dn,Kennedy expresa (poniente de Manquehue),13,0.409,0.377,0.619,0.619,-0.21,Lento,Moderado,False
+08:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.652,0.652,0.348,Fluido,Moderado,True
+08:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.621,0.621,0.379,Fluido,Moderado,True
+08:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.581,0.581,0.419,Fluido,Lento,True
+08:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,0.311,0.24,0.507,0.507,-0.196,Congestionado,Lento,False
+08:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.555,0.555,0.445,Fluido,Lento,True
+08:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.674,0.674,0.326,Fluido,Moderado,True
+08:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.717,0.717,0.283,Fluido,Moderado,True
+08:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.684,0.684,0.316,Fluido,Moderado,True
+08:15,K_up,Kennedy expresa (oriente de Manquehue),13,0.91,0.773,0.695,0.695,0.215,Fluido,Moderado,False
+08:15,K_mid,Kennedy expresa bajo Manquehue,3,0.188,0.188,0.568,0.568,-0.38,Congestionado,Lento,False
+08:15,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.538,0.538,-0.184,Congestionado,Lento,False
+08:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.636,0.636,0.364,Fluido,Moderado,True
+08:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.572,0.572,0.428,Fluido,Lento,True
+08:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,0.945,0.91,0.506,0.506,0.439,Fluido,Lento,False
+08:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,0.163,0.163,0.391,0.391,-0.228,Congestionado,Congestionado,False
+08:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.524,0.524,0.476,Fluido,Lento,True
+08:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.695,0.695,0.305,Fluido,Moderado,True
+08:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.782,0.782,0.218,Fluido,Moderado,True
+08:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.726,0.726,0.274,Fluido,Moderado,True
+08:30,K_up,Kennedy expresa (oriente de Manquehue),13,0.562,0.365,0.675,0.675,-0.113,Lento,Moderado,False
+08:30,K_mid,Kennedy expresa bajo Manquehue,3,0.188,0.188,0.537,0.537,-0.349,Congestionado,Lento,False
+08:30,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.519,0.519,-0.165,Congestionado,Lento,False
+08:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.659,0.659,0.341,Fluido,Moderado,True
+08:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.569,0.569,0.431,Fluido,Lento,True
+08:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.468,0.468,0.532,Fluido,Lento,True
+08:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,0.216,0.203,0.323,0.323,-0.107,Congestionado,Congestionado,False
+08:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.503,0.503,0.497,Fluido,Lento,True
+08:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.704,0.704,0.296,Fluido,Moderado,True
+08:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.822,0.822,0.178,Fluido,Fluido,True
+08:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.747,0.747,0.253,Fluido,Moderado,True
+08:45,K_up,Kennedy expresa (oriente de Manquehue),13,0.313,0.272,0.722,0.722,-0.409,Congestionado,Moderado,False
+08:45,K_mid,Kennedy expresa bajo Manquehue,3,0.204,0.204,0.599,0.599,-0.395,Congestionado,Lento,False
+08:45,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.576,0.576,-0.222,Congestionado,Lento,False
+08:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.715,0.715,0.285,Fluido,Moderado,True
+08:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.604,0.604,0.396,Fluido,Moderado,True
+08:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.492,0.492,0.508,Fluido,Lento,True
+08:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.338,0.338,0.662,Fluido,Congestionado,True
+08:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.498,0.498,0.502,Fluido,Lento,True
+08:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.702,0.702,0.298,Fluido,Moderado,True
+08:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.836,0.836,0.164,Fluido,Fluido,True
+08:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.746,0.746,0.254,Fluido,Moderado,True
+09:00,K_up,Kennedy expresa (oriente de Manquehue),13,0.474,0.348,0.797,0.797,-0.323,Lento,Moderado,False
+09:00,K_mid,Kennedy expresa bajo Manquehue,3,0.216,0.216,0.709,0.709,-0.493,Congestionado,Moderado,False
+09:00,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.678,0.678,-0.324,Congestionado,Moderado,False
+09:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.777,0.777,0.223,Fluido,Moderado,True
+09:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.663,0.663,0.337,Fluido,Moderado,True
+09:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.563,0.563,0.437,Fluido,Lento,True
+09:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.39,0.39,0.61,Fluido,Congestionado,True
+09:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.514,0.514,0.486,Fluido,Lento,True
+09:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.692,0.692,0.308,Fluido,Moderado,True
+09:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.828,0.828,0.172,Fluido,Fluido,True
+09:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.739,0.739,0.261,Fluido,Moderado,True
+09:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.872,0.872,0.128,Fluido,Fluido,True
+09:15,K_mid,Kennedy expresa bajo Manquehue,3,0.889,0.858,0.831,0.831,0.058,Fluido,Fluido,False
+09:15,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.791,0.791,-0.437,Congestionado,Moderado,False
+09:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.84,0.84,0.16,Fluido,Fluido,True
+09:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.722,0.722,0.278,Fluido,Moderado,True
+09:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.635,0.635,0.365,Fluido,Moderado,True
+09:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.49,0.49,0.51,Fluido,Lento,True
+09:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.546,0.546,0.454,Fluido,Lento,True
+09:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.68,0.68,0.32,Fluido,Moderado,True
+09:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.832,0.832,0.168,Fluido,Fluido,True
+09:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.73,0.73,0.27,Fluido,Moderado,True
+09:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.92,,0.08,Fluido,Fluido,True
+09:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.926,,0.074,Fluido,Fluido,True
+09:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.878,,0.122,Fluido,Fluido,True
+09:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.882,,0.118,Fluido,Fluido,True
+09:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.765,,0.235,Fluido,Moderado,True
+09:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.684,,0.316,Fluido,Moderado,True
+09:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.595,,0.405,Fluido,Lento,True
+09:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.575,,0.425,Fluido,Lento,True
+09:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.677,,0.323,Fluido,Moderado,True
+09:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.846,,0.154,Fluido,Fluido,True
+09:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.731,,0.269,Fluido,Moderado,True
+09:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.934,,0.066,Fluido,Fluido,True
+09:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.958,,0.042,Fluido,Fluido,True
+09:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.91,,0.09,Fluido,Fluido,True
+09:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.904,,0.096,Fluido,Fluido,True
+09:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.788,,0.212,Fluido,Moderado,True
+09:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.709,,0.291,Fluido,Moderado,True
+09:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.687,,0.313,Fluido,Moderado,True
+09:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.616,,0.384,Fluido,Moderado,True
+09:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.69,,0.31,Fluido,Moderado,True
+09:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.869,,0.131,Fluido,Fluido,True
+09:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.747,,0.253,Fluido,Moderado,True
+10:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.923,,0.077,Fluido,Fluido,True
+10:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.947,,0.053,Fluido,Fluido,True
+10:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.905,,0.095,Fluido,Fluido,True
+10:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.91,,0.09,Fluido,Fluido,True
+10:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.799,,0.201,Fluido,Moderado,True
+10:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.737,,0.263,Fluido,Moderado,True
+10:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.768,,0.232,Fluido,Moderado,True
+10:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.683,,0.317,Fluido,Moderado,True
+10:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.739,,0.261,Fluido,Moderado,True
+10:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.895,,0.105,Fluido,Fluido,True
+10:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.8,,0.2,Fluido,Fluido,True
+10:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.902,,0.098,Fluido,Fluido,True
+10:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.916,,0.084,Fluido,Fluido,True
+10:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.88,,0.12,Fluido,Fluido,True
+10:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.908,,0.092,Fluido,Fluido,True
+10:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.797,,0.203,Fluido,Moderado,True
+10:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.727,,0.273,Fluido,Moderado,True
+10:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.833,,0.167,Fluido,Fluido,True
+10:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.716,,0.284,Fluido,Moderado,True
+10:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.755,,0.245,Fluido,Moderado,True
+10:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.906,,0.094,Fluido,Fluido,True
+10:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.8,,0.2,Fluido,Fluido,True
+10:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.89,,0.11,Fluido,Fluido,True
+10:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+10:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.867,,0.133,Fluido,Fluido,True
+10:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.904,,0.096,Fluido,Fluido,True
+10:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.802,,0.198,Fluido,Fluido,True
+10:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.711,,0.289,Fluido,Moderado,True
+10:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+10:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.742,,0.258,Fluido,Moderado,True
+10:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.771,,0.229,Fluido,Moderado,True
+10:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.891,,0.109,Fluido,Fluido,True
+10:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.781,,0.219,Fluido,Moderado,True
+10:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.891,,0.109,Fluido,Fluido,True
+10:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+10:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+10:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.899,,0.101,Fluido,Fluido,True
+10:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.805,,0.195,Fluido,Fluido,True
+10:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.697,,0.303,Fluido,Moderado,True
+10:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.917,,0.083,Fluido,Fluido,True
+10:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.757,,0.243,Fluido,Moderado,True
+10:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.779,,0.221,Fluido,Moderado,True
+10:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.862,,0.138,Fluido,Fluido,True
+10:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.751,,0.249,Fluido,Moderado,True
+11:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.898,,0.102,Fluido,Fluido,True
+11:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.916,,0.084,Fluido,Fluido,True
+11:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.88,,0.12,Fluido,Fluido,True
+11:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.896,,0.104,Fluido,Fluido,True
+11:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.799,,0.201,Fluido,Moderado,True
+11:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.682,,0.318,Fluido,Moderado,True
+11:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.929,,0.071,Fluido,Fluido,True
+11:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.755,,0.245,Fluido,Moderado,True
+11:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.783,,0.217,Fluido,Moderado,True
+11:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.845,,0.155,Fluido,Fluido,True
+11:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.717,,0.283,Fluido,Moderado,True
+11:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.902,,0.098,Fluido,Fluido,True
+11:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.926,,0.074,Fluido,Fluido,True
+11:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+11:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.893,,0.107,Fluido,Fluido,True
+11:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.79,,0.21,Fluido,Moderado,True
+11:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.668,,0.332,Fluido,Moderado,True
+11:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.917,,0.083,Fluido,Fluido,True
+11:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+11:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.783,,0.217,Fluido,Moderado,True
+11:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.844,,0.156,Fluido,Fluido,True
+11:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.7,,0.3,Fluido,Moderado,True
+11:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.895,,0.105,Fluido,Fluido,True
+11:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.92,,0.08,Fluido,Fluido,True
+11:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.884,,0.116,Fluido,Fluido,True
+11:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.893,,0.107,Fluido,Fluido,True
+11:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.774,,0.226,Fluido,Moderado,True
+11:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.654,,0.346,Fluido,Moderado,True
+11:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.893,,0.107,Fluido,Fluido,True
+11:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.714,,0.286,Fluido,Moderado,True
+11:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.769,,0.231,Fluido,Moderado,True
+11:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.854,,0.146,Fluido,Fluido,True
+11:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.701,,0.299,Fluido,Moderado,True
+11:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.888,,0.112,Fluido,Fluido,True
+11:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.905,,0.095,Fluido,Fluido,True
+11:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.87,,0.13,Fluido,Fluido,True
+11:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.896,,0.104,Fluido,Fluido,True
+11:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.756,,0.244,Fluido,Moderado,True
+11:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.653,,0.347,Fluido,Moderado,True
+11:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.864,,0.136,Fluido,Fluido,True
+11:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.682,,0.318,Fluido,Moderado,True
+11:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.746,,0.254,Fluido,Moderado,True
+11:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.871,,0.129,Fluido,Fluido,True
+11:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.712,,0.288,Fluido,Moderado,True
+12:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.88,,0.12,Fluido,Fluido,True
+12:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.894,,0.106,Fluido,Fluido,True
+12:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.858,,0.142,Fluido,Fluido,True
+12:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.903,,0.097,Fluido,Fluido,True
+12:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.74,,0.26,Fluido,Moderado,True
+12:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.657,,0.343,Fluido,Moderado,True
+12:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.841,,0.159,Fluido,Fluido,True
+12:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.644,,0.356,Fluido,Moderado,True
+12:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.714,,0.286,Fluido,Moderado,True
+12:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.877,,0.123,Fluido,Fluido,True
+12:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.724,,0.276,Fluido,Moderado,True
+12:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.877,,0.123,Fluido,Fluido,True
+12:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.885,,0.115,Fluido,Fluido,True
+12:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.85,,0.15,Fluido,Fluido,True
+12:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.908,,0.092,Fluido,Fluido,True
+12:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.732,,0.268,Fluido,Moderado,True
+12:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.664,,0.336,Fluido,Moderado,True
+12:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.814,,0.186,Fluido,Fluido,True
+12:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.614,,0.386,Fluido,Moderado,True
+12:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.677,,0.323,Fluido,Moderado,True
+12:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.867,,0.133,Fluido,Fluido,True
+12:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.721,,0.279,Fluido,Moderado,True
+12:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.878,,0.122,Fluido,Fluido,True
+12:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.885,,0.115,Fluido,Fluido,True
+12:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.847,,0.153,Fluido,Fluido,True
+12:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.912,,0.088,Fluido,Fluido,True
+12:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.72,,0.28,Fluido,Moderado,True
+12:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.67,,0.33,Fluido,Moderado,True
+12:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.787,,0.213,Fluido,Moderado,True
+12:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.582,,0.418,Fluido,Lento,True
+12:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.647,,0.353,Fluido,Moderado,True
+12:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.852,,0.148,Fluido,Fluido,True
+12:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.715,,0.285,Fluido,Moderado,True
+12:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.884,,0.116,Fluido,Fluido,True
+12:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.896,,0.104,Fluido,Fluido,True
+12:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.853,,0.147,Fluido,Fluido,True
+12:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.904,,0.096,Fluido,Fluido,True
+12:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.703,,0.297,Fluido,Moderado,True
+12:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.67,,0.33,Fluido,Moderado,True
+12:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.749,,0.251,Fluido,Moderado,True
+12:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.564,,0.436,Fluido,Lento,True
+12:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.636,,0.364,Fluido,Moderado,True
+12:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.831,,0.169,Fluido,Fluido,True
+12:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.705,,0.295,Fluido,Moderado,True
+13:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.889,,0.111,Fluido,Fluido,True
+13:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.903,,0.097,Fluido,Fluido,True
+13:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.857,,0.143,Fluido,Fluido,True
+13:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.889,,0.111,Fluido,Fluido,True
+13:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.686,,0.314,Fluido,Moderado,True
+13:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.657,,0.343,Fluido,Moderado,True
+13:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.706,,0.294,Fluido,Moderado,True
+13:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.56,,0.44,Fluido,Lento,True
+13:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.638,,0.362,Fluido,Moderado,True
+13:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.822,,0.178,Fluido,Fluido,True
+13:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.694,,0.306,Fluido,Moderado,True
+13:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.883,,0.117,Fluido,Fluido,True
+13:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.896,,0.104,Fluido,Fluido,True
+13:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.849,,0.151,Fluido,Fluido,True
+13:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.872,,0.128,Fluido,Fluido,True
+13:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.665,,0.335,Fluido,Moderado,True
+13:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.644,,0.356,Fluido,Moderado,True
+13:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.661,,0.339,Fluido,Moderado,True
+13:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.563,,0.437,Fluido,Lento,True
+13:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.653,,0.347,Fluido,Moderado,True
+13:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.816,,0.184,Fluido,Fluido,True
+13:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.691,,0.309,Fluido,Moderado,True
+13:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.878,,0.122,Fluido,Fluido,True
+13:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.885,,0.115,Fluido,Fluido,True
+13:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.838,,0.162,Fluido,Fluido,True
+13:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.85,,0.15,Fluido,Fluido,True
+13:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.655,,0.345,Fluido,Moderado,True
+13:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.64,,0.36,Fluido,Moderado,True
+13:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.63,,0.37,Fluido,Moderado,True
+13:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.563,,0.437,Fluido,Lento,True
+13:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.666,,0.334,Fluido,Moderado,True
+13:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.803,,0.197,Fluido,Fluido,True
+13:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.693,,0.307,Fluido,Moderado,True
+13:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.869,,0.131,Fluido,Fluido,True
+13:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.871,,0.129,Fluido,Fluido,True
+13:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.827,,0.173,Fluido,Fluido,True
+13:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.833,,0.167,Fluido,Fluido,True
+13:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.657,,0.343,Fluido,Moderado,True
+13:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.648,,0.352,Fluido,Moderado,True
+13:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.625,,0.375,Fluido,Moderado,True
+13:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.567,,0.433,Fluido,Lento,True
+13:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.673,,0.327,Fluido,Moderado,True
+13:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.796,,0.204,Fluido,Moderado,True
+13:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.702,,0.298,Fluido,Moderado,True
+14:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.864,,0.136,Fluido,Fluido,True
+14:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+14:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.821,,0.179,Fluido,Fluido,True
+14:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.825,,0.175,Fluido,Fluido,True
+14:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.672,,0.328,Fluido,Moderado,True
+14:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.663,,0.337,Fluido,Moderado,True
+14:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.63,,0.37,Fluido,Moderado,True
+14:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.574,,0.426,Fluido,Lento,True
+14:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.672,,0.328,Fluido,Moderado,True
+14:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.779,,0.221,Fluido,Moderado,True
+14:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.715,,0.285,Fluido,Moderado,True
+14:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.865,,0.135,Fluido,Fluido,True
+14:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+14:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.821,,0.179,Fluido,Fluido,True
+14:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.823,,0.177,Fluido,Fluido,True
+14:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.684,,0.316,Fluido,Moderado,True
+14:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.679,,0.321,Fluido,Moderado,True
+14:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.655,,0.345,Fluido,Moderado,True
+14:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.579,,0.421,Fluido,Lento,True
+14:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.671,,0.329,Fluido,Moderado,True
+14:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.774,,0.226,Fluido,Moderado,True
+14:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.722,,0.278,Fluido,Moderado,True
+14:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.865,,0.135,Fluido,Fluido,True
+14:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.865,,0.135,Fluido,Fluido,True
+14:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.823,,0.177,Fluido,Fluido,True
+14:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.836,,0.164,Fluido,Fluido,True
+14:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.69,,0.31,Fluido,Moderado,True
+14:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.686,,0.314,Fluido,Moderado,True
+14:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.67,,0.33,Fluido,Moderado,True
+14:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.58,,0.42,Fluido,Lento,True
+14:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.672,,0.328,Fluido,Moderado,True
+14:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.792,,0.208,Fluido,Moderado,True
+14:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.729,,0.271,Fluido,Moderado,True
+14:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.865,,0.135,Fluido,Fluido,True
+14:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.869,,0.131,Fluido,Fluido,True
+14:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.826,,0.174,Fluido,Fluido,True
+14:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.867,,0.133,Fluido,Fluido,True
+14:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.692,,0.308,Fluido,Moderado,True
+14:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.688,,0.312,Fluido,Moderado,True
+14:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.677,,0.323,Fluido,Moderado,True
+14:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.583,,0.417,Fluido,Lento,True
+14:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.671,,0.329,Fluido,Moderado,True
+14:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.819,,0.181,Fluido,Fluido,True
+14:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.735,,0.265,Fluido,Moderado,True
+15:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.857,,0.143,Fluido,Fluido,True
+15:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+15:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.822,,0.178,Fluido,Fluido,True
+15:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.891,,0.109,Fluido,Fluido,True
+15:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.687,,0.313,Fluido,Moderado,True
+15:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.681,,0.319,Fluido,Moderado,True
+15:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.679,,0.321,Fluido,Moderado,True
+15:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.588,,0.412,Fluido,Lento,True
+15:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.675,,0.325,Fluido,Moderado,True
+15:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.843,,0.157,Fluido,Fluido,True
+15:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.74,,0.26,Fluido,Moderado,True
+15:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.852,,0.148,Fluido,Fluido,True
+15:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.855,,0.145,Fluido,Fluido,True
+15:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.814,,0.186,Fluido,Fluido,True
+15:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.906,,0.094,Fluido,Fluido,True
+15:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.682,,0.318,Fluido,Moderado,True
+15:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.672,,0.328,Fluido,Moderado,True
+15:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.667,,0.333,Fluido,Moderado,True
+15:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.591,,0.409,Fluido,Lento,True
+15:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.673,,0.327,Fluido,Moderado,True
+15:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.856,,0.144,Fluido,Fluido,True
+15:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+15:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.842,,0.158,Fluido,Fluido,True
+15:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.843,,0.157,Fluido,Fluido,True
+15:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.801,,0.199,Fluido,Fluido,True
+15:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.902,,0.098,Fluido,Fluido,True
+15:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.667,,0.333,Fluido,Moderado,True
+15:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.658,,0.342,Fluido,Moderado,True
+15:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.645,,0.355,Fluido,Moderado,True
+15:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.589,,0.411,Fluido,Lento,True
+15:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.665,,0.335,Fluido,Moderado,True
+15:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.846,,0.154,Fluido,Fluido,True
+15:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.726,,0.274,Fluido,Moderado,True
+15:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.836,,0.164,Fluido,Fluido,True
+15:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.829,,0.171,Fluido,Fluido,True
+15:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.787,,0.213,Fluido,Moderado,True
+15:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.873,,0.127,Fluido,Fluido,True
+15:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.648,,0.352,Fluido,Moderado,True
+15:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.638,,0.362,Fluido,Moderado,True
+15:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.616,,0.384,Fluido,Moderado,True
+15:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.586,,0.414,Fluido,Lento,True
+15:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.659,,0.341,Fluido,Moderado,True
+15:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.814,,0.186,Fluido,Fluido,True
+15:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.694,,0.306,Fluido,Moderado,True
+16:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.827,,0.173,Fluido,Fluido,True
+16:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.808,,0.192,Fluido,Fluido,True
+16:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.765,,0.235,Fluido,Moderado,True
+16:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.823,,0.177,Fluido,Fluido,True
+16:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.619,,0.381,Fluido,Moderado,True
+16:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.602,,0.398,Fluido,Moderado,True
+16:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.57,,0.43,Fluido,Lento,True
+16:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.543,,0.457,Fluido,Lento,True
+16:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.62,,0.38,Fluido,Moderado,True
+16:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.769,,0.231,Fluido,Moderado,True
+16:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.639,,0.361,Fluido,Moderado,True
+16:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.814,,0.186,Fluido,Fluido,True
+16:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.782,,0.218,Fluido,Moderado,True
+16:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+16:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.77,,0.23,Fluido,Moderado,True
+16:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.58,,0.42,Fluido,Lento,True
+16:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.577,,0.423,Fluido,Lento,True
+16:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.517,,0.483,Fluido,Lento,True
+16:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.522,,0.478,Fluido,Lento,True
+16:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.62,,0.38,Fluido,Moderado,True
+16:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.733,,0.267,Fluido,Moderado,True
+16:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.616,,0.384,Fluido,Moderado,True
+16:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.799,,0.201,Fluido,Moderado,True
+16:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.758,,0.242,Fluido,Moderado,True
+16:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.716,,0.284,Fluido,Moderado,True
+16:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.734,,0.266,Fluido,Moderado,True
+16:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.541,,0.459,Fluido,Lento,True
+16:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.553,,0.447,Fluido,Lento,True
+16:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.464,,0.536,Fluido,Lento,True
+16:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.509,,0.491,Fluido,Lento,True
+16:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.62,,0.38,Fluido,Moderado,True
+16:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.716,,0.284,Fluido,Moderado,True
+16:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.61,,0.39,Fluido,Moderado,True
+16:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.778,,0.222,Fluido,Moderado,True
+16:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.729,,0.271,Fluido,Moderado,True
+16:45,K_dn,Kennedy expresa (poniente de Manquehue),13,0.993,0.992,0.69,,0.303,Fluido,Moderado,False
+16:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.716,,0.284,Fluido,Moderado,True
+16:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.507,,0.493,Fluido,Lento,True
+16:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.538,,0.462,Fluido,Lento,True
+16:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.422,,0.578,Fluido,Lento,True
+16:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.488,,0.512,Fluido,Lento,True
+16:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.62,,0.38,Fluido,Moderado,True
+16:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.712,,0.288,Fluido,Moderado,True
+16:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.61,,0.39,Fluido,Moderado,True
+17:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.763,,0.237,Fluido,Moderado,True
+17:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.707,,0.293,Fluido,Moderado,True
+17:00,K_dn,Kennedy expresa (poniente de Manquehue),13,0.912,0.821,0.673,,0.239,Fluido,Moderado,False
+17:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.723,,0.277,Fluido,Moderado,True
+17:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.49,,0.51,Fluido,Lento,True
+17:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.533,,0.467,Fluido,Lento,True
+17:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.396,,0.604,Fluido,Congestionado,True
+17:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.482,,0.518,Fluido,Lento,True
+17:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.62,,0.38,Fluido,Moderado,True
+17:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.721,,0.279,Fluido,Moderado,True
+17:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.616,,0.384,Fluido,Moderado,True
+17:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.754,,0.246,Fluido,Moderado,True
+17:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.694,,0.306,Fluido,Moderado,True
+17:15,K_dn,Kennedy expresa (poniente de Manquehue),13,0.708,0.554,0.662,,0.046,Moderado,Moderado,False
+17:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.739,,0.261,Fluido,Moderado,True
+17:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.483,,0.517,Fluido,Lento,True
+17:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.538,,0.462,Fluido,Lento,True
+17:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.391,,0.609,Fluido,Congestionado,True
+17:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.477,,0.523,Fluido,Lento,True
+17:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.612,,0.388,Fluido,Moderado,True
+17:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.723,,0.277,Fluido,Moderado,True
+17:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.619,,0.381,Fluido,Moderado,True
+17:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.748,,0.252,Fluido,Moderado,True
+17:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.684,,0.316,Fluido,Moderado,True
+17:30,K_dn,Kennedy expresa (poniente de Manquehue),13,0.38,0.368,0.65,,-0.27,Congestionado,Moderado,False
+17:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.752,,0.248,Fluido,Moderado,True
+17:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.488,,0.512,Fluido,Lento,True
+17:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.543,,0.457,Fluido,Lento,True
+17:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.392,,0.608,Fluido,Congestionado,True
+17:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.466,,0.534,Fluido,Lento,True
+17:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.596,,0.404,Fluido,Lento,True
+17:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.712,,0.288,Fluido,Moderado,True
+17:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.619,,0.381,Fluido,Moderado,True
+17:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.745,,0.255,Fluido,Moderado,True
+17:45,K_mid,Kennedy expresa bajo Manquehue,3,0.224,0.219,0.673,,-0.449,Congestionado,Moderado,False
+17:45,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.636,,-0.282,Congestionado,Moderado,False
+17:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.758,,0.242,Fluido,Moderado,True
+17:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.495,,0.505,Fluido,Lento,True
+17:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.546,,0.454,Fluido,Lento,True
+17:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.393,,0.607,Fluido,Congestionado,True
+17:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.465,,0.535,Fluido,Lento,True
+17:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.578,,0.422,Fluido,Lento,True
+17:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.695,,0.305,Fluido,Moderado,True
+17:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.609,,0.391,Fluido,Moderado,True
+18:00,K_up,Kennedy expresa (oriente de Manquehue),13,0.857,0.67,0.743,,0.114,Fluido,Moderado,False
+18:00,K_mid,Kennedy expresa bajo Manquehue,3,0.2,0.2,0.663,,-0.463,Congestionado,Moderado,False
+18:00,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.62,,-0.266,Congestionado,Moderado,False
+18:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.759,,0.241,Fluido,Moderado,True
+18:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.503,,0.497,Fluido,Lento,True
+18:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.543,,0.457,Fluido,Lento,True
+18:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.394,,0.606,Fluido,Congestionado,True
+18:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.458,,0.542,Fluido,Lento,True
+18:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.563,,0.437,Fluido,Lento,True
+18:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.679,,0.321,Fluido,Moderado,True
+18:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.601,,0.399,Fluido,Moderado,True
+18:15,K_up,Kennedy expresa (oriente de Manquehue),13,0.777,0.549,0.74,,0.037,Moderado,Moderado,False
+18:15,K_mid,Kennedy expresa bajo Manquehue,3,0.201,0.201,0.652,,-0.451,Congestionado,Moderado,False
+18:15,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.604,,-0.25,Congestionado,Moderado,False
+18:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.763,,0.237,Fluido,Moderado,True
+18:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.514,,0.486,Fluido,Lento,True
+18:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.542,,0.458,Fluido,Lento,True
+18:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.396,,0.604,Fluido,Congestionado,True
+18:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.463,,0.537,Fluido,Lento,True
+18:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.557,,0.443,Fluido,Lento,True
+18:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.671,,0.329,Fluido,Moderado,True
+18:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.599,,0.401,Fluido,Lento,True
+18:30,K_up,Kennedy expresa (oriente de Manquehue),13,0.787,0.574,0.741,,0.046,Moderado,Moderado,False
+18:30,K_mid,Kennedy expresa bajo Manquehue,3,0.205,0.205,0.654,,-0.449,Congestionado,Moderado,False
+18:30,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.605,,-0.251,Congestionado,Moderado,False
+18:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.779,,0.221,Fluido,Moderado,True
+18:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.532,,0.468,Fluido,Lento,True
+18:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.558,,0.442,Fluido,Lento,True
+18:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.418,,0.582,Fluido,Lento,True
+18:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.474,,0.526,Fluido,Lento,True
+18:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.561,,0.439,Fluido,Lento,True
+18:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.678,,0.322,Fluido,Moderado,True
+18:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.605,,0.395,Fluido,Moderado,True
+18:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.747,,0.253,Fluido,Moderado,True
+18:45,K_mid,Kennedy expresa bajo Manquehue,3,0.212,0.212,0.667,,-0.455,Congestionado,Moderado,False
+18:45,K_dn,Kennedy expresa (poniente de Manquehue),13,0.354,0.354,0.622,,-0.268,Congestionado,Moderado,False
+18:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.802,,0.198,Fluido,Fluido,True
+18:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.559,,0.441,Fluido,Lento,True
+18:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.598,,0.402,Fluido,Lento,True
+18:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.455,,0.545,Fluido,Lento,True
+18:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.497,,0.503,Fluido,Lento,True
+18:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.578,,0.422,Fluido,Lento,True
+18:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.701,,0.299,Fluido,Moderado,True
+18:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.626,,0.374,Fluido,Moderado,True
+19:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.758,,0.242,Fluido,Moderado,True
+19:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.694,,0.306,Fluido,Moderado,True
+19:00,K_dn,Kennedy expresa (poniente de Manquehue),13,0.529,0.435,0.652,,-0.123,Lento,Moderado,False
+19:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.827,,0.173,Fluido,Fluido,True
+19:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.581,,0.419,Fluido,Lento,True
+19:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.659,,0.341,Fluido,Moderado,True
+19:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.514,,0.486,Fluido,Lento,True
+19:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.536,,0.464,Fluido,Lento,True
+19:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.612,,0.388,Fluido,Moderado,True
+19:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+19:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.671,,0.329,Fluido,Moderado,True
+19:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.773,,0.227,Fluido,Moderado,True
+19:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.727,,0.273,Fluido,Moderado,True
+19:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.684,,0.316,Fluido,Moderado,True
+19:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.847,,0.153,Fluido,Fluido,True
+19:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.597,,0.403,Fluido,Lento,True
+19:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.696,,0.304,Fluido,Moderado,True
+19:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.573,,0.427,Fluido,Lento,True
+19:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.563,,0.437,Fluido,Lento,True
+19:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.635,,0.365,Fluido,Moderado,True
+19:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.77,,0.23,Fluido,Moderado,True
+19:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.696,,0.304,Fluido,Moderado,True
+19:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.788,,0.212,Fluido,Moderado,True
+19:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.758,,0.242,Fluido,Moderado,True
+19:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.717,,0.283,Fluido,Moderado,True
+19:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.86,,0.14,Fluido,Fluido,True
+19:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.602,,0.398,Fluido,Moderado,True
+19:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.72,,0.28,Fluido,Moderado,True
+19:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.633,,0.367,Fluido,Moderado,True
+19:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.572,,0.428,Fluido,Lento,True
+19:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.658,,0.342,Fluido,Moderado,True
+19:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.8,,0.2,Fluido,Fluido,True
+19:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.728,,0.272,Fluido,Moderado,True
+19:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.8,,0.2,Fluido,Fluido,True
+19:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.78,,0.22,Fluido,Moderado,True
+19:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.737,,0.263,Fluido,Moderado,True
+19:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.867,,0.133,Fluido,Fluido,True
+19:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.602,,0.398,Fluido,Moderado,True
+19:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.73,,0.27,Fluido,Moderado,True
+19:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.69,,0.31,Fluido,Moderado,True
+19:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.578,,0.422,Fluido,Lento,True
+19:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.682,,0.318,Fluido,Moderado,True
+19:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.824,,0.176,Fluido,Fluido,True
+19:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.752,,0.248,Fluido,Moderado,True
+20:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.806,,0.194,Fluido,Fluido,True
+20:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.787,,0.213,Fluido,Moderado,True
+20:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.746,,0.254,Fluido,Moderado,True
+20:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.879,,0.121,Fluido,Fluido,True
+20:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.601,,0.399,Fluido,Moderado,True
+20:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.732,,0.268,Fluido,Moderado,True
+20:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+20:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.584,,0.416,Fluido,Lento,True
+20:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.71,,0.29,Fluido,Moderado,True
+20:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.835,,0.165,Fluido,Fluido,True
+20:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.786,,0.214,Fluido,Moderado,True
+20:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.811,,0.189,Fluido,Fluido,True
+20:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.791,,0.209,Fluido,Moderado,True
+20:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.75,,0.25,Fluido,Moderado,True
+20:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.897,,0.103,Fluido,Fluido,True
+20:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.619,,0.381,Fluido,Moderado,True
+20:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.738,,0.262,Fluido,Moderado,True
+20:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.784,,0.216,Fluido,Moderado,True
+20:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.596,,0.404,Fluido,Lento,True
+20:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.732,,0.268,Fluido,Moderado,True
+20:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.846,,0.154,Fluido,Fluido,True
+20:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.819,,0.181,Fluido,Fluido,True
+20:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.815,,0.185,Fluido,Fluido,True
+20:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.802,,0.198,Fluido,Fluido,True
+20:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.762,,0.238,Fluido,Moderado,True
+20:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.912,,0.088,Fluido,Fluido,True
+20:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.66,,0.34,Fluido,Moderado,True
+20:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.759,,0.241,Fluido,Moderado,True
+20:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.827,,0.173,Fluido,Fluido,True
+20:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.625,,0.375,Fluido,Moderado,True
+20:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.753,,0.247,Fluido,Moderado,True
+20:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.858,,0.142,Fluido,Fluido,True
+20:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.853,,0.147,Fluido,Fluido,True
+20:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.823,,0.177,Fluido,Fluido,True
+20:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.821,,0.179,Fluido,Fluido,True
+20:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.783,,0.217,Fluido,Moderado,True
+20:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.927,,0.073,Fluido,Fluido,True
+20:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.712,,0.288,Fluido,Moderado,True
+20:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.796,,0.204,Fluido,Moderado,True
+20:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.867,,0.133,Fluido,Fluido,True
+20:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.663,,0.337,Fluido,Moderado,True
+20:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.776,,0.224,Fluido,Moderado,True
+20:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.856,,0.144,Fluido,Fluido,True
+20:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.883,,0.117,Fluido,Fluido,True
+21:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.827,,0.173,Fluido,Fluido,True
+21:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.834,,0.166,Fluido,Fluido,True
+21:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.801,,0.199,Fluido,Fluido,True
+21:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.934,,0.066,Fluido,Fluido,True
+21:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.772,,0.228,Fluido,Moderado,True
+21:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.834,,0.166,Fluido,Fluido,True
+21:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.892,,0.108,Fluido,Fluido,True
+21:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.711,,0.289,Fluido,Moderado,True
+21:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.796,,0.204,Fluido,Moderado,True
+21:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.869,,0.131,Fluido,Fluido,True
+21:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.91,,0.09,Fluido,Fluido,True
+21:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.831,,0.169,Fluido,Fluido,True
+21:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.843,,0.157,Fluido,Fluido,True
+21:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.814,,0.186,Fluido,Fluido,True
+21:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.936,,0.064,Fluido,Fluido,True
+21:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.825,,0.175,Fluido,Fluido,True
+21:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.861,,0.139,Fluido,Fluido,True
+21:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.909,,0.091,Fluido,Fluido,True
+21:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.75,,0.25,Fluido,Moderado,True
+21:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.813,,0.187,Fluido,Fluido,True
+21:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.876,,0.124,Fluido,Fluido,True
+21:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.927,,0.073,Fluido,Fluido,True
+21:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.834,,0.166,Fluido,Fluido,True
+21:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.847,,0.153,Fluido,Fluido,True
+21:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.823,,0.177,Fluido,Fluido,True
+21:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.934,,0.066,Fluido,Fluido,True
+21:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+21:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.87,,0.13,Fluido,Fluido,True
+21:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.906,,0.094,Fluido,Fluido,True
+21:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.783,,0.217,Fluido,Moderado,True
+21:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.832,,0.168,Fluido,Fluido,True
+21:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.879,,0.121,Fluido,Fluido,True
+21:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.938,,0.062,Fluido,Fluido,True
+21:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.838,,0.162,Fluido,Fluido,True
+21:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.843,,0.157,Fluido,Fluido,True
+21:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.823,,0.177,Fluido,Fluido,True
+21:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.943,,0.057,Fluido,Fluido,True
+21:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.887,,0.113,Fluido,Fluido,True
+21:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.868,,0.132,Fluido,Fluido,True
+21:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.901,,0.099,Fluido,Fluido,True
+21:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.812,,0.188,Fluido,Fluido,True
+21:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.848,,0.152,Fluido,Fluido,True
+21:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.884,,0.116,Fluido,Fluido,True
+21:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.947,,0.053,Fluido,Fluido,True
+22:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.846,,0.154,Fluido,Fluido,True
+22:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.843,,0.157,Fluido,Fluido,True
+22:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.826,,0.174,Fluido,Fluido,True
+22:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.958,,0.042,Fluido,Fluido,True
+22:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.901,,0.099,Fluido,Fluido,True
+22:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.865,,0.135,Fluido,Fluido,True
+22:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.901,,0.099,Fluido,Fluido,True
+22:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.83,,0.17,Fluido,Fluido,True
+22:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.859,,0.141,Fluido,Fluido,True
+22:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.889,,0.111,Fluido,Fluido,True
+22:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.951,,0.049,Fluido,Fluido,True
+22:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.855,,0.145,Fluido,Fluido,True
+22:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.847,,0.153,Fluido,Fluido,True
+22:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.833,,0.167,Fluido,Fluido,True
+22:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.974,,0.026,Fluido,Fluido,True
+22:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.915,,0.085,Fluido,Fluido,True
+22:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.87,,0.13,Fluido,Fluido,True
+22:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.913,,0.087,Fluido,Fluido,True
+22:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.847,,0.153,Fluido,Fluido,True
+22:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.867,,0.133,Fluido,Fluido,True
+22:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.894,,0.106,Fluido,Fluido,True
+22:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.954,,0.046,Fluido,Fluido,True
+22:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.864,,0.136,Fluido,Fluido,True
+22:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.852,,0.148,Fluido,Fluido,True
+22:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.841,,0.159,Fluido,Fluido,True
+22:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.984,,0.016,Fluido,Fluido,True
+22:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.922,,0.078,Fluido,Fluido,True
+22:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.886,,0.114,Fluido,Fluido,True
+22:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.929,,0.071,Fluido,Fluido,True
+22:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.856,,0.144,Fluido,Fluido,True
+22:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.871,,0.129,Fluido,Fluido,True
+22:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.898,,0.102,Fluido,Fluido,True
+22:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+22:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.871,,0.129,Fluido,Fluido,True
+22:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.861,,0.139,Fluido,Fluido,True
+22:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.851,,0.149,Fluido,Fluido,True
+22:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.985,,0.015,Fluido,Fluido,True
+22:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.927,,0.073,Fluido,Fluido,True
+22:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.904,,0.096,Fluido,Fluido,True
+22:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.945,,0.055,Fluido,Fluido,True
+22:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.857,,0.143,Fluido,Fluido,True
+22:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+22:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.9,,0.1,Fluido,Fluido,True
+22:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.958,,0.042,Fluido,Fluido,True
+23:00,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.872,,0.128,Fluido,Fluido,True
+23:00,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+23:00,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.855,,0.145,Fluido,Fluido,True
+23:00,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.971,,0.029,Fluido,Fluido,True
+23:00,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.934,,0.066,Fluido,Fluido,True
+23:00,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.923,,0.077,Fluido,Fluido,True
+23:00,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.955,,0.045,Fluido,Fluido,True
+23:00,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.859,,0.141,Fluido,Fluido,True
+23:00,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+23:00,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.903,,0.097,Fluido,Fluido,True
+23:00,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.962,,0.038,Fluido,Fluido,True
+23:15,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.872,,0.128,Fluido,Fluido,True
+23:15,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+23:15,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.856,,0.144,Fluido,Fluido,True
+23:15,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+23:15,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.937,,0.063,Fluido,Fluido,True
+23:15,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.933,,0.067,Fluido,Fluido,True
+23:15,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+23:15,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.855,,0.145,Fluido,Fluido,True
+23:15,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.854,,0.146,Fluido,Fluido,True
+23:15,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.911,,0.089,Fluido,Fluido,True
+23:15,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.968,,0.032,Fluido,Fluido,True
+23:30,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.874,,0.126,Fluido,Fluido,True
+23:30,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.863,,0.137,Fluido,Fluido,True
+23:30,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.856,,0.144,Fluido,Fluido,True
+23:30,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.941,,0.059,Fluido,Fluido,True
+23:30,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.946,,0.054,Fluido,Fluido,True
+23:30,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.936,,0.064,Fluido,Fluido,True
+23:30,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+23:30,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.86,,0.14,Fluido,Fluido,True
+23:30,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.856,,0.144,Fluido,Fluido,True
+23:30,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.914,,0.086,Fluido,Fluido,True
+23:30,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.978,,0.022,Fluido,Fluido,True
+23:45,K_up,Kennedy expresa (oriente de Manquehue),13,1.0,1.0,0.874,,0.126,Fluido,Fluido,True
+23:45,K_mid,Kennedy expresa bajo Manquehue,3,1.0,1.0,0.865,,0.135,Fluido,Fluido,True
+23:45,K_dn,Kennedy expresa (poniente de Manquehue),13,1.0,1.0,0.859,,0.141,Fluido,Fluido,True
+23:45,R_off,Salida Kennedy a Manquehue,4,1.0,1.0,0.927,,0.073,Fluido,Fluido,True
+23:45,R_on,Entrada Manquehue a Kennedy,4,1.0,1.0,0.964,,0.036,Fluido,Fluido,True
+23:45,MQS_up,Manquehue Norte hacia el sur (acceso norte),8,1.0,1.0,0.938,,0.062,Fluido,Fluido,True
+23:45,MQS_mid,"Manquehue sur, puente sobre Kennedy",2,1.0,1.0,0.956,,0.044,Fluido,Fluido,True
+23:45,MQS_out,Manquehue hacia el sur (salida),8,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+23:45,MQN_up,Manquehue Norte hacia el norte (acceso sur),8,1.0,1.0,0.866,,0.134,Fluido,Fluido,True
+23:45,MQN_mid,"Manquehue norte, puente sobre Kennedy",2,1.0,1.0,0.919,,0.081,Fluido,Fluido,True
+23:45,MQN_out,Manquehue hacia el norte (salida),8,1.0,1.0,0.99,,0.01,Fluido,Fluido,True

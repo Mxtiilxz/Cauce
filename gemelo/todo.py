@@ -1,4 +1,4 @@
-"""Corre todo con un comando: reportes CTM de ambos nudos + JSON del visor.
+"""Corre todo con un comando: reportes CTM de ambos nudos + JSON del visor (punta AM y día completo 24 h).
 
 Uso (desde la raiz del repo):  python -m gemelo.todo [--mc 10]
 """
@@ -34,7 +34,8 @@ def main():
         import shutil
         keys = [os.path.splitext(os.path.basename(c))[0] for c in CONFIGS]
         fcd = [f for f in os.listdir(a.web) if (f.startswith("fcd_") and f.endswith(".min.json")) or f.startswith("evidencia_")]
-        for f in ["index.json"] + [k + ".json" for k in keys] + fcd:
+        dia = [k + "_dia.json" for k in keys if os.path.exists(os.path.join(a.web, k + "_dia.json"))]
+        for f in ["index.json"] + [k + ".json" for k in keys] + fcd + dia:
             shutil.copy(os.path.join(a.web, f), dist)
         print(f"JSON copiados tambien a {dist}")
 

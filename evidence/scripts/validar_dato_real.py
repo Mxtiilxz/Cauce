@@ -34,10 +34,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nudo", default="kennedy_manquehue")
     ap.add_argument("--escenario", default="actual")
-    ap.add_argument("--out", default=os.path.join(RAIZ, "resultados", "qc_oscar", "validacion_dato_real.csv"))
+    ap.add_argument("--ventana", choices=["am", "dia"], default="am", help="dia = día completo 24 h (gemelo/dia.py)")
+    ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    a.out = a.out or os.path.join(RAIZ, "resultados", "qc_oscar", "validacion_dato_real" + ("_dia" if a.ventana == "dia" else "") + ".csv")
     web = os.path.join(RAIZ, "visor", "public", "data")
-    d = json.load(open(os.path.join(web, f"{a.nudo}.json"), encoding="utf-8"))
+    d = json.load(open(os.path.join(web, f"{a.nudo}{'_dia' if a.ventana == 'dia' else ''}.json"), encoding="utf-8"))
     ev = json.load(open(os.path.join(web, f"evidencia_{a.nudo}.json"), encoding="utf-8"))
     enl = {e["id"]: e for e in d["enlaces"]}
     S = d["escenarios"][a.escenario]
@@ -87,6 +89,10 @@ def main():
     p = p[(p.fila_gemelo > 0) | (p.fila_real > 0)]
     print("  minutos con congestión (< 40 %) por enlace, gemelo vs real:")
     print(p.rename(columns={"fila_gemelo": "gemelo_min", "fila_real": "real_min"}).to_string())
+    if a.ventana == "dia":   # por hora: n° de enlaces con congestión (< 40 %) y razón media, gemelo vs real
+        h = ok.assign(h=ok.hora.str[:2], cg=ok.gemelo_visor < 0.4, cr=ok.real < 0.4).groupby("h")
+        print("  por hora (enlaces-franja con < 40 %; razón media): gemelo | real")
+        print(h.agg(gemelo_cong=("cg", "sum"), real_cong=("cr", "sum"), gemelo_r=("gemelo_visor", "mean"), real_r=("real", "mean")).round(2).T.to_string())
 
 
 if __name__ == "__main__":

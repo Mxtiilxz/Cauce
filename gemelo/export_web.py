@@ -195,8 +195,10 @@ def medidas_geo(cfg, sc, enl, ori):
     return out
 
 
-def export(cfg_path, out_dir, geo_path=None):
-    cfg = load_config(cfg_path)
+def export(cfg_path, out_dir, geo_path=None, cfg=None, runs=None, sufijo="", desplazamiento=None, extra=None):
+    """Exporta el JSON del visor. Por defecto la ventana AM del YAML; gemelo/dia.py lo llama con el
+    cfg de 24 h, sus corridas ya hechas, sufijo "_dia" y la prueba de no traslado del día."""
+    cfg = cfg or load_config(cfg_path)
     key = os.path.splitext(os.path.basename(cfg_path))[0]
     root = os.path.dirname(os.path.dirname(os.path.abspath(cfg_path)))
     geo_path = geo_path or os.path.join(os.path.dirname(os.path.abspath(cfg_path)), "geo_nudos.yaml")
@@ -219,10 +221,10 @@ def export(cfg_path, out_dir, geo_path=None):
 
     res_dir = os.path.join(root, "resultados", key)
     comp_path = os.path.join(res_dir, "comparacion.csv")
-    comp = pd.read_csv(comp_path).set_index("escenario") if os.path.exists(comp_path) else None
+    comp = pd.read_csv(comp_path).set_index("escenario") if os.path.exists(comp_path) and not sufijo else None
 
     names = list(cfg["escenarios"])
-    runs = {n: run_recorded(cfg, n) for n in names}
+    runs = runs or {n: run_recorded(cfg, n) for n in names}
     net0 = runs[names[0]]["net"]
 
     enlaces = []
@@ -254,7 +256,10 @@ def export(cfg_path, out_dir, geo_path=None):
         net = r["net"]
         kp = {k: _f(v) for k, v in (comp.loc[n].to_dict() if comp is not None and n in comp.index else r["summary"]).items()}
         disp_path = os.path.join(res_dir, f"prueba_desplazamiento_{n}.csv")
-        disp = pd.read_csv(disp_path).to_dict("records") if os.path.exists(disp_path) else []
+        if desplazamiento is not None:
+            disp = desplazamiento.get(n, [])
+        else:
+            disp = pd.read_csv(disp_path).to_dict("records") if os.path.exists(disp_path) else []
         disp = [{k: _f(v) for k, v in row.items()} for row in disp]
         escenarios[n] = {
             "etiqueta": cfg["escenarios"][n].get("etiqueta", n),
@@ -278,10 +283,12 @@ def export(cfg_path, out_dir, geo_path=None):
         "prueba_tol": {"tolerancia_rel": 0.05, "tolerancia_vehh": 5.0, "tolerancia_fila_m": 50.0,
                        **cfg.get("prueba_desplazamiento", {})},
         # trayectorias SUMO: {escenario: "fcd_<nudo>_<escenario>.min.json"} (reducidas para web)
-        "fcd": prepare_fcd(out_dir, key),
+        "fcd": {} if sufijo else prepare_fcd(out_dir, key),
+        "ventana": "dia" if sufijo else "am",
+        **(extra or {}),
     }
     os.makedirs(out_dir, exist_ok=True)
-    fn = os.path.join(out_dir, f"{key}.json")
+    fn = os.path.join(out_dir, f"{key}{sufijo}.json")
     with open(fn, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
     return key, data["nombre"], fn
@@ -291,6 +298,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("configs", nargs="+")
     ap.add_argument("--out", default="visor/public/data")
+    ap.add_argument("--sin-dia", action="store_true", help="no exportar el día completo (24 h)")
     a = ap.parse_args()
     idx_path = os.path.join(a.out, "index.json")
     idx = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else {"nudos": []}
@@ -301,6 +309,11 @@ def main():
         ent = {"id": key, "nombre": nombre, "archivo": f"{key}.json", "rol": old.get("rol", "principal" if key == "kennedy_manquehue" else "referencia")}
         if ev:
             ent["evidencia"] = os.path.basename(ev)
+        if not a.sin_dia:   # día completo 24 h (gemelo/dia.py), si existe configs/dia/<nudo>.yaml
+            from . import dia
+            fd = dia.exportar(c, a.out)
+            if fd:
+                ent["dia"] = os.path.basename(fd)
         idx["nudos"] = [x for x in idx["nudos"] if x["id"] != key] + [ent]
         print(f"{fn}  ({os.path.getsize(fn)/1024:.0f} KB)")
     idx["nudos"].sort(key=lambda x: x.get("rol") != "principal")  # principal = predeterminado en el visor

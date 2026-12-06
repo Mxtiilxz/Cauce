@@ -1,0 +1,26 @@
+periodo,desde,hasta,escenario,etiqueta,completados,demora_total_vehh,demora_aledanas_vehh,no_traslada,calles_con_traslado
+madrugada,0.0,6.5,actual,Actual,15732,0.5,0.2,,
+madrugada,0.0,6.5,solo_incentivo,Solo incentivo tarifario,15732,0.5,0.2,True,
+madrugada,0.0,6.5,operacional,Metering + semaforo adaptativo,15732,0.5,0.2,True,
+madrugada,0.0,6.5,operacional_incentivo,Metering + semaforo + incentivo,15732,0.5,0.2,True,
+madrugada,0.0,6.5,integral,Integral (+ berma en punta),15732,0.5,0.2,True,
+punta_am,6.5,9.5,actual,Actual,36180,989.1,0.0,,
+punta_am,6.5,9.5,solo_incentivo,Solo incentivo tarifario,36043,492.0,0.0,True,
+punta_am,6.5,9.5,operacional,Metering + semaforo adaptativo,36180,1067.7,2.6,True,
+punta_am,6.5,9.5,operacional_incentivo,Metering + semaforo + incentivo,36043,525.5,2.2,True,
+punta_am,6.5,9.5,integral,Integral (+ berma en punta),36043,2.1,2.1,True,
+mediodia,9.5,16.0,actual,Actual,82368,0.3,0.1,,
+mediodia,9.5,16.0,solo_incentivo,Solo incentivo tarifario,82505,0.3,0.1,True,
+mediodia,9.5,16.0,operacional,Metering + semaforo adaptativo,82368,6.3,6.1,False,CAL_up
+mediodia,9.5,16.0,operacional_incentivo,Metering + semaforo + incentivo,82295,1068.8,6.1,False,CAL_up
+mediodia,9.5,16.0,integral,Integral (+ berma en punta),82295,1068.8,6.1,False,CAL_up
+punta_pm,16.0,20.0,actual,Actual,51835,2226.0,0.0,,
+punta_pm,16.0,20.0,solo_incentivo,Solo incentivo tarifario,51835,2226.0,0.0,True,
+punta_pm,16.0,20.0,operacional,Metering + semaforo adaptativo,51686,3031.3,3.8,True,
+punta_pm,16.0,20.0,operacional_incentivo,Metering + semaforo + incentivo,51738,3825.3,3.8,True,
+punta_pm,16.0,20.0,integral,Integral (+ berma en punta),52046,650.6,3.7,True,
+noche,20.0,24.0,actual,Actual,19537,0.0,0.0,,
+noche,20.0,24.0,solo_incentivo,Solo incentivo tarifario,19537,0.0,0.0,True,
+noche,20.0,24.0,operacional,Metering + semaforo adaptativo,19687,2.5,0.0,True,
+noche,20.0,24.0,operacional_incentivo,Metering + semaforo + incentivo,19845,17.5,0.0,True,
+noche,20.0,24.0,integral,Integral (+ berma en punta),19537,0.0,0.0,True,
