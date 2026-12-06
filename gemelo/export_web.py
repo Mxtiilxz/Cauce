@@ -143,6 +143,58 @@ def _f(v):
     return v
 
 
+# Medidas de cada escenario ubicadas en el mapa (para la tarjeta "La propuesta" del visor).
+NOMBRE_MEDIDA = {
+    "ramp_metering": "Semáforo de acceso a la autopista",
+    "semaforo_adaptativo": "Semáforos inteligentes en los cruces",
+    "ensanche_salida": "Salida de la autopista a 2 pistas",
+    "bahia_escolar": "Bahía escolar (bajada rápida)",
+    "escalonamiento_escolar": "Entrada escolar escalonada",
+    "incentivo_tarifario": "Incentivo tarifario punta / hombro",
+    "berma_punta": "Berma como pista en punta",
+}
+
+
+def _punto(path, frac):
+    """Punto a una fracción del largo de una polilínea [[lon, lat], ...]."""
+    seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path[:-1], path[1:])]
+    obj, acc = frac * sum(seg), 0.0
+    for (a, b), d in zip(zip(path[:-1], path[1:]), seg):
+        if acc + d >= obj and d > 0:
+            t = (obj - acc) / d
+            return [round(a[0] + (b[0] - a[0]) * t, 6), round(a[1] + (b[1] - a[1]) * t, 6)]
+        acc += d
+    return path[-1]
+
+
+def medidas_geo(cfg, sc, enl, ori):
+    """Lista de medidas del escenario con descripción, permisos y posiciones en el mapa (si se pueden ubicar)."""
+    out = []
+    for m in sc.get("medidas", []):
+        pos = []
+        if m == "semaforo_adaptativo":
+            for nid in sc.get("semaforos_adaptativos", []):
+                ent = cfg["nodos"].get(nid, {}).get("entra", [])
+                if ent and ent[0] in enl:
+                    pos.append(enl[ent[0]]["path"][-1])
+        elif m == "ramp_metering":
+            pos = [enl[l]["path"][-1] for l in (sc.get("ramp_metering") or {}) if l in enl]
+        elif m in ("ensanche_salida", "berma_punta"):
+            pos = [_punto(enl[l]["path"], 0.7) for l in (sc.get("cap_mult") or {}) if l in enl]
+        elif m == "bahia_escolar":
+            for r in cfg.get("restricciones_temporales", []):
+                if r["id"] in sc.get("anular_restricciones", []) and r["enlace"] in enl:
+                    pos.append(_punto(enl[r["enlace"]]["path"], 0.3))
+        elif m == "escalonamiento_escolar":
+            pos = [ori[o]["pos"] for o in (sc.get("escalonamiento") or {}).get("origenes", []) if o in ori]
+        elif m == "incentivo_tarifario":
+            pos = [o["pos"] for o in ori.values() if not o["aledana"]][:1]
+        d = cfg.get("medidas", {}).get(m, {})
+        out.append({"id": m, "nombre": NOMBRE_MEDIDA.get(m, m), "descripcion": d.get("descripcion", ""),
+                    "permisos": d.get("permisos", []), "pos": pos})
+    return out
+
+
 def export(cfg_path, out_dir, geo_path=None):
     cfg = load_config(cfg_path)
     key = os.path.splitext(os.path.basename(cfg_path))[0]
@@ -207,6 +259,7 @@ def export(cfg_path, out_dir, geo_path=None):
         escenarios[n] = {
             "etiqueta": cfg["escenarios"][n].get("etiqueta", n),
             "medidas": cfg["escenarios"][n].get("medidas", []),
+            "medidas_geo": medidas_geo(cfg, cfg["escenarios"][n], {e["id"]: e for e in enlaces}, {o["id"]: o for o in origenes}),
             "kpi": kp,
             "desplazamiento": disp,
             "serie": {k: [round(v, 1) for v in r["ts"][k]] for k in ("completados", "en_red", "en_origen")},
