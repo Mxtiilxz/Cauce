@@ -14,7 +14,7 @@ ejemplo (`tests/datos/red_ejemplo.json`) y el día de Kennedy precalculado. Sin 
 la plantilla (`generado_por: "plantilla"`).
 
 ## Vercel (Hobby, gratis)
-1. Importar el repo en vercel.com (Framework: Other). `vercel.json` ya define build del visor,
-   salida `visor/dist` y la función `api/index.py` (300 s).
+1. Importar el repo en vercel.com. Vercel detecta FastAPI (`pyproject.toml` apunta a `api.index:app`);
+   `vercel.json` compila el visor y la app lo sirve en `/` con StaticFiles (300 s por request).
 2. Settings > Environment Variables: `GEMINI_API_KEY`, `GROQ_API_KEY` (opcional `VITE_CARTO_KEY`).
 3. Deploy. Probar `https://<proyecto>.vercel.app/api/salud`.

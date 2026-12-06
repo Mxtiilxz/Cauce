@@ -33,7 +33,7 @@ medidas:
     nombre: "Bahía escolar (bajada rápida)"
     descripcion: "Bahía de detención de 60 x 2,5 m frente al colegio para que la bajada de alumnos no ocupe una pista."
     condicion: {tipo_nudo: [cruce_semaforizado], colegio_a_menos_de_m: 300}
-    escenario: {anula_restriccion: zona_escolar}
+    escenario: {anular_restricciones: [zona_escolar]}
     capex_uf: {valor: 562, por: bahia, fuente: m6_serviu_2025}
     opex_uf_anual: null
     plazo_meses: null

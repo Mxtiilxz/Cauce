@@ -19,6 +19,7 @@ if os.path.exists(_env):
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from api import pipeline
@@ -62,3 +63,10 @@ def analizar(c: Circulo):
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:  # el visor muestra el error y ofrece los precalculados
         return {"estado": "error", "detalle": f"{type(e).__name__}: {e}"}
+
+
+# Visor estático (npm run build -> visor/dist) en la raíz del mismo dominio. En Vercel (preset FastAPI) los
+# archivos montados con StaticFiles se publican en la CDN al construir. Va al final: /api/* tiene prioridad.
+_dist = os.path.join(RAIZ, "visor", "dist")
+if os.path.isdir(_dist):
+    app.mount("/", StaticFiles(directory=_dist, html=True), name="visor")
