@@ -37,6 +37,7 @@ class Circulo(BaseModel):
     lon: float = Field(..., examples=[-70.5675])
     lat: float = Field(..., examples=[-33.4086])
     radio_m: float = Field(400, ge=pipeline.RADIO[0], le=pipeline.RADIO[1])
+    profundo: bool = False
 
 
 @app.get("/api/salud")
@@ -58,7 +59,7 @@ def salud():
 @app.post("/api/analizar")
 def analizar(c: Circulo):
     try:
-        return pipeline.analizar(c.lon, c.lat, c.radio_m)
+        return pipeline.analizar(c.lon, c.lat, c.radio_m, profundo=c.profundo)
     except pipeline.EntradaInvalida as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:  # el visor muestra el error y ofrece los precalculados

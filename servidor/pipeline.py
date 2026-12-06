@@ -110,7 +110,14 @@ VARIANTES = [
 ]
 
 
-def _ajustar_propuesta(cfg, spec):
+VARIANTES_PROFUNDO = VARIANTES + [
+    {"peso_aledana": 1.0, "verde_min_s": 25},
+    {"peso_aledana": 2.0, "verde_min_s": 20},
+    {"peso_aledana": 3.5, "verde_min_s": 35},
+]
+
+
+def _ajustar_propuesta(cfg, spec, variantes=None):
     """Prueba VARIANTES en 24 h con la misma demanda y fija la mejor en las propuestas del cfg."""
     from gemelo import dia, espera_semaforo as es
     from gemelo.report import displacement_test
@@ -120,7 +127,8 @@ def _ajustar_propuesta(cfg, spec):
         return None
     prueba = copy.deepcopy(cfg)
     prueba["escenarios"] = {"actual": cfg["escenarios"]["actual"]}
-    for i, v in enumerate(VARIANTES):
+    variantes = variantes or VARIANTES
+    for i, v in enumerate(variantes):
         prueba["escenarios"][f"v{i}"] = {**prop, **v, "etiqueta": f"Variante {i}"}
     c24 = dia.expandir(prueba, spec)
     runs = {n: es.correr_dia(c24, spec, n) for n in c24["escenarios"]}
@@ -128,7 +136,7 @@ def _ajustar_propuesta(cfg, spec):
     df = es.resumen(c24, spec, runs)
     tot = df.groupby("escenario").demora_total_vehh.sum()
     probadas = []
-    for i, v in enumerate(VARIANTES):
+    for i, v in enumerate(variantes):
         n = f"v{i}"
         ok = all(p["cumple"] for p in displacement_test(c24, runs["actual"], runs[n]))
         probadas.append({**v, "demora_total_vehh": round(float(tot[n]), 1), "no_traslada": ok})
@@ -143,6 +151,7 @@ def _ajustar_propuesta(cfg, spec):
 
 
 CICLOS_S = [60, 75, 90]   # candidatos de reprogramación (el actual de autoconfig es 100 s)
+CICLOS_S_PROFUNDO = [50, 55, 60, 65, 70, 75, 80, 90, 110, 120]
 
 
 def _con_ciclo(cfg, ciclo_s):
@@ -155,14 +164,14 @@ def _con_ciclo(cfg, ciclo_s):
     return c
 
 
-def _reprogramar(cfg, spec, c24_base, run_actual):
+def _reprogramar(cfg, spec, c24_base, run_actual, ciclos=None):
     """Plan fijo con otro ciclo (repartos de autoconfig): prueba CICLOS_S en 24 h, misma demanda.
     Devuelve (ciclo, c24 del ciclo, corrida, demora) del de menor demora que no traslada taco, o None."""
     from gemelo import dia, espera_semaforo as es
     from gemelo.report import displacement_test
 
     mejor = None
-    for C in CICLOS_S:
+    for C in ciclos or CICLOS_S:
         c24 = dia.expandir(_con_ciclo(cfg, C), spec)
         r = es.agregar(c24, {"reprogramacion": es.correr_dia(c24, spec, "reprogramacion")})["reprogramacion"]
         if not all(p["cumple"] for p in displacement_test(c24_base, run_actual, r)):
@@ -191,7 +200,53 @@ def _ejes(red):
     return f"Ambas vías tienen la misma jerarquía en OSM; se toma {eje} como eje principal del semáforo (más pistas de entrada o primera listada)."
 
 
-def _simular(red, key):
+def _evidencia(red, cfg):
+    """Velocidades típicas Mapbox por acceso y calibración de la demanda (gemelo/evidencia_cruce.py)."""
+    from gemelo import evidencia_cruce as ev
+    if not ev._token():
+        return {"estado": "sin_token", "accesos": []}
+    try:
+        obs = ev.observar(red)
+    except Exception as e:     # red, cuota o respuesta rara: se sigue con demanda por clase de vía
+        return {"estado": "error", "detalle": str(e)[:200], "accesos": []}
+    if not obs:
+        return {"estado": "sin_dato", "accesos": []}
+    return {"estado": "ok", "fuente": "Mapbox driving-traffic, patrón típico martes 03:00 y 08:00",
+            "accesos": ev.calibrar(cfg, obs)}
+
+
+def datos_del_estudio(red, evid, resumen):
+    """Qué dato vino de qué fuente y qué datos faltan (para la ficha)."""
+    ok = (evid or {}).get("estado") == "ok"
+    n_acc = len((evid or {}).get("accesos", []))
+    usados = [
+        {"dato": "Geometría, pistas y velocidades máximas", "fuente": "OpenStreetMap (extracto Gran Santiago)"},
+        {"dato": "Colegios cercanos", "fuente": "OpenStreetMap"},
+        {"dato": "Demanda de punta por acceso",
+         "fuente": (f"Calibrada con velocidades típicas Mapbox en {n_acc} accesos (Webster)" if ok
+                    else "Supuesta por clase de vía y pistas (sin dato observado)")},
+        {"dato": "Perfil horario del día", "fuente": "Forma de Kennedy x Manquehue (supuesto)"},
+        {"dato": "Costos y permisos", "fuente": "Catálogo de medidas con fuente por cifra"},
+    ]
+    faltan = [
+        {"dato": "Programación del semáforo (ciclo, fases, repartos)", "pedir_a": "UOCT (Ley de Transparencia o convenio)",
+         "por_que": "Se supuso ciclo de 100 s; el ahorro de la reprogramación depende de este dato."},
+        {"dato": "Conteos por movimiento en punta", "pedir_a": "Dirección de Tránsito de la comuna / SECTRA, o conteo con video",
+         "por_que": "Fija la demanda y los giros (hoy 70/15/15 supuesto)."},
+        {"dato": "Paraderos y frecuencias de buses", "pedir_a": "DTPM (GTFS público)",
+         "por_que": "Los buses detenidos quitan capacidad a la pista derecha."},
+        {"dato": "Horario y matrícula de colegios", "pedir_a": "MINEDUC (datos abiertos) y el colegio",
+         "por_que": "Ajusta la punta escolar y la bahía."},
+    ]
+    if not ok:
+        motivo = {"sin_token": "falta configurar MAPBOX_TOKEN en el servidor",
+                  "error": "Mapbox no respondió", "sin_dato": "Mapbox no entregó tramos válidos"}.get((evid or {}).get("estado"), "")
+        faltan.insert(0, {"dato": "Velocidades observadas por acceso", "pedir_a": "Mapbox o TomTom (API)",
+                          "por_que": f"Sin ellas la demanda no se calibra ({motivo})."})
+    return {"usados": usados, "faltan": faltan}
+
+
+def _simular(red, key, profundo=False):
     from gemelo import autoconfig, dia, export_web, espera_semaforo as es
     from gemelo.analista import cargar_catalogo
     from gemelo.report import displacement_test
@@ -202,12 +257,15 @@ def _simular(red, key):
     if nota_eje:
         gen.setdefault("supuestos", []).append(nota_eje)
     cfg, spec = gen["cfg"], gen["spec_dia"]
+    evid = _evidencia(red, cfg)
     _permisos_texto(cfg)
-    ajuste = _ajustar_propuesta(cfg, spec)
+    variantes = VARIANTES_PROFUNDO if profundo else VARIANTES
+    ciclos = CICLOS_S_PROFUNDO if profundo else CICLOS_S
+    ajuste = _ajustar_propuesta(cfg, spec, variantes)
     c24 = dia.expandir(cfg, spec)
     # demora = CTM + espera en semáforo bajo saturación (sin ella un cruce bajo capacidad da 0; E2)
     runs = es.agregar(c24, {n: es.correr_dia(c24, spec, n) for n in c24["escenarios"]})
-    rep = _reprogramar(cfg, spec, c24, runs["actual"])
+    rep = _reprogramar(cfg, spec, c24, runs["actual"], ciclos)
     if rep and rep[3] < runs["actual"]["summary"]["demora_total_vehh"]:
         c24["escenarios"]["reprogramacion"] = rep[1]["escenarios"]["reprogramacion"]
         runs["reprogramacion"] = rep[2]
@@ -232,13 +290,14 @@ def _simular(red, key):
     resumen = _resumen(df, base)
     sup = list(gen.get("supuestos", []))
     if "reprogramacion" in runs:
-        sup.append(f"Reprogramación: mismo plan de 2 fases con ciclo de {rep[0]} s (probados {CICLOS_S} s); "
+        sup.append(f"Reprogramación: mismo plan de 2 fases con ciclo de {rep[0]} s (probados {ciclos} s); "
                    "repartos proporcionales a flujo/saturación como el actual.")
     if ajuste:
         resumen["ajuste"] = ajuste
         e = ajuste["elegida"]
-        sup.append(f"Semáforo adaptativo ajustado entre {len(VARIANTES)} variantes con la misma demanda: "
+        sup.append(f"Semáforo adaptativo ajustado entre {len(variantes)} variantes con la misma demanda: "
                    f"peso a calles aledañas {e['peso_aledana']}, verde mínimo {e['verde_min_s']} s.")
+    resumen["evidencia"] = evid
     return visor, resumen, medidas, sup
 
 
@@ -254,13 +313,29 @@ def _demo(lon, lat, radio_m):
     return red, visor
 
 
-def analizar(lon, lat, radio_m, usar_cache=True):
+def _no_soportado(k, red, supuestos, detalle, t0, analista):
+    ficha = analista.analizar(red, None, medidas=[])
+    return {"id": k, "estado": "no_soportado", "exploratorio": True, "red": red, "visor": None, "resumen": {},
+            "ficha": ficha, "supuestos": supuestos, "detalle": detalle, "duracion_s": round(time.time() - t0, 2)}
+
+
+def analizar(lon, lat, radio_m, usar_cache=True, profundo=False):
+    """profundo: más variantes y ciclos (~2-3 min) y, si el círculo no tiene cruce, busca el más cercano."""
+    from servidor import profundo as pf
     t0 = time.time()
     validar(lon, lat, radio_m)
-    k = clave(lon, lat, radio_m)
+    k = clave(lon, lat, radio_m) + ("p" if profundo else "")
     if usar_cache and (c := _leer_cache(k) or _precalculado(k)):
         return {**c, "cache": True}
     from gemelo import analista
+
+    cal = pf.nudo_calibrado(lon, lat, radio_m)
+    if cal:     # datos propios: el nudo calibrado del gemelo, sin recalcular
+        return {"id": k, "estado": "calibrado", "nudo": cal["nudo"], "exploratorio": False, "red": None,
+                "visor": None, "resumen": {}, "ficha": None, "supuestos": [],
+                "detalle": f"Este círculo incluye {cal['nombre']}, que ya está modelado y calibrado en CeroTaco. "
+                           "Se abre ese nudo con sus escenarios.",
+                "duracion_s": round(time.time() - t0, 2)}
 
     supuestos = list(SUPUESTOS_BASE)
     try:
@@ -276,13 +351,22 @@ def analizar(lon, lat, radio_m, usar_cache=True):
         return out
 
     red = red_osm.red(lon, lat, radio_m)
+    avisos = []
+    if red.get("tipo_nudo") != "cruce_semaforizado":
+        simple, nota = pf.simplificar(red)
+        if simple is None and profundo and not red.get("nodos") and radio_m < RADIO[1]:
+            # sin cruce en el círculo: buscar el más cercano en un radio mayor
+            r2 = red_osm.red(lon, lat, min(RADIO[1], radio_m + 300))
+            if r2.get("tipo_nudo") == "cruce_semaforizado":
+                simple, nota = r2, "No había cruce dentro del círculo; se simuló el más cercano."
+            else:
+                simple, nota = pf.simplificar(r2)
+        if simple is not None:
+            red = simple
+            avisos.append(nota)
     supuestos += red.get("supuestos", [])
     if red.get("tipo_nudo") != "cruce_semaforizado":
-        ficha = analista.analizar(red, None, medidas=[])
-        out = {"id": k, "estado": "no_soportado", "exploratorio": True, "red": red, "visor": None, "resumen": {},
-               "ficha": ficha, "supuestos": supuestos,
-               "detalle": "Por ahora se simulan cruces semaforizados a nivel; este círculo no tiene uno.",
-               "duracion_s": round(time.time() - t0, 2)}
+        out = _no_soportado(k, red, supuestos, pf.motivo(red), t0, analista)
         _guardar_cache(k, out)
         return out
     try:
@@ -292,15 +376,11 @@ def analizar(lon, lat, radio_m, usar_cache=True):
         falta_auto = True
     if not falta_auto:
         try:
-            visor, resumen, medidas, sup = _simular(red, k)
+            visor, resumen, medidas, sup = _simular(red, k, profundo)
         except ValueError as e:   # autoconfig no sabe armar este cruce (fases, brazos, clases)
             if "autoconfig" not in str(e):
                 raise
-            ficha = analista.analizar(red, None, medidas=[])
-            out = {"id": k, "estado": "no_soportado", "exploratorio": True, "red": red, "visor": None,
-                   "resumen": {}, "ficha": ficha, "supuestos": supuestos,
-                   "detalle": "Este cruce aún no se puede modelar automáticamente: " + str(e).split(": ", 1)[-1],
-                   "duracion_s": round(time.time() - t0, 2)}
+            out = _no_soportado(k, red, supuestos, pf.motivo_autoconfig(e), t0, analista)
             _guardar_cache(k, out)
             return out
     else:
@@ -308,8 +388,11 @@ def analizar(lon, lat, radio_m, usar_cache=True):
         resumen, medidas, sup = {}, None, ["Modo demostración: falta gemelo/autoconfig.py (E2)."]
     supuestos += sup
     ficha = analista.analizar(red, resumen, medidas=medidas)
+    if resumen:
+        ficha["datos"] = datos_del_estudio(red, resumen.get("evidencia"), resumen)
     out = {"id": k, "estado": "ok" if resumen else "demo", "exploratorio": True, "red": red, "visor": visor,
-           "resumen": resumen, "ficha": ficha, "supuestos": supuestos, "duracion_s": round(time.time() - t0, 2)}
+           "resumen": resumen, "ficha": ficha, "supuestos": supuestos, "avisos": avisos, "profundo": profundo,
+           "duracion_s": round(time.time() - t0, 2)}
     if out["estado"] == "ok":
         _guardar_cache(k, out)
     return out

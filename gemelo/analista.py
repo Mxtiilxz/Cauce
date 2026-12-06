@@ -113,6 +113,11 @@ def texto_plantilla(f, red):
     act = (f["resumen"] or {}).get("actual") or {}
     prop = {k: v for k, v in (f["resumen"] or {}).items() if k != "actual" and isinstance(v, dict) and "demora_total_vehh" in v}
     partes = [f"Cruce en {ctx['comuna']}."]
+    ev = (f["resumen"] or {}).get("evidencia") or {}
+    if ev.get("estado") == "ok":
+        partes.append(f"Demanda calibrada con velocidades típicas de Mapbox en {len(ev['accesos'])} accesos.")
+    elif f["resumen"]:
+        partes.append("Demanda supuesta por tipo de vía: no hubo velocidades observadas para calibrar.")
     if act.get("demora_total_vehh") is not None:
         partes.append(f"Demora actual en 24 h: {_fmt(act['demora_total_vehh'])} veh-h.")
     sube = False

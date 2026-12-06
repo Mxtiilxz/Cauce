@@ -7,13 +7,13 @@ export const RADIO_MIN = 150, RADIO_MAX = 800;
 export const BBOX = { lon: [-70.85, -70.45], lat: [-33.65, -33.30] };
 export const dentroDeSantiago = ([lon, lat]) => lon >= BBOX.lon[0] && lon <= BBOX.lon[1] && lat >= BBOX.lat[0] && lat <= BBOX.lat[1];
 
-export async function pedirAnalisis(c, r) {
+export async function pedirAnalisis(c, r, profundo = false) {
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), 280000);
   try {
     const res = await fetch(`${API}/api/analizar`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
-      body: JSON.stringify({ lon: c[0], lat: c[1], radio_m: r }),
+      body: JSON.stringify({ lon: c[0], lat: c[1], radio_m: r, profundo }),
     });
     const j = await res.json().catch(() => null);
     if (!res.ok) throw new Error(j?.detail || `HTTP ${res.status}`);
@@ -24,8 +24,16 @@ export async function pedirAnalisis(c, r) {
 const uf = v => (v == null ? 'n/d' : `${Number(v).toLocaleString('es-CL')} UF`);
 const FUENTE_IA = { gemini: 'redactado por Gemini con cifras del catálogo', groq: 'redactado por Groq con cifras del catálogo', plantilla: 'plantilla automática' };
 
-export default function Explorar({ circulo, setRadio, onGenerar, cargando, error, res, presets, onPreset }) {
+const SELLO = {
+  demo: 'MODO DEMOSTRACIÓN · red de ejemplo y resultados de Kennedy precalculados',
+  no_soportado: 'NO SE PUDO SIMULAR',
+  ok: 'ESTUDIO EXPLORATORIO',
+};
+
+export default function Explorar({ circulo, setRadio, onGenerar, cargando, profundo, setProfundo, error, res, presets, onPreset }) {
   const f = res?.ficha;
+  const ev = res?.resumen?.evidencia;
+  const calibrada = ev?.estado === 'ok';
   return (
     <div className="explorar">
       <h2>Explorar Santiago <span className="h2-note">cualquier cruce</span></h2>
@@ -33,8 +41,11 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, error
       <label className="field">Radio <b>{circulo.r} m</b>
         <input type="range" min={RADIO_MIN} max={RADIO_MAX} step={50} value={circulo.r} onChange={e => setRadio(+e.target.value)} />
       </label>
+      <label className="field check" title="Prueba más ciclos y variantes del semáforo y, si no hay cruce en el círculo, busca el más cercano">
+        <input type="checkbox" checked={!!profundo} onChange={e => setProfundo(e.target.checked)} /> Estudio profundo (1 a 3 min)
+      </label>
       <button className="generar" disabled={!circulo.c || cargando} onClick={onGenerar}>
-        {cargando ? 'Analizando… (hasta 1 min)' : circulo.c ? 'Generar análisis' : 'Marca un punto en el mapa'}
+        {cargando ? (profundo ? 'Estudiando el cruce… (hasta 3 min)' : 'Analizando… (hasta 1 min)') : circulo.c ? 'Generar análisis' : 'Marca un punto en el mapa'}
       </button>
       {error && <div className="warn">No se pudo analizar: {error}{presets?.length ? '. Prueba un círculo precalculado:' : ''}</div>}
       {!!presets?.length && (error || !API) && (
@@ -42,14 +53,24 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, error
       )}
       {res && (<>
         <div className={`sello ${res.estado}`}>
-          {res.estado === 'demo' ? 'MODO DEMOSTRACIÓN · red de ejemplo y resultados de Kennedy precalculados'
-            : res.estado === 'no_soportado' ? `RED LEÍDA, SIN SIMULAR · ${res.detalle || 'tipo de nudo no soportado aún'}`
-              : 'EXPLORATORIO · sin calibrar con conteos'}
+          {SELLO[res.estado] || res.estado}{res.estado === 'ok' ? (calibrada ? ' · demanda calibrada con velocidades observadas' : ' · demanda supuesta, sin velocidades observadas') : ''}
         </div>
-        {f && (
+        {res.detalle && <div className="prop-msg"><b>Por qué:</b> {res.detalle}</div>}
+        {!!res.avisos?.length && <div className="prop-msg">{res.avisos.join(' ')}</div>}
+        {f && res.estado !== 'no_soportado' && (
           <div className="ficha">
             <p>{f.texto}</p>
             <div className="kpi-note">{FUENTE_IA[f.generado_por] || f.generado_por}</div>
+            {calibrada && (<>
+              <h3>Evidencia por acceso</h3>
+              <table className="calib"><thead><tr><td>Acceso</td><td>km/h libre</td><td>km/h punta</td><td>veh/h</td></tr></thead><tbody>
+                {ev.accesos.map(a => (
+                  <tr key={a.enlace} title={`demora ${a.demora_s_veh} s/veh · ${a.estado}`}><td>{a.nombre || a.enlace}</td>
+                    <td>{a.v_libre_kmh}</td><td>{a.v_punta_kmh}</td><td>{a.despues_vehh}</td></tr>
+                ))}
+              </tbody></table>
+              <div className="kpi-note">{ev.fuente}. Demanda despejada con la demora de Webster (ciclo supuesto).</div>
+            </>)}
             {!!f.medidas?.length && (<>
               <h3>Costos</h3>
               <table className="calib"><tbody>
@@ -75,7 +96,20 @@ export default function Explorar({ circulo, setRadio, onGenerar, cargando, error
             </>)}
           </div>
         )}
-        {!!res.supuestos?.length && <div className="warn">Supuestos: {res.supuestos.join(' ')}</div>}
+        {!!f?.datos?.faltan?.length && (
+          <div className="ficha">
+            <h3>Datos que faltan y mejorarían el estudio</h3>
+            <ul>{f.datos.faltan.map((d, i) => <li key={i}><b>{d.dato}</b>: {d.por_que} <i>Pedir a: {d.pedir_a}.</i></li>)}</ul>
+            <details><summary>De dónde salió cada dato</summary>
+              <ul>{f.datos.usados.map((d, i) => <li key={i}><b>{d.dato}</b>: {d.fuente}</li>)}</ul>
+            </details>
+          </div>
+        )}
+        {!!res.supuestos?.length && (
+          <details className="supuestos"><summary>Supuestos del modelo ({res.supuestos.length})</summary>
+            <ul>{res.supuestos.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          </details>
+        )}
       </>)}
     </div>
   );

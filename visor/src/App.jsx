@@ -227,19 +227,24 @@ export default function App() {
     if (r?.visor) {
       const d = r.visor;
       setData(d);
-      setEsc(Object.keys(d.escenarios).find(k => k !== 'actual') || 'actual');
+      setEsc(d.escenarios[r.resumen?.recomendacion] ? r.resumen.recomendacion : Object.keys(d.escenarios).find(k => k !== 'actual') || 'actual');
       setTSec(d.ventana === 'dia' ? (8 - d.hora_inicio) * 3600 : 60 * 60);
     } else setData(null);
     const c = r?.visor ? vista(r.visor) : r?.red?.centro || circulo.c;
     if (c) mapRef.current?.flyTo({ center: c, zoom: 15.2, pitch: 0, duration: 1200, offset: [200, 0] });
   }, [circulo.c]);
+  const [profundo, setProfundo] = useState(false);
   const generar = useCallback(() => {
     setCargando(true); setErrExp(null);
-    pedirAnalisis(circulo.c, circulo.r)
-      .then(r => { if (r.estado === 'error') throw new Error(r.detalle); cargarResultado(r); })
+    pedirAnalisis(circulo.c, circulo.r, profundo)
+      .then(r => {
+        if (r.estado === 'error') throw new Error(r.detalle);
+        if (r.estado === 'calibrado' && r.nudo) { setResExp(null); setNudoId(r.nudo); return; }   // nudo propio calibrado
+        cargarResultado(r);
+      })
       .catch(e => setErrExp(e.name === 'AbortError' ? 'tiempo de espera agotado' : String(e.message || e)))
       .finally(() => setCargando(false));
-  }, [circulo, cargarResultado]);
+  }, [circulo, cargarResultado, profundo]);
   const elegirPreset = useCallback(p => {
     setCirculo({ c: [p.lon, p.lat], r: p.radio_m });
     fetch(`${BASE}explorar/${p.archivo}`).then(r => r.json()).then(cargarResultado).catch(e => setErrExp(String(e)));
@@ -517,7 +522,7 @@ export default function App() {
   );
   const explorarPanel = (
     <Explorar circulo={circulo} setRadio={r => setCirculo(x => ({ ...x, r }))} onGenerar={generar} cargando={cargando}
-      error={errExp} res={resExp} presets={presets} onPreset={elegirPreset} />
+      profundo={profundo} setProfundo={setProfundo} error={errExp} res={resExp} presets={presets} onPreset={elegirPreset} />
   );
   if (!mapStyle) return <div className="loading"><Logo size={40} /><span>Cargando gemelo…</span></div>;
 
