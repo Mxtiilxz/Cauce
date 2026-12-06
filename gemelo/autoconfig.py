@@ -255,12 +255,14 @@ def generar(red, catalogo=None):
             "periodos": copy.deepcopy(ref_dia["periodos"])}
     sup.append("Día completo: factores horarios de Kennedy (O_K para la vía principal, O_MQS para la secundaria, "
                "O_ESC para apoderados), mismos periodos")
+    sup.append("Demora del reporte = demora del CTM + espera en semáforo bajo saturación (término uniforme de "
+               "Webster, gemelo/espera_semaforo.py); el CTM solo cuenta demora cuando un acceso se satura")
     return {"cfg": cfg, "spec_dia": spec, "supuestos": sup}
 
 
 def main():
     import argparse
-    from . import scenario as scn, dia
+    from . import dia, espera_semaforo as es
     from .report import displacement_test
     ap = argparse.ArgumentParser()
     ap.add_argument("red")
@@ -270,14 +272,17 @@ def main():
         red = json.load(fh)
     out = generar(red, cargar_catalogo(a.catalogo))
     cfg = out["cfg"]
-    runs = {n: scn.run(cfg, n) for n in cfg["escenarios"]}
+    # demora del CTM + espera en semáforo bajo saturación (Webster): sin ella un cruce bajo capacidad da 0
+    runs = es.agregar(cfg, {n: es.correr(cfg, n) for n in cfg["escenarios"]})
     for n, r in runs.items():
         s = r["summary"]
         prueba = "" if n == "actual" else ("no traslada" if all(p["cumple"] for p in displacement_test(cfg, runs["actual"], r)) else "TRASLADA")
-        print(f"{n:20s} demora {s['demora_total_vehh']:8.1f} veh-h  pendientes {s['pendientes_punta']:7.0f}  {prueba}")
-    c24 = dia.expandir(cfg, out["spec_dia"])
-    print("día completo:", dia.resumen(c24, out["spec_dia"], {n: dia.correr(c24, out["spec_dia"], n) for n in c24["escenarios"]})
-          .groupby("escenario").demora_total_vehh.sum().round(0).to_dict())
+        print(f"{n:20s} demora {s['demora_total_con_espera_vehh']:7.1f} veh-h (CTM {s['demora_ctm_vehh']:6.1f} + "
+              f"semáforo {s['espera_semaforo_vehh']:5.1f})  pendientes {s['pendientes_punta']:6.0f}  {prueba}")
+    spec = out["spec_dia"]
+    c24 = dia.expandir(cfg, spec)
+    r24 = es.agregar(c24, {n: es.correr_dia(c24, spec, n) for n in c24["escenarios"]})
+    print("día completo (veh-h con espera):", {n: round(r["summary"]["demora_total_con_espera_vehh"]) for n, r in r24.items()})
     print("\n".join("- " + x for x in out["supuestos"]))
 
 
