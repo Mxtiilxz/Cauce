@@ -16,7 +16,6 @@ export function ratio(k, kc, kj) {
   if (k <= kc) return 1;
   return Math.max(0, (kc * (kj - k)) / (k * (kj - kc)));
 }
-export const nivel = (k, kc, kj) => clase(ratio(k, kc, kj)).l;
 
 // Diferencia contra el escenario actual (misma demanda): verde mejora, rojo empeora, gris sin cambio.
 export const DELTA = { mejora: [52, 211, 153], empeora: [235, 72, 72], igual: [92, 110, 128] };

@@ -42,3 +42,5 @@ sumo/salidas/*/demanda_dia_*
 sumo/salidas/*/medidas_edge_dia_*
 sumo/salidas/*/tls_dia_*
 sumo/salidas/*/verdes_dia_*
+# trayectorias SUMO de la ventana corta: reemplazadas por las teselas 24 h (visor/public/data/fcd_dia/)
+visor/public/data/fcd_*.min.json

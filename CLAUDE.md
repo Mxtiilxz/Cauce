@@ -28,7 +28,7 @@ Leer completo antes de tocar código. Fuente única de verdad del proyecto; `AGE
 ```
 configs/*.yaml  ->  gemelo/ (CTM)  ->  resultados/<nudo>/  (CSV, PNG, reporte.html)
                                   ->  visor/public/data/*.json  ->  visor (npm run dev / build)
-sumo/ (SUMO)    ->  sumo/salidas/<nudo>/  ->  visor/public/data/fcd_*.min.json
+sumo/ (SUMO)    ->  sumo/salidas/<nudo>/  ->  visor/public/data/fcd_dia/<nudo>/<esc>/<HH>.min.json
 ```
 
 ## Comandos

@@ -4,14 +4,16 @@
 // 2) si no hay mapeo: enlace más cercano con sentido compatible (voto por puntos muestreados del tramo).
 // Tramos a más de MAX_M del gemelo quedan sin asignar (se dibujan en gris tenue: fuera del modelo).
 const MAX_M = 120;
-// familia de vía por nombre: evita asignar un tramo de Vespucio a un enlace de Ruta 5 solo por cercanía
+// familia de vía por nombre (vale para cualquier cruce): evita asignar un tramo de una vía a un enlace de otra solo
+// por cercanía. Se quitan prefijos genéricos y se toma la primera palabra significativa; ALIAS une nombres
+// comerciales y de ruta de una misma vía.
+const GENERICAS = new Set(['avenida', 'av', 'autopista', 'calle', 'caletera', 'costanera', 'enlace', 'salida', 'ramal', 'lazo',
+  'acceso', 'entrada', 'retorno', 'paso', 'bajo', 'sobre', 'tras', 'de', 'del', 'la', 'el', 'a', 'presidente', 'general', 'expresa', 'local']);
+const ALIAS = { central: 'ruta', panamericana: 'ruta', americo: 'vespucio' };
 function familia(n = '') {
-  n = n.toLowerCase();
-  if (n.includes('kennedy')) return 'kennedy';
-  if (n.includes('manquehue')) return 'manquehue';
-  if (n.includes('ruta 5') || n.includes('central')) return 'ruta5';
-  if (n.includes('vespucio') || n.includes('caletera')) return 'vespucio';
-  return null;
+  const w = n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+    .find(x => x && !GENERICAS.has(x));
+  return w ? ALIAS[w] || w : null;
 }
 
 function segInfo(p, a, b, mx) {
