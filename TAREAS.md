@@ -29,7 +29,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | hecha (Oscar): botón "Evidencia real" en el panel y "Volver al gemelo" |
 | M4 | P1 | Guion de demo 3 min y pitch: evidencia real -> solo semáforos traslada -> propuesta sin traslado | pendiente |
 | M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
-| M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas`, foco salida a 2 pistas y bahía escolar | pendiente (Benjamín) |
+| M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas`, foco salida a 2 pistas y bahía escolar | hecha en costos (Benjamín, `docs/investigacion/benjamin/costos_m6.md`); OPEX n/d |
 | M7 | P1 | Visor y red SUMO sobre trazado real OSM (`gemelo/trazados_osm.py`, `configs/trazados/`) | hecha |
 | M8 | P1 | Pruebas de la app (flujo completo en PC limpio) y entrega 13:00 | en curso (Matii): nube OK (todo, build, selector, ver micro, consola); falta fluidez FCD en PC con GPU |
 

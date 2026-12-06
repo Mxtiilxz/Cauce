@@ -109,14 +109,14 @@ medidas:
 
   ensanche_salida:
     descripcion: "Ensanche de la salida Kennedy->Manquehue a 2 pistas en los ultimos ~100 m (demarcacion y solera)"
-    capex_uf: null
-    opex_uf_anual: null
+    capex_uf: 1173           # M6: precios SERVIU 2025, 400 m2 sobre platabanda; rango 47 (solo demarcacion) a 1484. docs/investigacion/benjamin/costos_m6.md
+    opex_uf_anual: null      # n/d
     permisos: ["Costanera Norte / MOP-DGC si la salida esta en area concesionada", "SERVIU / Direccion de Obras Las Condes", "UOCT (reprogramacion)"]
     plazo_meses: null
   bahia_escolar:
     descripcion: "Bahia de detencion y protocolo de bajada rapida (kiss & ride) para colegios, sin ocupar pista de Manquehue"
-    capex_uf: null
-    opex_uf_anual: null
+    capex_uf: 562            # M6: bahia 60 x 2,5 m, precios SERVIU 2025. docs/investigacion/benjamin/costos_m6.md
+    opex_uf_anual: null      # n/d: inspectores de los colegios
     permisos: ["Direccion de Transito Las Condes", "Convenio con colegios (inspectores de transito escolar)"]
     plazo_meses: null
   escalonamiento_escolar:
