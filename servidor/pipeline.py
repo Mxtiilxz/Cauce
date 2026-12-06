@@ -405,13 +405,9 @@ def analizar(lon, lat, radio_m, usar_cache=True, profundo=False):
     avisos = []
     if red.get("tipo_nudo") != "cruce_semaforizado":
         simple, nota = pf.simplificar(red)
-        if simple is None and profundo and not red.get("nodos") and radio_m < RADIO[1]:
-            # sin cruce en el círculo: buscar el más cercano en un radio mayor
-            r2 = red_osm.red(lon, lat, min(RADIO[1], radio_m + 300))
-            if r2.get("tipo_nudo") == "cruce_semaforizado":
-                simple, nota = r2, "No había cruce dentro del círculo; se simuló el más cercano."
-            else:
-                simple, nota = pf.simplificar(r2)
+        if simple is None:
+            # sin cruce simulable en el círculo: imán al semáforo con cruce simulable más cercano
+            simple, nota = pf.imantar(red_osm, lon, lat, radio_m)
         if simple is not None:
             red = simple
             avisos.append(nota)

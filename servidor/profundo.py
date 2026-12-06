@@ -129,3 +129,44 @@ def motivo_autoconfig(err):
     if "salidas" in t or "entrada" in t:
         return "Faltan entradas o salidas en el cruce según OpenStreetMap (calles de un solo sentido o mal conectadas)."
     return "Este cruce aún no se puede modelar automáticamente: " + t.split(": ", 1)[-1]
+
+
+R_IMAN_M = 600     # distancia máxima a la que se busca un cruce simulable fuera del círculo
+MAX_PRUEBAS = 25   # semáforos candidatos probados (cada red() cuesta ~5-20 ms)
+
+
+def _simulable(red):
+    if red.get("tipo_nudo") == "cruce_semaforizado":
+        return red, None
+    return simplificar(red)
+
+
+def imantar(red_osm, lon, lat, radio_m):
+    """Cruce simulable más cercano al centro (dentro de R_IMAN_M) cuando el círculo no tiene uno.
+
+    Prueba los semáforos OSM cercanos, de menor a mayor distancia, re-centrando el círculo en cada uno con el
+    mismo radio. Devuelve (red, nota) o (None, None). No precarga nada: usa las mismas teselas que red_osm.
+    """
+    _, senales, _, _ = red_osm.cargar(lon, lat, radio_m + R_IMAN_M)
+    cand = sorted((d, s["c"]) for s in senales.values()
+                  if (d := _dist_m(lon, lat, s["c"][0], s["c"][1])) <= radio_m + R_IMAN_M)
+    vistos = []
+    for d, c in cand:
+        if len(vistos) >= MAX_PRUEBAS:
+            break
+        if any(_dist_m(c[0], c[1], v[0], v[1]) < 60 for v in vistos):
+            continue
+        vistos.append(c)
+        r = red_osm.red(c[0], c[1], radio_m)
+        simple, nota = _simulable(r)
+        if simple is None:
+            continue
+        nodo = simple["nodos"][0]["coord"]
+        nombres = sorted({e.get("nombre") for e in simple["enlaces"] if e.get("nombre")})
+        calles = " y ".join(nombres[:2]) if nombres else "el cruce más cercano"
+        dm = round(_dist_m(lon, lat, nodo[0], nodo[1]) / 10) * 10
+        if dm > radio_m + R_IMAN_M:
+            continue
+        aviso = f"No había un cruce simulable en el círculo; se simuló {calles}, a {dm:.0f} m del centro marcado."
+        return simple, " ".join(x for x in (aviso, nota) if x)
+    return None, None
