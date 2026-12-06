@@ -29,6 +29,7 @@ header{padding:18px 20px 8px;max-width:1500px;margin:0 auto}
 h1{font-size:20px;margin:0 0 4px;font-weight:650}
 .sub{color:var(--ink2);margin:0;max-width:900px}
 .tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tab.volver{text-decoration:none;margin-right:6px}
 .tab{border:1px solid var(--axis);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 main{max-width:1500px;margin:0 auto;padding:8px 20px 30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:14px}
@@ -87,7 +88,7 @@ canvas{width:100%;display:block;border-radius:4px}
 <header>
   <h1>Evidencia de congestión en dos nudos viales de Santiago</h1>
   <p class="sub">Velocidades típicas medidas con GPS de vehículos reales (perfil histórico por día de la semana) en una semana escolar, lunes 5 a domingo 11 de octubre de 2026, en franjas de 15 minutos. No es una simulación.</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tabs" role="tablist" id="tabs"><a class="tab volver" id="volver" hidden>← Volver al gemelo</a></div>
 </header>
 <main>
   <section class="card" id="mapwrap">
@@ -144,7 +145,12 @@ function cls(r){if(r==null)return null;r=r/100;return CLS.find(c=>r>=c.min)}
 function colorOf(r){const c=cls(r);return c?css(c.k):css('--nodata')}
 function stateLabel(r){const c=cls(r);return c?c.l.split(' (')[0]:'Sin dato'}
 
-let state={case:Object.keys(CASES)[0],i:32,src:'mb',mv:null,playing:null};
+// ?caso=case1|case2 abre ese nudo; ?volver=<ruta relativa> muestra el botón de regreso al gemelo (M3)
+const PARAMS=new URLSearchParams(location.search);
+const CASO0=Object.prototype.hasOwnProperty.call(CASES,PARAMS.get('caso'))?PARAMS.get('caso'):Object.keys(CASES)[0];
+{const v=PARAMS.get('volver');const a=document.getElementById('volver');
+ if(v&&/^[\w./?=&-]+$/.test(v)){a.href=v;a.hidden=false}}
+let state={case:CASO0,i:32,src:'mb',mv:null,playing:null};
 const D=()=>CASES[state.case];
 const tip=document.getElementById('tip');
 function showTip(x,y,nodes){tip.replaceChildren(...nodes);tip.style.display='block';

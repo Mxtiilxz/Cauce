@@ -8,6 +8,8 @@ venv/
 # Node / visor
 visor/node_modules/
 visor/dist/
+# copia de evidence/viewer/index.html (visor/scripts/copiar_evidencia.mjs)
+visor/public/evidencia/
 
 # SUMO pesados (se regeneran con sumo/correr_todo.sh)
 sumo/salidas/*/fcd_*
