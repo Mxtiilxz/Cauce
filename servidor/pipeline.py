@@ -6,7 +6,7 @@ responde en modo demostración con la red de ejemplo y el JSON de Kennedy (estad
 Contrato: api/CONTRATO.md.
 """
 from __future__ import annotations
-import hashlib, json, os, tempfile, time
+import copy, hashlib, json, os, tempfile, time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BBOX = {"lon": (-70.85, -70.45), "lat": (-33.65, -33.30)}   # Gran Santiago
@@ -63,7 +63,24 @@ def _resumen(df, base):
             r["no_traslada"] = bool(g.no_traslada.fillna(True).all())
             r["calles_con_traslado"] = sorted({c for s in g.calles_con_traslado for c in str(s).split() if c})
         out["actual" if n == base else n] = r
+    a = (out.get("actual") or {}).get("demora_total_vehh")
+    for n, r in out.items():
+        if n != "actual" and a:
+            r["variacion_pct"] = round(100 * (r["demora_total_vehh"] - a) / a, 1)
+    # recomendación: menor demora total entre las que bajan la demora y no trasladan taco
+    cand = [(r["demora_total_vehh"], n) for n, r in out.items()
+            if n != "actual" and r.get("no_traslada") and (r.get("variacion_pct") or 0) < 0]
+    out["recomendacion"] = min(cand)[1] if cand else None
     return out
+
+
+def _precalculado(k):
+    """Círculos de scripts/precalcular_explorar.py: respuesta inmediata en la demo."""
+    p = os.path.join(RAIZ, "visor", "public", "data", "explorar", f"{k}.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    return None
 
 
 def _catalogo_autoconfig(cat):
@@ -84,17 +101,116 @@ def _permisos_texto(cfg):
         d["permisos"] = [p if isinstance(p, str) else f"{p.get('entidad')}: {p.get('tramite')}" for p in d.get("permisos") or []]
 
 
+# Variantes del semáforo adaptativo que se prueban en cada círculo (la C2 de Kennedy es la última).
+# Se elige la de menor demora total del día que no traslada taco; si ninguna cumple, la de menor demora.
+VARIANTES = [
+    {"peso_aledana": 1.0, "verde_min_s": 15},
+    {"peso_aledana": 1.5, "verde_min_s": 25},
+    {"peso_aledana": 2.5, "verde_min_s": 35},
+]
+
+
+def _ajustar_propuesta(cfg, spec):
+    """Prueba VARIANTES en 24 h con la misma demanda y fija la mejor en las propuestas del cfg."""
+    from gemelo import dia, espera_semaforo as es
+    from gemelo.report import displacement_test
+
+    prop = cfg["escenarios"].get("propuesta")
+    if prop is None:
+        return None
+    prueba = copy.deepcopy(cfg)
+    prueba["escenarios"] = {"actual": cfg["escenarios"]["actual"]}
+    for i, v in enumerate(VARIANTES):
+        prueba["escenarios"][f"v{i}"] = {**prop, **v, "etiqueta": f"Variante {i}"}
+    c24 = dia.expandir(prueba, spec)
+    runs = {n: es.correr_dia(c24, spec, n) for n in c24["escenarios"]}
+    runs = es.agregar(c24, runs)
+    df = es.resumen(c24, spec, runs)
+    tot = df.groupby("escenario").demora_total_vehh.sum()
+    probadas = []
+    for i, v in enumerate(VARIANTES):
+        n = f"v{i}"
+        ok = all(p["cumple"] for p in displacement_test(c24, runs["actual"], runs[n]))
+        probadas.append({**v, "demora_total_vehh": round(float(tot[n]), 1), "no_traslada": ok})
+    sin_traslado = [x for x in probadas if x["no_traslada"]]
+    mejor = min(sin_traslado or probadas, key=lambda x: x["demora_total_vehh"])
+    elegida = {k: mejor[k] for k in ("peso_aledana", "verde_min_s")}
+    for n, sc in cfg["escenarios"].items():
+        if n != "actual" and "semaforo_adaptativo" in sc.get("medidas", []):
+            sc.update(elegida)
+    return {"elegida": elegida, "probadas": probadas,
+            "actual_vehh": round(float(tot["actual"]), 1)}
+
+
+CICLOS_S = [60, 75, 90]   # candidatos de reprogramación (el actual de autoconfig es 100 s)
+
+
+def _con_ciclo(cfg, ciclo_s):
+    c = copy.deepcopy(cfg)
+    for nd in c["nodos"].values():
+        if "semaforo" in nd:
+            nd["semaforo"]["ciclo_s"] = ciclo_s
+    c["escenarios"] = {"reprogramacion": {"etiqueta": f"Reprogramación semafórica (ciclo {ciclo_s} s)",
+                                          "medidas": ["reprogramacion_semaforica"]}}
+    return c
+
+
+def _reprogramar(cfg, spec, c24_base, run_actual):
+    """Plan fijo con otro ciclo (repartos de autoconfig): prueba CICLOS_S en 24 h, misma demanda.
+    Devuelve (ciclo, c24 del ciclo, corrida, demora) del de menor demora que no traslada taco, o None."""
+    from gemelo import dia, espera_semaforo as es
+    from gemelo.report import displacement_test
+
+    mejor = None
+    for C in CICLOS_S:
+        c24 = dia.expandir(_con_ciclo(cfg, C), spec)
+        r = es.agregar(c24, {"reprogramacion": es.correr_dia(c24, spec, "reprogramacion")})["reprogramacion"]
+        if not all(p["cumple"] for p in displacement_test(c24_base, run_actual, r)):
+            continue
+        d = r["summary"]["demora_total_vehh"]
+        if mejor is None or d < mejor[3]:
+            mejor = (C, c24, r, d)
+    return mejor
+
+
+def _ejes(red):
+    """autoconfig pide brazos principales y secundarios. Si OSM marca todos iguales (dos avenidas de la
+    misma jerarquía), la calle con más pistas de entrada queda como principal; empate: la primera."""
+    ent = [e for e in red.get("enlaces", []) if e["sentido"] == "entra"]
+    if len({bool(e.get("principal")) for e in ent}) != 1:
+        return None
+    pistas = {}
+    for e in ent:
+        n = e.get("nombre") or e["brazo"]
+        pistas[n] = pistas.get(n, 0) + e["pistas"]
+    if len(pistas) < 2:
+        return None
+    eje = max(pistas, key=lambda n: (pistas[n], -list(pistas).index(n)))
+    for e in red["enlaces"]:
+        e["principal"] = (e.get("nombre") or e["brazo"]) == eje
+    return f"Ambas vías tienen la misma jerarquía en OSM; se toma {eje} como eje principal del semáforo (más pistas de entrada o primera listada)."
+
+
 def _simular(red, key):
     from gemelo import autoconfig, dia, export_web, espera_semaforo as es
     from gemelo.analista import cargar_catalogo
     from gemelo.report import displacement_test
 
+    red = copy.deepcopy(red)
+    nota_eje = _ejes(red)
     gen = autoconfig.generar(red, _catalogo_autoconfig(cargar_catalogo()))
+    if nota_eje:
+        gen.setdefault("supuestos", []).append(nota_eje)
     cfg, spec = gen["cfg"], gen["spec_dia"]
     _permisos_texto(cfg)
+    ajuste = _ajustar_propuesta(cfg, spec)
     c24 = dia.expandir(cfg, spec)
     # demora = CTM + espera en semáforo bajo saturación (sin ella un cruce bajo capacidad da 0; E2)
     runs = es.agregar(c24, {n: es.correr_dia(c24, spec, n) for n in c24["escenarios"]})
+    rep = _reprogramar(cfg, spec, c24, runs["actual"])
+    if rep and rep[3] < runs["actual"]["summary"]["demora_total_vehh"]:
+        c24["escenarios"]["reprogramacion"] = rep[1]["escenarios"]["reprogramacion"]
+        runs["reprogramacion"] = rep[2]
     df = es.resumen(c24, spec, runs)
     base = next(iter(runs))
     desp = {n: ([] if n == base else displacement_test(c24, runs[base], r)) for n, r in runs.items()}
@@ -112,8 +228,18 @@ def _simular(red, key):
                                             "resumen_periodos": df.where(df.notna(), None).to_dict("records")})
         with open(fn, encoding="utf-8") as fh:
             visor = json.load(fh)
-    medidas = sorted({m for sc in cfg["escenarios"].values() for m in sc.get("medidas", [])})
-    return visor, _resumen(df, base), medidas, gen.get("supuestos", [])
+    medidas = sorted({m for sc in c24["escenarios"].values() for m in sc.get("medidas", [])})
+    resumen = _resumen(df, base)
+    sup = list(gen.get("supuestos", []))
+    if "reprogramacion" in runs:
+        sup.append(f"Reprogramación: mismo plan de 2 fases con ciclo de {rep[0]} s (probados {CICLOS_S} s); "
+                   "repartos proporcionales a flujo/saturación como el actual.")
+    if ajuste:
+        resumen["ajuste"] = ajuste
+        e = ajuste["elegida"]
+        sup.append(f"Semáforo adaptativo ajustado entre {len(VARIANTES)} variantes con la misma demanda: "
+                   f"peso a calles aledañas {e['peso_aledana']}, verde mínimo {e['verde_min_s']} s.")
+    return visor, resumen, medidas, sup
 
 
 def _demo(lon, lat, radio_m):
@@ -132,7 +258,7 @@ def analizar(lon, lat, radio_m, usar_cache=True):
     t0 = time.time()
     validar(lon, lat, radio_m)
     k = clave(lon, lat, radio_m)
-    if usar_cache and (c := _leer_cache(k)):
+    if usar_cache and (c := _leer_cache(k) or _precalculado(k)):
         return {**c, "cache": True}
     from gemelo import analista
 
@@ -165,7 +291,18 @@ def analizar(lon, lat, radio_m, usar_cache=True):
     except ImportError:
         falta_auto = True
     if not falta_auto:
-        visor, resumen, medidas, sup = _simular(red, k)
+        try:
+            visor, resumen, medidas, sup = _simular(red, k)
+        except ValueError as e:   # autoconfig no sabe armar este cruce (fases, brazos, clases)
+            if "autoconfig" not in str(e):
+                raise
+            ficha = analista.analizar(red, None, medidas=[])
+            out = {"id": k, "estado": "no_soportado", "exploratorio": True, "red": red, "visor": None,
+                   "resumen": {}, "ficha": ficha, "supuestos": supuestos,
+                   "detalle": "Este cruce aún no se puede modelar automáticamente: " + str(e).split(": ", 1)[-1],
+                   "duracion_s": round(time.time() - t0, 2)}
+            _guardar_cache(k, out)
+            return out
     else:
         _, visor = _demo(lon, lat, radio_m)
         resumen, medidas, sup = {}, None, ["Modo demostración: falta gemelo/autoconfig.py (E2)."]

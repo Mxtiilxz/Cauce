@@ -9,9 +9,13 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from servidor import pipeline  # noqa: E402
 
-# [SUPUESTO] cruces elegidos para la demo; confirmar con E1 que son semaforizados a nivel.
+# Cruces de la demo: red_osm los detecta como cruce_semaforizado (verificado 2026-12-06).
 CIRCULOS = [
     {"nombre": "Apoquindo x Manquehue Sur", "lon": -70.5675, "lat": -33.4086, "radio_m": 300},
+    {"nombre": "Providencia x Pedro de Valdivia", "lon": -70.6116, "lat": -33.4253, "radio_m": 300},
+    {"nombre": "Irarrázaval x Pedro de Valdivia", "lon": -70.6058, "lat": -33.4545, "radio_m": 300},
+    {"nombre": "Grecia x José Pedro Alessandri", "lon": -70.5990, "lat": -33.4650, "radio_m": 300},
+    {"nombre": "Av. Matta x Santa Rosa", "lon": -70.6430, "lat": -33.4580, "radio_m": 300},
 ]
 OUT = os.path.join(RAIZ, "visor", "public", "data", "explorar")
 
