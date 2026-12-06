@@ -196,8 +196,16 @@ def generar(red, catalogo=None):
     # --- escenarios desde el catálogo
     medidas, escenarios = {}, {"actual": {"etiqueta": "Actual", "medidas": []}}
 
+    if "medidas" in catalogo:   # formato de configs/catalogo_medidas.yaml (E3): condiciones como en analista
+        from gemelo import analista
+        actx = analista._contexto(red)
+        catalogo = catalogo["medidas"]
+        cumple = lambda cond: analista.cumple(cond, actx)
+    else:                       # formato plano de tests/datos/catalogo_ejemplo.yaml
+        cumple = lambda cond: _cumple(cond, red, ctx)
+
     def usar(mid):
-        if mid not in catalogo or not _cumple(catalogo[mid].get("condicion"), red, ctx):
+        if mid not in catalogo or not cumple(catalogo[mid].get("condicion")):
             return None
         medidas[mid] = _medida(catalogo, mid)
         return dict(catalogo[mid].get("escenario") or {})
