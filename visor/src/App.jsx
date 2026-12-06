@@ -6,6 +6,7 @@ import { TripsLayer } from '@deck.gl/geo-layers';
 import { densColor, nivel, STATUS } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
 import Sparkline from './Sparkline.jsx';
+import NoTraslado from './NoTraslado.jsx';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
 // Mapa base: Carto Dark Matter (sin API key). Cambiar con VITE_MAP_STYLE al construir.
@@ -151,6 +152,12 @@ export default function App() {
     return out;
   }, [data]);
 
+  const failIds = useMemo(() => new Set((S?.desplazamiento || []).filter(r => !r.cumple).map(r => r.id)), [S]);
+  const focusTramo = useCallback(id => {
+    const e = data?.enlaces.find(x => x.id === id);
+    const p = e ? e.path[Math.floor(e.path.length / 2)] : data?.origenes.find(o => o.id === id)?.pos;
+    if (p) mapRef.current?.flyTo({ center: p, zoom: 16, duration: 900, offset: [180, 0] });
+  }, [data]);
   const microOn = !!(fcd && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
   const layers = useMemo(() => {
     if (!data || !S) return [];
@@ -159,6 +166,11 @@ export default function App() {
         id: 'casing', data: data.enlaces, getPath: e => e.path, widthUnits: 'meters',
         getWidth: e => e.pistas * 3.5 + 6, getColor: e => (e.aledana ? [170, 150, 255, 120] : [20, 20, 24, 200]),
         capRounded: true, jointRounded: true, widthMinPixels: 4,
+      }),
+      new PathLayer({
+        id: 'traslado', data: data.enlaces.filter(e => failIds.has(e.id)), getPath: e => e.path, widthUnits: 'meters',
+        getWidth: e => e.pistas * 3.5 + 22, getColor: [220, 60, 61, 200], widthMinPixels: 10, capRounded: true, jointRounded: true,
+        updateTriggers: { getColor: [esc] },
       }),
       new PathLayer({
         id: 'celdas', data: cells, getPath: d => d.path, widthUnits: 'meters', widthMinPixels: 2.5,
@@ -190,7 +202,7 @@ export default function App() {
       }));
     }
     return L;
-  }, [data, S, cells, ti, esc, fcd, tSec, microOn]);
+  }, [data, S, cells, ti, esc, fcd, tSec, microOn, failIds]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;
@@ -242,9 +254,13 @@ export default function App() {
           </label>
           <div className="seg">
             {Object.entries(data.escenarios).map(([id, s]) => (
-              <button key={id} className={id === esc ? 'on' : ''} onClick={() => setEsc(id)}>{s.etiqueta}</button>
+              <button key={id} className={id === esc ? 'on' : ''} onClick={() => setEsc(id)}>{s.etiqueta}
+                {id !== 'actual' && s.kpi?.no_desplaza_taco != null && (s.kpi.no_desplaza_taco
+                  ? <span className="b-ok" title="No traslada el taco">✓</span> : <span className="b-bad" title="Traslada el taco">✕</span>)}</button>
             ))}
           </div>
+
+          <NoTraslado S={S} isBase={isBase} tol={data.prueba_tol} onFocus={focusTramo} />
 
           <div className="time">
             <button className="play" onClick={() => setPlay(p => !p)} aria-label={play ? 'Pausar' : 'Reproducir'}>{play ? '❚❚' : '▶'}</button>
@@ -296,6 +312,7 @@ export default function App() {
             <span><i style={{ background: 'rgb(241,138,89)' }} />Congestionado</span>
             <span><i style={{ background: 'rgb(220,60,61)' }} />Detenido</span>
             <span><i className="ale" />Calle aledaña</span>
+            <span><i className="tras" />Traslada taco</span>
             <span><i className="col" />Fila fuera de red</span>
           </div>
 

@@ -13,4 +13,4 @@ MQN_out,Manquehue hacia el norte (salida),enlace,local,True,0.0,0.0,0.0
 O_K,Kennedy desde el oriente (fila aguas arriba),origen,autopista,False,98.29662986268866,419.09223896643726,57.11191144582592
 O_MQS,Manquehue desde el norte (fila aguas arriba),origen,local,True,0.0,0.0,0.0
 O_MQN,Manquehue desde el sur (fila aguas arriba),origen,local,True,0.0,0.0,0.0
-O_ESC,Apoderados punta escolar (Manquehue sur) (fila aguas arriba),origen,local,True,0.0,0.0,0.0
+O_ESC,Apoderados punta escolar (bajan por Manquehue hacia el sur) (fila aguas arriba),origen,local,True,0.0,0.0,0.0
