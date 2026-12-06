@@ -1,0 +1,26 @@
+{
+ "bbox": [
+  -70.85,
+  -33.65,
+  -70.45,
+  -33.3
+ ],
+ "tesela_grados": 0.02,
+ "fecha": "2026-12-06",
+ "fuente": "OpenStreetMap (Overpass API), © OpenStreetMap contributors, ODbL",
+ "clases": [
+  "motorway",
+  "trunk",
+  "primary",
+  "secondary"
+ ],
+ "conteos": {
+  "ways": 18654,
+  "senales": 9933,
+  "peajes": 148,
+  "colegios": 2968,
+  "comunas": 43,
+  "teselas": 299
+ },
+ "bytes": 1996217
+}
