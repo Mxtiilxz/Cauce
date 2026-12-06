@@ -23,6 +23,9 @@ jobs:
         working-directory: visor
       - run: npm run build
         working-directory: visor
+        env:
+          # Clave Carto Basemaps (Settings > Secrets and variables > Actions > CARTO_KEY)
+          VITE_CARTO_KEY: ${{ secrets.CARTO_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: visor/dist }
   deploy:

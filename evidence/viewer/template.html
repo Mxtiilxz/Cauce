@@ -172,13 +172,20 @@ function drawLegend(){lg.replaceChildren(...CLS.map(c=>{const d=el('div');const 
 
 // ---------- map ----------
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+// Clave Carto (obligatoria desde ago 2026). El index.html versionado va sin clave; la inyectan
+// build_viewer.py (index_local.html) y visor/scripts/copiar_evidencia.mjs (copia del sitio).
+const CARTO_KEY=/*__CARTO_KEY__*/'';
+// ck(): agrega la clave a toda URL de basemaps.cartocdn.com (estilo, teselas vectoriales, fuentes, sprites)
+const ck=u=>(CARTO_KEY&&/^https:\/\/([a-z]\.)?(tiles\.)?basemaps\.cartocdn\.com\//.test(u)&&!/[?&]key=/.test(u))?`${u}${u.includes('?')?'&':'?'}key=${encodeURIComponent(CARTO_KEY)}`:u;
 const map=new maplibregl.Map({container:'map',center:[-70.70,-33.366],zoom:14.4,attributionControl:{compact:true},
+  transformRequest:u=>({url:ck(u)}),
   style:{version:8,sources:{},layers:[{id:'fondo',type:'background',paint:{'background-color':'#0b0f14'}}]}});
 // Mapa base vectorial Carto (sin API key) cargado aparte: si no hay internet el visor sigue con fondo liso.
-fetch('https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(st=>{
+fetch(ck('https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json')).then(r=>r.ok?r.json():Promise.reject(r.status)).then(st=>{
   const add=()=>{for(const [id,src] of Object.entries(st.sources))if(!map.getSource(id))map.addSource(id,src);
     for(const l of st.layers){if(l.type==='symbol'||l.type==='background'||map.getLayer(l.id))continue;try{map.addLayer(l,map.getLayer('casing')?'casing':undefined)}catch(e){}}};
-  map.loaded()?add():map.once('load',add)}).catch(()=>{});
+  // isStyleLoaded: si 'load' ya pasó pero quedan fuentes cargando, loaded() es false y once('load') no vuelve a dispararse
+  (map.loaded()||map.isStyleLoaded())?add():map.once('load',add)}).catch(()=>{});
 map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');
 let mapReady=false;
 map.on('error',e=>console.warn(e&&e.error));

@@ -16,6 +16,10 @@ RUN npm ci --no-audit --no-fund
 COPY visor/ .
 COPY --from=datos /datos public/data
 COPY evidence/viewer/index.html public/evidencia/index.html
+# Clave Carto: docker build --build-arg VITE_CARTO_KEY=... (sin ella el mapa sale con marca de agua)
+ARG VITE_CARTO_KEY=""
+ENV VITE_CARTO_KEY=$VITE_CARTO_KEY
+RUN sed -i "s|/\*__CARTO_KEY__\*/''|\"$VITE_CARTO_KEY\"|" public/evidencia/index.html
 RUN npm run build
 
 FROM nginx:alpine
