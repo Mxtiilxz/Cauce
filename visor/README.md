@@ -22,6 +22,11 @@ Nudo principal (predeterminado): Kennedy x Manquehue Norte. Vespucio Norte x Rut
 - `cola_origen`: vehículos esperando entrar (columna roja, altura 1,5 m/veh).
 - KPIs desde `resultados/<nudo>/comparacion.csv` y `prueba_desplazamiento_*.csv`.
 
+## Evidencia real (M3)
+El panel tiene el enlace **Evidencia real**, que abre el visor de velocidades medidas (Mapbox/TomTom, semana 5–11 oct 2026) en el caso del nudo seleccionado (`evidencia/index.html?caso=case2|case1`), con un botón "← Volver al gemelo".
+- Fuente única: `evidence/viewer/index.html` (Oscar; regenerar con `cd evidence && python3 scripts/build_viewer.py`).
+- `npm run dev` y `npm run build` lo copian a `public/evidencia/` (`scripts/copiar_evidencia.mjs`, copia ignorada en git) y queda dentro de `dist/`. El Dockerfile lo copia directo.
+
 ## Trayectorias SUMO
 `sumo/correr.py` deja `public/data/fcd_<nudo>_<escenario>.json` (`[{"id","tipo":"auto|peaton","path":[[lon,lat],...],"timestamps":[s desde 06:30]}]`).
 `export_web` (o `python -m gemelo.todo`) lo reduce a `.min.json` (punto cada 8 s o en giros, 5 decimales: 30 MB -> 8,5 MB, 1,2 MB gzip), borra la copia pesada y lo registra en `"fcd"` del nudo. Se ve con el botón "ver micro" (zoom 3D, 10x) dentro de la ventana simulada.

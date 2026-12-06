@@ -8,6 +8,10 @@ import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
 import Sparkline from './Sparkline.jsx';
 
 const BASE = `${import.meta.env.BASE_URL}data/`;
+// M3: visor de evidencia real (velocidades Mapbox/TomTom medidas, evidence/viewer), copiado a public/evidencia/.
+const EVIDENCIA = { kennedy_manquehue: 'case2', vespucio_norte_ruta5: 'case1' };
+const evidenciaHref = id => `${import.meta.env.BASE_URL}evidencia/index.html?caso=${EVIDENCIA[id]}`
+  + `&volver=${encodeURIComponent(`../index.html?nudo=${id}`)}`;
 // Mapa base: Carto Dark Matter (sin API key). Cambiar con VITE_MAP_STYLE al construir.
 const MAP_STYLE = import.meta.env.VITE_MAP_STYLE || 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
 const BLANK_STYLE = { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#111114' } }] };
@@ -234,6 +238,11 @@ export default function App() {
           <h1>CeroTaco</h1>
           <div className="slogan">Cero taco trasladado</div>
           <div className="sub">Gemelo digital de nudos viales · CTM macro + SUMO micro · punta AM</div>
+          {EVIDENCIA[nudoId] && (
+            <a className="evid" href={evidenciaHref(nudoId)}>
+              <b>Evidencia real</b> · velocidades medidas, semana 5–11 oct 2026 →
+            </a>
+          )}
 
           <label className="field">Nudo
             <select value={nudoId} onChange={e => setNudoId(e.target.value)}>

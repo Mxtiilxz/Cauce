@@ -26,7 +26,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 |---|---|---|---|
 | M1 | P1 | Visor: panel de prueba de no traslado por calle (cumple / no cumple) y Δ vs actual | pendiente |
 | M2 | P1 | Publicar visor estático (GitHub Pages) y link de respaldo | pendiente |
-| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | pendiente (Oscar) |
+| M3 | P1 | Integrar evidencia de Oscar en el flujo de la demo (enlace o pestaña al visor de evidencia) | hecha (Oscar): botón "Evidencia real" en el panel y "Volver al gemelo" |
 | M4 | P1 | Guion de demo 3 min y pitch: evidencia real -> solo semáforos traslada -> propuesta sin traslado | pendiente |
 | M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
 | M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas`, foco salida a 2 pistas y bahía escolar | pendiente (Benjamín) |
