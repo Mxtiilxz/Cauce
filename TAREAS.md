@@ -52,6 +52,8 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | B5 | P2 | SUMO: aplicar splits de semáforo del YAML; red real OSM (`sumo/descargar_osm.py`, `mapeo_osm`) | splits hechos (Benjamín, `sumo/semaforos.py`); red OSM completa pendiente (hoy: esquemática sobre trazado OSM, M7) |
 | B6 | P2 | Sensibilidad de capacidad, caída de capacidad y demandas (rangos de `docs/VALIDACION_METRICAS.md`) | hecha (Benjamín): junto con B2 en `resultados/robustez.md` |
 | B7 | P1 | Antes de C2, revisar coherencia del modelo (vista en el visor): 1) en la propuesta `R_off` llega a 266 veh/km/pista, sobre el tope de 140, porque `cap_mult: {R_off: 2.0}` duplica la capacidad sin agregar la 2ª pista (revisar si debe cambiar `pistas` o el cálculo de densidad); 2) a las 07:30 SUMO propuesta muestra fila en Manquehue sur y el CTM la da fluida | hecha (Benjamín): ver `resultados/b7_coherencia.md` |
+| B9 | P1 | Punta PM: propuesta + metering y + salida a 2 pistas, misma demanda, prueba de no traslado | hecha (Benjamín, cubierto por Matii): `gemelo/punta_pm.py`, `resultados/kennedy_manquehue/punta_pm/resumen.md`; No viable (ensanche 0 %, metering +3,8 % y traslada a Manquehue sur) |
+| B10 | P1 | Ahorro absoluto Kennedy para ficha y pitch: veh-h/día, CLP/año, recuperación y CO2 | hecha (Benjamín, cubierto por Matii): `gemelo/ahorro.py`, `resultados/kennedy_manquehue/ahorro.md`; 20 veh-h/día, 21,5 MM CLP/año, 13–14 meses, ≈14 t CO2/año |
 | B8 | P1 | Visor: autos SUMO en todos los escenarios (Kennedy y Vespucio), autos tomando los ramales y lazos del trébol de Kennedy, más relieve de edificios y calles | hecha (Benjamín): rama `benjamin/visor-autos`, `sumo/trebol.py` |
 
 ## Oscar (evidencia, datos y calibración)
