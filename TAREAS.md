@@ -20,7 +20,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | E1 | P1 | Red OSM de Santiago en teselas + `gemelo/red_osm.py` (contrato 1); validar cifras del catálogo | Oscar (`oscar/red-santiago`) | hecha (Oscar): teselas en `data/osm`, `red()` ~0,01 s y <25 MB; revisión del catálogo en `resultados/qc_oscar/catalogo_medidas_revision.md`; 6 dic: catálogo con fuente y link por cifra, permiso e incentivo, [SUPUESTO] donde no hay; 10–40 UF pasan del adaptativo a la reprogramación (La Tercera: es reconfigurar el controlador) |
 | E2 | P1 | `gemelo/autoconfig.py`: red -> cfg CTM + spec 24 h + escenarios del catálogo (contrato 2) | Benjamín (`benjamin/autoconfig`) | hecha (Benjamín), integrada con E1 y E3: revisada con la red OSM real en los 5 círculos de la demo; espera semafórica (Webster) en la demora de Explorar (`gemelo/espera_semaforo.py`) |
 | E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | hecha (Matii): ficha con cifras solo del catálogo; IA solo redacta, si inventa cifras se usa plantilla |
-| E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso (Matii): API, Vercel y visor listos en modo demo; falta integrar E1 y los precalculados (`scripts/precalcular_explorar.py`) |
+| E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso (Matii): API, Vercel y visor listos en modo demo; falta integrar E1 y los precalculados (`scripts/precalcular_explorar.py`). QC Oscar (6 dic, `resultados/qc_oscar/explorar.md`): Mapbox responde 401 en producción, precalculados sin token; −32 % de reprogramación igual en todos los cruces; `/evidencia/` da 404 |
 
 ## Dueños por área
 
@@ -74,7 +74,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 |---|---|---|---|---|
 | C1 | P1 | Verificar `python -m gemelo.todo` y `npm run build` en cada PC | Todos | pendiente |
 | C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Benjamín | hecha: `docs/RECOMENDACION_COMUN.md` (mejor ajuste O3, propuesta AM en Manquehue sur, metering y ensanche para PM) |
-| C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | hecha: `docs/FICHA.md` (cifras C2, SUMO, robustez, día 24 h; beneficio social con VST MDSF 2025; tarifas Costanera Norte). Pendiente M5 (Matii): enlazarla en README |
-| C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | en curso: guion de Benjamín en `docs/investigacion/benjamin/pitch_solucion_validacion.md` |
+| C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | hecha: `docs/FICHA.md` en 1 página (cifras C2, SUMO, robustez, día 24 h, punta PM y ahorro de Benjamín; costos con link) + sección "Explorar: cualquier cruce" con sus límites (6 dic, Oscar). Pendiente M5 (Matii): enlazarla en README |
+| C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | en curso: guion de Benjamín en `docs/investigacion/benjamin/pitch_solucion_validacion.md`; tramo de Oscar en `docs/pitch/pitch_problema_evidencia.md`; guion repartido (juez / público) y guía del video de 90 s en `docs/pitch/`. Falta captura "Dato real" 08:30 y grabar el video |
 | C4 | P3 | Reto opcional El Cortijo | - | pendiente |
 | C5 | P3 | Acople CTM-SUMO por TraCI | - | pendiente |
