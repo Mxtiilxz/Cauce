@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T08:19:00.441502+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/red.net.xml"/>
+        <route-files value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/demanda_dia_actual.rou.xml"/>
+        <additional-files value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/tls_dia_actual.add.xml,/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/medidas_edge_dia_actual.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/fcd_dia_actual.xml.gz"/>
+        <fcd-output.geo value="true"/>
+        <fcd-output.attributes value="x,y,speed,lane"/>
+        <queue-output value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/queue_dia_actual.xml"/>
+        <queue-output.period value="60"/>
+        <summary-output value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/summary_dia_actual.xml"/>
+        <summary-output.period value="60"/>
+        <tripinfo-output value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/tripinfo_dia_actual.xml"/>
+        <statistic-output value="/home/user/cerotaco/sumo/salidas/vespucio_norte_ruta5/estadisticas_dia_actual.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="86400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.probability value="1.0"/>
+        <device.fcd.period value="2"/>
+    </fcd_device>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="1796545140.44" clockEnd="1796545589.76" clockDuration="449.32" traciDuration="5095.14" realTimeFactor="192.29" vehicleUpdatesPerSecond="146345.41" personUpdatesPerSecond="0.00" begin="0.00" end="86400.00" duration="86400.00"/>
+    <vehicles loaded="205974" inserted="205974" running="82" waiting="0"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="2645"/>
+    <persons loaded="0" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="205892" routeLength="2659.08" speed="19.87" duration="159.66" waitingTime="1.38" timeLoss="44.71" departDelay="36.97" departDelayWaiting="-1.00" totalTravelTime="32872603.50" totalDepartDelay="7610852.64"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

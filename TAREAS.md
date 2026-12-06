@@ -40,7 +40,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | M5 | P1 | Integrar recomendación común (`docs/RECOMENDACION_COMUN.md`) en README, CLAUDE.md y ficha | pendiente |
 | M6 | P2 | Costos, permisos y concesión adaptados a Kennedy (Costanera Norte, Las Condes, UOCT); CAPEX/OPEX en `medidas`, foco salida a 2 pistas y bahía escolar | hecha en costos (Benjamín, `docs/investigacion/benjamin/costos_m6.md`); OPEX n/d |
 | M7 | P1 | Visor y red SUMO sobre trazado real OSM (`gemelo/trazados_osm.py`, `configs/trazados/`) | hecha |
-| M8 | P1 | Pruebas de la app (flujo completo en PC limpio) y entrega 13:00 | en curso (Matii): nube OK (todo, build, selector, ver micro, consola); falta fluidez FCD en PC con GPU |
+| M8 | P1 | Pruebas de la app (flujo completo en PC limpio) y entrega 13:00 | en curso (Matii): nube OK con micro SUMO 24 h en teselas, UI plegable y lazos en todas las vistas; falta prueba en PC con GPU |
 
 ## Benjamín (simulación micro y QC de parámetros)
 | # | P | Tarea | Estado |

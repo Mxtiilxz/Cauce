@@ -8,7 +8,7 @@ Uso: python demanda.py --config ../configs/vespucio_norte_ruta5.yaml [--escenari
 import argparse, random
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from comun import cargar_config, dir_salida, nombre_caso, AQUI
+from comun import cargar_config, cargar_config_dia, dir_salida, nombre_caso, AQUI
 import yaml
 import sys
 sys.path.insert(0, str(AQUI.parent))
@@ -60,8 +60,11 @@ def main():
     ap.add_argument("--tau", type=float, default=1.0, help="tiempo de reaccion / brecha deseada (s)")
     ap.add_argument("--detencion-escolar", type=float, default=None,
                     help="segundos de detencion en accesos de colegio (por defecto, los de sumo_area.yaml)")
+    ap.add_argument("--dia", action="store_true", help="día completo 24 h (configs/dia/<nudo>.yaml), como gemelo.dia")
     a = ap.parse_args()
-    cfg = cargar_config(a.config)
+    cfg = cargar_config_dia(a.config, a.escenario) if a.dia else cargar_config(a.config)
+    _am = cargar_config(a.config)["demanda"]
+    am_h0 = _am["hora_inicio"]; am_h1 = am_h0 + len(_am["forma"]) * _am["intervalo_min"] / 60
     area = yaml.safe_load(open(AQUI / "sumo_area.yaml", encoding="utf-8"))[nombre_caso(a.config)]
     out = dir_salida(a.config)
     modo = (out / "modo_red.txt").read_text().strip()
@@ -143,8 +146,10 @@ def main():
         print(f"  acceso {k}: {n} veh con detencion {det} s en {ac['enlace']}" + (" (bahia, fuera de la pista)" if en_bahia else ""))
     # Peatones (cruces en semaforos): personFlow entre veredas. Definidos en sumo_area.yaml.
     for k, pe in (area.get("peatones") or {}).items():
-        t0 = round((pe.get("desde_h", h0) - h0) * 3600)
-        t1 = round((pe.get("hasta_h", h0 + len(forma) * paso / 3600) - h0) * 3600)
+        # día completo: sin horario propio, los peatones quedan en la ventana AM del YAML (no hay conteos fuera de ella)
+        d_def, h_def = (am_h0, am_h1) if a.dia else (h0, h0 + len(forma) * paso / 3600)
+        t0 = round((pe.get("desde_h", d_def) - h0) * 3600)
+        t1 = round((pe.get("hasta_h", h_def) - h0) * 3600)
         n = round(pe["pers_h"] * a.escala * (t1 - t0) / 3600)
         if n <= 0:
             continue
@@ -153,7 +158,7 @@ def main():
         print(f"  peatones {k}: {n} personas")
     root[:] = sorted(root, key=lambda el: (el.tag != "vType", float(el.get("begin", -1))))
     ET.indent(root)
-    ET.ElementTree(root).write(out / f"demanda_{a.escenario}.rou.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(root).write(out / f"demanda_{'dia_' if a.dia else ''}{a.escenario}.rou.xml", encoding="utf-8", xml_declaration=True)
     print(f"Demanda {a.escenario}: {total} veh en {len(forma)} bins de {dem['intervalo_min']} min")
     for k, v in od.items():
         print("  ", k, {d: round(p, 3) for d, p in v.items()})

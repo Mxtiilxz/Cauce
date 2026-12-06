@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T08:12:51.710866+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/red.net.xml"/>
+        <route-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/demanda_dia_semaforos.rou.xml"/>
+        <additional-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/tls_dia_semaforos.add.xml,/home/user/cerotaco/sumo/salidas/kennedy_manquehue/medidas_edge_dia_semaforos.add.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/fcd_dia_semaforos.xml.gz"/>
+        <fcd-output.geo value="true"/>
+        <fcd-output.attributes value="x,y,speed,lane"/>
+        <queue-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/queue_dia_semaforos.xml"/>
+        <queue-output.period value="60"/>
+        <summary-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/summary_dia_semaforos.xml"/>
+        <summary-output.period value="60"/>
+        <tripinfo-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/tripinfo_dia_semaforos.xml"/>
+        <statistic-output value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/estadisticas_dia_semaforos.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="86400"/>
+        <step-length value="0.5"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.probability value="1.0"/>
+        <device.fcd.period value="2"/>
+    </fcd_device>
+
+    <traci_server>
+        <remote-port value="39595"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="1796544771.71" clockEnd="1796545122.11" clockDuration="350.40" traciDuration="37.16" realTimeFactor="246.58" vehicleUpdatesPerSecond="124680.38" personUpdatesPerSecond="4493.64" begin="0.00" end="86400.00" duration="86400.00"/>
+    <vehicles loaded="109398" inserted="109398" running="39" waiting="0"/>
+    <teleports total="2" jam="0" yield="2" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="1"/>
+    <persons loaded="1000" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="109359" routeLength="1844.97" speed="14.50" duration="199.72" waitingTime="53.22" timeLoss="99.83" departDelay="48.31" departDelayWaiting="-1.00" totalTravelTime="21841105.50" totalDepartDelay="5283159.30"/>
+    <pedestrianStatistics number="1000" routeLength="926.33" duration="787.27" timeLoss="110.42"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

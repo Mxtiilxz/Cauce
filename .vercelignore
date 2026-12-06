@@ -4,3 +4,5 @@ evidence/
 resultados/
 docs/
 visor/public/evidencia/
+# micro SUMO 24 h (~190 MB en teselas): en Vercel se leen desde GitHub Pages (respaldo de visor/src/fcd.js)
+visor/public/data/fcd_dia/
