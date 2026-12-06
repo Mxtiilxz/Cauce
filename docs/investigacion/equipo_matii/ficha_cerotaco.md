@@ -53,4 +53,4 @@ Incentivo para la concesión: CeroTaco no reduce los viajes completados, así qu
 | Funcionalidad | 25 | Gemelo reproducible y configurable por nudo |
 | Complejidad | 15 | Mide el nudo y la red vecina para detectar traslados |
 
-Equipo: Matii, Benjamín Buzeta, Oscar Pichuman. \[PENDIENTE: enlace al repositorio\]
+Equipo: Oscar Pichuman, Benjamín Buzeta, Matías López. \[PENDIENTE: enlace al repositorio\]

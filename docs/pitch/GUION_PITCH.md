@@ -3,7 +3,7 @@
 Reparto según lo que cada uno construyó:
 - **Oscar:** introducción, historia y prueba de que el problema existe (evidencia medida).
 - **Benjamín:** solución y validación (simulación, robustez, SUMO).
-- **Matii (Matías):** producto en vivo, para quién es y cierre.
+- **Matías López (Matii):** producto en vivo, para quién es y cierre.
 
 Cifras y fuentes: `docs/pitch/GUIA_VIDEO_PITCH.md`, sección 5. Regla: lo medido se dice "medido" y lo simulado, "el gemelo".
 
