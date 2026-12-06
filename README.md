@@ -1,4 +1,4 @@
-# CeroTaco
+# Cauce (antes CeroTaco)
 
 Cero taco trasladado. Gemelo digital que prueba medidas para bajar la congestión en un nudo vial y verifica que la fila no se mueva a calles vecinas. Hackathon Infrafuturo, track Digital Twins.
 

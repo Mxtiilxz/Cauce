@@ -761,7 +761,7 @@ export default function App() {
         <aside className="panel">
           <header className="brand">
             <Logo size={34} />
-            <div><h1>CeroTaco</h1><div className="slogan">Cero taco trasladado</div></div>
+            <div><h1>Cauce</h1><div className="slogan">Cero taco trasladado</div></div>
             <ModeBadge tipo="sim" />
           </header>
           {selector}
@@ -773,7 +773,7 @@ export default function App() {
           <header className="brand">
             <Logo size={34} />
             <div>
-              <h1>CeroTaco</h1>
+              <h1>Cauce</h1>
               <div className="slogan">Cero taco trasladado</div>
             </div>
             <button className="plegar" onClick={() => setPanelAbierto(v => !v)} aria-expanded={panelAbierto}
