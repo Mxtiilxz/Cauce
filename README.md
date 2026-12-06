@@ -4,7 +4,7 @@ Cero taco trasladado. Gemelo digital que prueba medidas para bajar la congestió
 
 Caso principal: Av. Presidente Kennedy x Av. Manquehue Norte. Referencia: Vespucio Norte x Ruta 5.
 
-Demo en línea: https://mxtiilxz.github.io/CeroTaco/ (se publica sola en cada push a `main` que toque `visor/`).
+Demo en línea: https://certaco.vercel.app/ (visor + Explorar cualquier cruce de Santiago; espejo estático en https://mxtiilxz.github.io/CeroTaco/). Enlace directo a un cruce de ejemplo de Explorar: https://certaco.vercel.app/?nudo=explorar&caso=apoquindo.
 
 ## Correr
 ```bash
@@ -21,8 +21,9 @@ Reportes en `resultados/<nudo>/reporte.html`.
 | Solo semáforos adaptativos | 459 | Sí, a Manquehue norte |
 | Propuesta CeroTaco AM | 412 (−5 %) | No |
 | Propuesta + entrada escolar escalonada | 388 (−10 %) | No |
+| Propuesta AM en SUMO (micro, misma demanda y semilla) | 2.376 vs 3.638 (−35 %) | No |
 
-La propuesta elimina la fila de Manquehue sur y no traslada el taco en ningún escenario de la grilla de robustez. La ganancia crece con la punta escolar y con el tráfico que sale a Manquehue (hasta −85 %). Ver `docs/RECOMENDACION_COMUN.md`.
+La propuesta elimina la fila de Manquehue sur (150 m → 0) y no traslada el taco en ninguna réplica Monte Carlo ni en ningún punto de la grilla de robustez. La cifra a presentar es la del mejor ajuste: −5 % (−10 % con entrada escalonada) en el CTM y −35 % en SUMO. En la grilla de robustez la ganancia va de 0 % a −85 % según cuánta fila tenga Manquehue (`resultados/robustez_o3.md`); el −36 % y el −87 % de versiones anteriores usaban supuestos que los datos observados no respaldan. Ver `docs/RECOMENDACION_COMUN.md`.
 
 ## Más
 - `CLAUDE.md`: contexto, arquitectura y reglas de trabajo (también para otras IAs vía `AGENTS.md`).
