@@ -17,7 +17,7 @@ const sello = ok => (ok == null ? '<span class="gris">base</span>' : ok ? '<span
 
 function documento(titulo, subtitulo, cuerpo) {
   const hoy = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)} · CeroTaco</title>
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)} · Cauce</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202a;max-width:860px;margin:32px auto;padding:0 24px}
@@ -32,7 +32,7 @@ th{background:#f4f7fa;font-weight:600}td.r,th.r{text-align:right;font-variant-nu
 .kpi b{display:block;font-size:20px}.imprimir{background:#12b886;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
 @media print{.imprimir{display:none}body{margin:0}}
 </style></head><body>
-<header><div><div class="marca">CeroTaco · cero taco trasladado</div><h1>${esc(titulo)}</h1><div class="sub">${esc(subtitulo)} · ${hoy}</div></div>
+<header><div><div class="marca">Cauce · cero taco trasladado</div><h1>${esc(titulo)}</h1><div class="sub">${esc(subtitulo)} · ${hoy}</div></div>
 <button class="imprimir" onclick="print()">Guardar como PDF</button></header>
 ${cuerpo}
 <h2>Cómo leer este informe</h2>

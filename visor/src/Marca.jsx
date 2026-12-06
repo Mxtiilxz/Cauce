@@ -1,12 +1,10 @@
 import React from 'react';
 
-// Marca CeroTaco: un "0" que es a la vez rotonda y lazo de la mariposa; el punto es un vehículo que sigue fluyendo.
+// Marca Cauce (visor/public/brand/): dos arcos que encauzan el flujo y un punto ámbar que sigue avanzando.
 export function Logo({ size = 32 }) {
   return (
-    <svg className="logo" width={size} height={size} viewBox="0 0 40 40" aria-label="CeroTaco" role="img">
-      <rect width="40" height="40" rx="10" fill="#c6f432" />
-      <ellipse cx="20" cy="20" rx="9" ry="12" fill="none" stroke="#0b0f14" strokeWidth="4.5" strokeDasharray="56 8" transform="rotate(-20 20 20)" />
-      <circle cx="29.5" cy="11" r="3.2" fill="#0b0f14" />
+    <svg className="logo" width={size} height={size} viewBox="0 0 256 256" aria-label="Cauce" role="img">
+      <rect width="256" height="256" rx="56" fill="#0E1116"/><g transform="translate(28,28) scale(0.78125)"><path d="M 197.30 197.30 A 98 98 0 1 1 197.30 58.70" fill="none" stroke="#2F8CEB" strokeWidth="28" strokeLinecap="round"/><path d="M 157.70 157.70 A 42 42 0 1 1 157.70 98.30" fill="none" stroke="#2F8CEB" strokeWidth="28" strokeLinecap="round"/><circle cx="109.88" cy="60.39" r="9" fill="#F2B21B"/></g>
     </svg>
   );
 }
