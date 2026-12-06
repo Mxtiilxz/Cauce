@@ -5,7 +5,7 @@ import { PathStyleExtension } from '@deck.gl/extensions';
 import { PathLayer, ColumnLayer, TextLayer, SolidPolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { ratio, ratioColor, deltaColor, clase, CLASES, DELTA, SIN_DATO, rgb } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
-import { prepararCeldas, recorridos, autosCtm, colorVel } from './autosCtm.js';
+import { prepararCeldas, recorridos, autosCtm, colorVel, grillaVlibre } from './autosCtm.js';
 import Sparkline from './Sparkline.jsx';
 import NoTraslado from './NoTraslado.jsx';
 import { Logo, ModeBadge } from './Marca.jsx';
@@ -22,7 +22,7 @@ const EVIDENCIA = { kennedy_manquehue: 'case2', vespucio_norte_ruta5: 'case1' };
 const CORTOS = { kennedy_manquehue: 'Kennedy x Manquehue', vespucio_norte_ruta5: 'Vespucio x Ruta 5' };
 const nombreCorto = n => CORTOS[n.id] || (n.nombre || n.id).replace(/\s*\(.*\)\s*$/, '');
 // En Vercel la evidencia no se sube (evidence/ fuera del bundle): se abre la copia de GitHub Pages y vuelve aquí.
-const PAGES = 'https://mxtiilxz.github.io/cerotaco/';
+const PAGES = 'https://mxtiilxz.github.io/CeroTaco/';
 const evidenciaHref = (id, local = true) => local
   ? `${import.meta.env.BASE_URL}evidencia/index.html?caso=${EVIDENCIA[id]}&volver=${encodeURIComponent(`../index.html?nudo=${id}`)}`
   : `${PAGES}evidencia/index.html?caso=${EVIDENCIA[id]}&volver=${encodeURIComponent(`${location.origin}${location.pathname}?nudo=${id}`)}`;
@@ -150,9 +150,10 @@ export default function App() {
   const [index, setIndex] = useState(null);
   const [nudoId, setNudoId] = useState(null);
   // ventana simulada: punta AM (YAML) o día completo 24 h (gemelo/dia.py); ?ventana=dia la abre directo
-  const [ventana, setVentana] = useState(() => (new URLSearchParams(location.search).get('ventana') === 'dia' ? 'dia' : 'am'));
+  const [ventana, setVentana] = useState(() => { const v = new URLSearchParams(location.search).get('ventana'); return v === 'dia' || v === 'pm' ? v : 'am'; });
   const [data, setData] = useState(null);
   const [ev, setEv] = useState(null);
+  const [colegios, setColegios] = useState(null);
   const [esc, setEsc] = useState('actual');
   const [modo, setModo] = useState('gemelo'); // gemelo | delta | real
   const [evidLocal, setEvidLocal] = useState(true);
@@ -196,11 +197,13 @@ export default function App() {
     if (nudoId === EXPLORAR) { setData(null); setResExp(null); setErrExp(null); return; }
     const ent = index.nudos.find(n => n.id === nudoId);
     if (ent.evidencia) fetch(`${BASE}${ent.evidencia}`).then(r => (r.ok ? r.json() : null)).then(setEv).catch(() => setEv(null));
-    const archivo = ventana === 'dia' && ent.dia ? ent.dia : ent.archivo;
+    setColegios(null);
+    fetch(`${BASE}colegios_${nudoId}.json`).then(r => (r.ok ? r.json() : null)).then(d => setColegios(d?.colegios || null)).catch(() => setColegios(null));
+    const archivo = (ventana === 'dia' || ventana === 'pm') && ent.dia ? ent.dia : ent.archivo;
     fetch(`${BASE}${archivo}`).then(r => r.json()).then(d => {
       setData(d);
       setEsc(e => (d.escenarios[e] ? e : d.escenarios.actual ? 'actual' : Object.keys(d.escenarios)[0]));
-      if (d.ventana === 'dia') { setTSec((17.5 - d.hora_inicio) * 3600); setSpeed(s => Math.max(s, 600)); }
+      if (d.ventana === 'dia') { setTSec((17.5 - d.hora_inicio) * 3600); setSpeed(s => (ventana === 'pm' ? 120 : Math.max(s, 600))); }
       else setTSec(120 * 60);
       mapRef.current?.flyTo({ center: vista(d), zoom: 14.6, pitch: 0, bearing: 0, duration: 1200, offset: [200, 0] });
     }).catch(e => setErr(`No se pudo leer ${archivo} (${e})`));
@@ -220,21 +223,25 @@ export default function App() {
     return () => { vivo = false; };
   }, [data, esc, teselas, horaAbs]);
 
+  // franja visible del reloj: punta tarde = 16:00–20:00 del día completo
+  const pm = ventana === 'pm' && data?.ventana === 'dia';
+  const rango = data ? (pm ? [(16 - data.hora_inicio) * 3600, (20 - data.hora_inicio) * 3600] : [0, data.t_min[data.t_min.length - 1] * 60]) : [0, 1];
+  const rel = sec => ((sec - rango[0]) / (rango[1] - rango[0])) * 100;
   useEffect(() => {
     if (!play || !data) return;
-    const tEnd = data.t_min[data.t_min.length - 1] * 60;
+    const [t0, tEnd] = rango;
     let raf, last = performance.now();
     const paso = 1000 / (speed <= 30 ? 24 : 12); // micro (10x/30x) más fluido; macro basta con 12 cuadros/s
     const tick = now => {
       if (now - last >= paso) {
         const dt = Math.min(0.25, (now - last) / 1000); last = now;
-        setTSec(t => (t + dt * speed > tEnd ? 0 : t + dt * speed));
+        setTSec(t => (t + dt * speed > tEnd || t < t0 ? t0 : t + dt * speed));
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [play, speed, data]);
+  }, [play, speed, data, rango[0], rango[1]]);
 
   const ti = useMemo(() => {
     if (!data) return 0;
@@ -354,6 +361,35 @@ export default function App() {
   const Str = useMemo(() => (redTr && S ? densTramos(redTr, S) : null), [redTr, S]);
   const recTr = useMemo(() => (Str ? recorridos(redTr, Str, celdasTr) : []), [redTr, Str, celdasTr]);
 
+  // medidas escolares ubicadas en los colegios reales (OSM) junto a las calles modeladas
+  const medidas = useMemo(() => {
+    const ms = S?.medidas_geo || [];
+    const cerca = (colegios || []).filter(c => c.cerca);
+    if (!cerca.length || !data) return ms;
+    const mo = 111320 * Math.cos((data.centro[1] * Math.PI) / 180);
+    const d2 = (a, b) => Math.hypot((a[0] - b[0]) * mo, (a[1] - b[1]) * 111320);
+    const proyectar = (p, path) => { // punto del trazado más cercano a p
+      let best = path[0], bd = Infinity;
+      for (let i = 1; i < path.length; i++) for (let k = 0; k <= 10; k++) {
+        const q = [path[i - 1][0] + ((path[i][0] - path[i - 1][0]) * k) / 10, path[i - 1][1] + ((path[i][1] - path[i - 1][1]) * k) / 10];
+        const d = d2(p, q); if (d < bd) { bd = d; best = q; }
+      }
+      return best;
+    };
+    return ms.map(m => {
+      if (m.id === 'escalonamiento_escolar') return { ...m, pos: cerca.map(c => c.pos), colegios: cerca.map(c => c.nombre) };
+      if (m.id === 'bahia_escolar' && m.pos.length) {
+        // la bahía va en la calle donde estaba, frente al colegio real más cercano
+        const p0 = m.pos[0];
+        const e = data.enlaces.reduce((b, x) => { const d = Math.min(...x.path.map(q => d2(q, p0))); return d < b.d ? { d, x } : b; }, { d: Infinity, x: null }).x;
+        const c = cerca.reduce((b, x) => (d2(x.pos, p0) < d2(b.pos, p0) ? x : b), cerca[0]);
+        return e ? { ...m, pos: [proyectar(c.pos, e.path)], colegios: [c.nombre] } : m;
+      }
+      return m;
+    });
+  }, [S, colegios, data]);
+
+  const vlibreEn = useMemo(() => grillaVlibre([data, redTr]), [data, redTr]);
   const autos = useMemo(() => {
     if (!data || !S || cam.z < 14.75) return [];
     const cajas = cam.p && cam.z >= 16;
@@ -374,14 +410,14 @@ export default function App() {
       const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
       const dx = (b[0] - a[0]) * mo, dy = (b[1] - a[1]) * 111320, dist = Math.hypot(dx, dy);
       const kmh = (dist / dt) * 3.6;
-      const color = v.tipo === 'peaton' ? [255, 255, 255, 230] : colorVel(kmh);
+      const color = v.tipo === 'peaton' ? [255, 255, 255, 230] : colorVel(kmh, vlibreEn(p) || 50);
       const ux = dist > 0.1 ? dx / dist : 1, uy = dist > 0.1 ? dy / dist : 0;
       const L2 = v.tipo === 'bus' ? 6 : 2.3, W2 = v.tipo === 'bus' ? 1.3 : 0.95;
       const c = (sl, sw) => [p[0] + (ux * sl - uy * sw) / mo, p[1] + (uy * sl + ux * sw) / 111320];
       out.push({ p, tipo: v.tipo, kmh, color, poly: cajas && v.tipo !== 'peaton' ? [c(L2, W2), c(L2, -W2), c(-L2, -W2), c(-L2, W2)] : null });
     }
     return out;
-  }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam, redTr, Str, celdasTr, recTr]);
+  }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam, redTr, Str, celdasTr, recTr, vlibreEn]);
 
 
   const capasExplorar = useMemo(() => {
@@ -503,8 +539,21 @@ export default function App() {
       getWidth: 3, getColor: [255, 214, 214, 230], getDashArray: [3, 2], dashJustified: true,
       extensions: [new PathStyleExtension({ dash: true })], parameters: FLAT,
     }));
-    if (!isBase && S.medidas_geo) {
-      const pins = S.medidas_geo.flatMap((m, i) => m.pos.map(p => ({ p, n: i + 1, m })));
+    if (colegios?.length) {
+      // colegios reales: destacados los que están junto a una calle modelada (su entrada y salida frena esa calle)
+      L.push(new ScatterplotLayer({
+        id: 'colegios', data: colegios, getPosition: c => [...c.pos, 3], getRadius: c => (c.cerca ? 8 : 4.5), radiusUnits: 'pixels',
+        stroked: true, getFillColor: c => (c.cerca ? [96, 165, 250, 255] : [96, 165, 250, 110]), getLineColor: [11, 15, 20, 255],
+        lineWidthUnits: 'pixels', getLineWidth: c => (c.cerca ? 2 : 1), pickable: true, parameters: { depthCompare: 'always' },
+      }));
+      if (cam.z >= 15) L.push(new TextLayer({
+        id: 'colegios-txt', data: colegios.filter(c => c.cerca), getPosition: c => [...c.pos, 3], getText: c => c.nombre.replace(/\s*\(.*\)$/, ''),
+        getSize: 11, getColor: [191, 219, 254], getPixelOffset: [0, -16], fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600,
+        characterSet: 'auto', outlineWidth: 3, outlineColor: [11, 15, 20], fontSettings: { sdf: true }, parameters: { depthCompare: 'always' },
+      }));
+    }
+    if (!isBase && medidas.length) {
+      const pins = medidas.flatMap((m, i) => m.pos.map(p => ({ p, n: i + 1, m })));
       L.push(new ScatterplotLayer({
         id: 'medidas', data: pins, getPosition: d => [...d.p, 6], getRadius: 12, radiusUnits: 'pixels', stroked: true,
         getFillColor: [198, 244, 50, 255], getLineColor: [11, 15, 20, 255], lineWidthUnits: 'pixels', getLineWidth: 2.5,
@@ -516,7 +565,7 @@ export default function App() {
       }));
     }
     return L;
-  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, autos, isBase, cam, capasExplorar]);
+  }, [data, S, A, ev, cells, ti, esc, fcd, tSec, microOn, microVis, microZona, failIds, modoEf, slot, tramoEnlace, linkR, cellColor, autos, isBase, cam, capasExplorar, colegios, medidas]);
 
   const getTooltip = useCallback(({ object, layer }) => {
     if (!object || !data || !S) return null;
@@ -545,6 +594,10 @@ export default function App() {
         className: 'tip',
       };
     }
+    if (layer.id === 'colegios') {
+      const c = object;
+      return { html: `<div class="tt-tag">COLEGIO · OpenStreetMap</div><b>${c.nombre}</b><br/>${c.cerca ? `A ${fmt(c.d_calle_m)} m de ${c.calle}: su entrada y salida de alumnos frena esa calle (variable física del entorno que el modelo considera).` : `A ${fmt(c.d_calle_m)} m de la calle modelada más cercana: contexto, no afecta directamente el cruce.`}`, className: 'tip' };
+    }
     if (layer.id === 'medidas') {
       const m = object.m;
       return { html: `<div class="tt-tag sim">MEDIDA ${object.n} · ${S.etiqueta}</div><b>${m.nombre}</b><br/>${m.descripcion}${m.permisos?.length ? `<br/><span style="color:#8a97a6">Permisos: ${m.permisos.join('; ')}</span>` : ''}`, className: 'tip' };
@@ -560,14 +613,22 @@ export default function App() {
 
   if (err) return <div className="error">{err}</div>;
   const selector = index && (
-    <label className="field">Cruce
+    <label className="field">Cruces guardados
       <select value={nudoId || ''} onChange={e => setNudoId(e.target.value)}>
+        {explorar && <option value={EXPLORAR}>Otro cruce (análisis con IA)</option>}
         <optgroup label="Cruces guardados">
           {index.nudos.map(n => <option key={n.id} value={n.id} title={n.nombre}>{nombreCorto(n)}</option>)}
         </optgroup>
-        <option value={EXPLORAR}>Explorar otro cruce de Santiago</option>
       </select>
     </label>
+  );
+  // función destacada, fuera de la lista: analizar cualquier cruce de Santiago con IA
+  const botonExplorar = index && !explorar && (
+    <button className="cta-explorar" onClick={() => setNudoId(EXPLORAR)}>
+      <span className="cta-ia">IA</span>
+      <span><b>Analizar otro cruce de Santiago</b><small>Marca un cruce en el mapa: arma la red, simula hoy vs propuesta y redacta la ficha</small></span>
+      <b aria-hidden="true">→</b>
+    </button>
   );
   const explorarPanel = (
     <Explorar circulo={circulo} setRadio={r => setCirculo(x => ({ ...x, r }))} onGenerar={generar} cargando={cargando}
@@ -638,36 +699,43 @@ export default function App() {
           <div className="seg mode" role="group" aria-label="Colorear el mapa por">
             <button className={modoEf === 'gemelo' ? 'on sim' : ''} aria-pressed={modoEf === 'gemelo'} onClick={() => setModo('gemelo')} title="Velocidad simulada en cada calle"><i className="dot sim" />Simulación</button>
             {!isBase && <button className={modo === 'delta' ? 'on delta' : ''} aria-pressed={modo === 'delta'} onClick={() => setModo('delta')} title="Verde: la calle mejora con la propuesta; rojo: empeora">Comparar con hoy</button>}
-            {ev && <button className={modoEf === 'real' ? 'on real' : ''} aria-pressed={modoEf === 'real'} onClick={() => setModo('real')} title="Velocidades medidas (Mapbox), promedio de días hábiles"><i className="dot real" />Medido hoy</button>}
+            {ev && <button className={modoEf === 'real' ? 'on real' : ''} aria-pressed={modoEf === 'real'} onClick={() => setModo('real')} title="Velocidades medidas por Mapbox, promedio de días hábiles del 5 al 9 de octubre de 2026 (no son de hoy)"><i className="dot real" />Mediciones oct 2026</button>}
           </div>
           {!panelAbierto && <div className="min-resumen" onClick={() => setPanelAbierto(true)} {...teclado(() => setPanelAbierto(true))} aria-label="Abrir panel">
             <b>{S.etiqueta}</b>{!isBase && <span className={`num ${pct(k.demora_total_vehh, ka.demora_total_vehh) < 0 ? 'good' : 'bad'}`}> {fmt(pct(k.demora_total_vehh, ka.demora_total_vehh))} % demora</span>}
           </div>}
           {panelAbierto && <>
           {selector}
+          {botonExplorar}
           {explorar && explorarPanel}
           <div className="seg ventana" role="group" aria-label="Ventana simulada">
-            <button className={data.ventana !== 'dia' ? 'on' : ''} aria-pressed={data.ventana !== 'dia'} onClick={() => setVentana('am')}>Punta AM <small>06:30–09:30</small></button>
-            <button className={data.ventana === 'dia' ? 'on' : ''} aria-pressed={data.ventana === 'dia'} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
-              onClick={() => setVentana('dia')} title="Misma simulación de 00:00 a 24:00: incluye la punta de la tarde">Día completo <small>24 h</small></button>
+            <button className={data.ventana !== 'dia' ? 'on' : ''} aria-pressed={data.ventana !== 'dia'} onClick={() => setVentana('am')}>Punta mañana <small>06:30–09:30</small></button>
+            <button className={pm ? 'on' : ''} aria-pressed={pm} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
+              onClick={() => { setVentana('pm'); setTSec(t => (data.ventana === 'dia' ? (17.5 - data.hora_inicio) * 3600 : t)); }} title="Misma simulación del día completo, de 16:00 a 20:00">Punta tarde <small>16:00–20:00</small></button>
+            <button className={data.ventana === 'dia' && !pm ? 'on' : ''} aria-pressed={data.ventana === 'dia' && !pm} disabled={!index.nudos.find(n => n.id === nudoId)?.dia}
+              onClick={() => setVentana('dia')} title="Misma simulación de 00:00 a 24:00">Día completo <small>24 h</small></button>
           </div>
 
-          <Seccion titulo="Escenario" nota={`mismos autos que hoy, ${data.ventana === 'dia' ? 'día completo' : 'punta mañana'}`}>
+          <Seccion titulo="Escenario" nota={`mismos autos que hoy, ${pm ? 'punta tarde' : data.ventana === 'dia' ? 'día completo' : 'punta mañana'}`}>
           <div className="escs">
             {Object.entries(data.escenarios).map(([id, s]) => {
-              const p = id === 'actual' ? null : pct(s.kpi.demora_total_vehh, ka.demora_total_vehh);
-              const ok = s.kpi?.no_desplaza_taco;
-              const dh = s.kpi.demora_total_vehh - ka.demora_total_vehh;            // horas de espera, todos los autos
-              const dv = s.kpi.completados_punta ? (dh * 3600) / s.kpi.completados_punta : null; // segundos por viaje
-              const viable = id === 'actual' ? null : p < 0 && ok !== false;
-              const motivo = p >= 0 ? 'aumenta la demora' : 'traslada el taco a calles vecinas';
+              // en punta tarde: cifras del periodo 16–20 h del día completo
+              const per = pm ? (x => data.resumen_periodos?.find(f => f.periodo === 'punta_pm' && f.escenario === x)) : null;
+              const kx = per ? { demora_total_vehh: per(id)?.demora_total_vehh, completados_punta: per(id)?.completados } : s.kpi;
+              const kb = per ? { demora_total_vehh: per('actual')?.demora_total_vehh } : ka;
+              const p = id === 'actual' ? null : pct(kx.demora_total_vehh, kb.demora_total_vehh);
+              const ok = per ? per(id)?.no_traslada : s.kpi?.no_desplaza_taco;
+              const dh = kx.demora_total_vehh - kb.demora_total_vehh;            // horas de espera, todos los autos
+              const dv = kx.completados_punta ? (dh * 3600) / kx.completados_punta : null; // segundos por viaje
+              const viable = id === 'actual' ? null : p < -0.5 && ok !== false;
+              const motivo = ok === false ? 'traslada el taco a calles vecinas' : p > 0.5 ? 'aumenta la demora' : 'no cambia la demora en este horario';
               return (
                 <button key={id} className={`esc ${id === esc ? 'on' : ''} ${viable === false ? 'noviable' : ''}`} aria-pressed={id === esc} onClick={() => setEsc(id)}>
                   <span className="esc-name">{s.etiqueta}</span>
                   <span className="esc-meta">
                     {id === 'actual' ? <span className="chip">hoy, sin cambios</span> : <>
                       <span className={`num ${p < 0 ? 'good' : 'bad'}`}>{p > 0 ? '+' : ''}{fmt(p)} % demora</span>
-                      <span className="esc-t">{dh > 0 ? '+' : '−'}{fmt(Math.abs(dh))} h de espera{dv != null ? ` · ${dv > 0 ? '+' : '−'}${fmt(Math.abs(dv), 1)} s por viaje` : ''}</span>
+                      <span className="esc-t">{dh > 0 ? '+' : dh < 0 ? '−' : '±'}{fmt(Math.abs(dh))} h de espera{dv != null ? ` · ${dv > 0 ? '+' : '−'}${fmt(Math.abs(dv), 1)} s por viaje` : ''}</span>
                     </>}
                   </span>
                   {viable != null && <span className={`viab ${viable ? 'ok' : 'bad'}`}>{viable ? 'Viable: baja la demora sin trasladar el taco' : `No viable: ${motivo}`}</span>}
@@ -681,7 +749,7 @@ export default function App() {
             <div className="prop-head">{isBase ? 'Situación actual' : 'Qué cambia en este escenario'}</div>
             {isBase ? <div className="prop-msg">Sin medidas: así opera hoy el nudo con la demanda de {data.ventana === 'dia' ? 'un día hábil completo' : 'punta AM'}. Es la base contra la que se compara cada propuesta.</div> : (
               <ol className="prop-list">
-                {(S.medidas_geo || []).map((m, i) => (
+                {medidas.map((m, i) => (
                   <li key={m.id} onClick={() => focusMedida(m)} {...teclado(() => focusMedida(m))} title={m.descripcion}>
                     <span className="pin">{i + 1}</span>
                     <span><b>{m.nombre}</b><small>{m.descripcion}</small></span>
@@ -741,7 +809,7 @@ export default function App() {
           />
           </Seccion>
 
-          {calib && (<Seccion titulo="Simulación vs medido hoy" nota={`a las ${clock(data.hora_inicio, tSec / 60)}`} abierta={false}>
+          {calib && (<Seccion titulo="Simulación vs mediciones" nota={`a las ${clock(data.hora_inicio, tSec / 60)}`} abierta={false}>
             <div className="calib-head"><ModeBadge tipo="sim" small /> escenario actual <span className="vs">vs</span> <ModeBadge tipo="real" small /> promedio lun–vie</div>
             <table className="calib">
               <thead><tr><th>Tramo</th><th>Simulado</th><th>Medido</th><th>Dif.</th></tr></thead>
@@ -782,10 +850,9 @@ export default function App() {
           </button>
           <div className="clock-big">{clock(data.hora_inicio, tSec / 60)}</div>
           <div className="tl">
-            <input type="range" min={0} max={data.t_min[data.t_min.length - 1] * 60} step={1} value={tSec} onChange={e => setTSec(+e.target.value)} aria-label="Hora" />
-            <div className="tl-ticks">{Array.from({ length: Math.floor(data.t_min[data.t_min.length - 1] / (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)) + 1 }, (_, i) => i * (data.t_min[data.t_min.length - 1] > 300 ? 180 : 60)).map(m => <span key={m} style={{ left: `${(m / data.t_min[data.t_min.length - 1]) * 100}%` }}>{clock(data.hora_inicio, m)}</span>)}
-              {data.fin_punta_min && data.fin_punta_min < data.t_min[data.t_min.length - 1] && <span className="tl-vaciado" aria-hidden="true" style={{ left: `${(data.fin_punta_min / data.t_min[data.t_min.length - 1]) * 100}%`, right: 0 }} title="Después del cierre de la punta: los autos que quedan terminan de salir" ><em>vaciado</em></span>}
-              {fr && <span className="tl-micro" style={{ left: `${(fr[0] / 60 / data.t_min[data.t_min.length - 1]) * 100}%`, width: `${((fr[1] - fr[0]) / 60 / data.t_min[data.t_min.length - 1]) * 100}%` }} title="Vista detallada" />}
+            <input type="range" min={rango[0]} max={rango[1]} step={1} value={Math.min(rango[1], Math.max(rango[0], tSec))} onChange={e => setTSec(+e.target.value)} aria-label="Hora" />
+            <div className="tl-ticks">{(() => { const paso = (rango[1] - rango[0]) / 60 > 300 ? 180 : 60; const out = []; for (let m = Math.ceil(rango[0] / 60 / paso) * paso; m <= rango[1] / 60; m += paso) out.push(m); return out; })().map(m => <span key={m} style={{ left: `${rel(m * 60)}%` }}>{clock(data.hora_inicio, m)}</span>)}
+              {!pm && data.fin_punta_min && data.fin_punta_min < data.t_min[data.t_min.length - 1] && <span className="tl-vaciado" aria-hidden="true" style={{ left: `${rel(data.fin_punta_min * 60)}%`, right: 0 }} title="Después del cierre de la punta: los autos que quedan terminan de salir" ><em>vaciado</em></span>}
             </div>
           </div>
           <div className="live">
@@ -815,8 +882,8 @@ export default function App() {
             {!isBase && <span><i className="pinl">1</i>Medida de la propuesta</span>}
             <span><i className="tras" />Traslada taco</span>
             {fcd && <span><i className="mic" />Vista detallada (auto por auto)</span>}
-            {autos.length > 0 && <span><i style={{ background: 'rgb(150,230,180)' }} />Auto ≥30 km/h</span>}
-            {autos.length > 0 && <span><i style={{ background: rgb([235, 72, 72]) }} />Auto detenido</span>}
+            {autos.length > 0 && <span><i className="auto-lg" />Autos: mismo color que la calle (según su velocidad)</span>}
+            {colegios?.some(c => c.cerca) && <span title="Colegios reales (OpenStreetMap). Los grandes están a menos de 200 m de una calle modelada."><i className="cole" />Colegio junto a la calle</span>}
           </div>
           <div className="lg-note">{cam.z < 14.75 ? 'Acerca el mapa para ver los autos' : microOn ? 'Dentro del círculo, cada auto simulado uno a uno; fuera, autos según la densidad de cada calle' : 'Autos según la densidad y velocidad simuladas de cada calle'}
           </div>
