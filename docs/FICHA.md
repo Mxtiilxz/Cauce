@@ -18,7 +18,7 @@ Av. Presidente Kennedy × Av. Manquehue Norte (Las Condes), día hábil. Velocid
 2. **Bahía de detención escolar en Manquehue sur** (07:15–08:15): la bajada de alumnos deja de ocupar una pista.
 3. Complemento sin obra: **entrada escolar escalonada**, con el 30 % de la punta escolar 30 min antes o después.
 
-Para la punta PM quedan el ensanche de la salida y el semáforo de acceso a Kennedy: el giro Kennedy→Manquehue sur llega a 2,0 veces el tiempo normal a las 18:00. Están descartados para la AM porque ahí no ayudan o empeoran.
+Punta PM: se probó la propuesta con semáforo de acceso a Kennedy y con la salida a 2 pistas (misma demanda, 16–20 h). **No viable con la demanda actual:** la 2ª pista no cambia la demora (379 veh-h; la salida no se satura) y el semáforo de acceso la sube 3,8 % (+14 veh-h, +2 s por auto) y traslada fila a Manquehue sur (`resultados/kennedy_manquehue/punta_pm/resumen.md`). Límite: el giro Kennedy→Manquehue sur medido llega a 2,0 veces su tiempo normal a las 18:00 y el modelo no lo reproduce (demanda PM `[SUPUESTO]`); con conteos PM se vuelve a probar.
 
 ## Cómo se probó: el gemelo digital
 - **Macro:** modelo de transmisión de celdas (CTM) propio del nudo y de sus calles vecinas.
@@ -55,16 +55,17 @@ Para la punta PM quedan el ensanche de la salida y el semáforo de acceso a Kenn
 | Max-pressure en 2 cruces | 20–80 UF (10–40 UF por controlador reprogramado; La Tercera) | UOCT / SEREMITT RM, Dirección de Tránsito de Las Condes |
 | Bahía escolar 60 × 2,5 m | 562 UF (precios SERVIU 2025, M6) | Dirección de Tránsito y DOM de Las Condes, convenio con los colegios |
 | Entrada escalonada | 0 | Colegios, SEREMI de Educación |
-| *(PM)* Salida a 2 pistas | 1.173 UF (rango 47–1.484, M6) | Costanera Norte / MOP-DGC si está en la faja concesionada; si no, SERVIU / DOM |
+| *(PM, no viable hoy)* Salida a 2 pistas | 1.173 UF (rango 47–1.484, M6) | Costanera Norte / MOP-DGC si está en la faja concesionada; si no, SERVIU / DOM |
 
 **Beneficio social:**
 - Supuestos del cálculo:
   - Valor social del tiempo de viaje urbano: 3.126 CLP/h por pasajero (MDSF, Precios Sociales 2025).
   - 1,4 personas por auto `[SUPUESTO]` (rango 1,2–1,6).
   - 245 días hábiles al año `[SUPUESTO]`.
-- Resultado para la propuesta AM:
-  - Macro: ≈ 555 UF/año (21 MM CLP). Recupera la inversión (≈ 600 UF) en unos 13 meses.
-  - Con entrada escalonada: ≈ 1.220 UF/año, unos 6 meses.
+- Resultado para la propuesta AM (`resultados/kennedy_manquehue/ahorro.md`, `python -m gemelo.ahorro`):
+  - Macro: **20 veh-h/día** ahorradas (41 con la mediana Monte Carlo), 4.900 veh-h/año, **21,5 MM CLP/año** (18,5–24,6 según ocupación). Recupera la inversión (582–642 UF) en 13–14 meses.
+  - Con entrada escalonada: 44 veh-h/día, 47,6 MM CLP/año, unos 6 meses.
+  - CO2 `[SUPUESTO]` (demora = ralentí, 0,6–1,8 L/h, Argonne; 2,35 kg CO2/L, EPA): ≈ 14 t/año (7–21); 31 t/año con escalonamiento.
   - Micro: ≈ 35.000 UF/año, en semanas.
 - Contra UF 10 millones de una obra de nudo como los túneles Lo Ruiz, **el gemelo prueba antes de construir.**
 

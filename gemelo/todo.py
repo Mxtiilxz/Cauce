@@ -28,6 +28,11 @@ def main():
         print(f"Reporte: {out}/reporte.html")
     sys.argv = ["export_web", *CONFIGS, "--out", a.web]
     export_web.main()
+    # Kennedy: punta PM con metering y ensanche, y ahorro absoluto (lee comparacion.csv y dia/periodos.csv)
+    from . import punta_pm, ahorro
+    punta_pm.correr(CONFIGS[0], verbose=False)
+    sys.argv = ["ahorro", CONFIGS[0]]
+    ahorro.main()
     # copia a dist/ si el visor ya esta construido
     dist = os.path.join("visor", "dist", "data")
     if os.path.isdir(dist):
