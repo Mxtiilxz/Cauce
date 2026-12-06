@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-06T01:44:59.987264+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-05T23:42:50.849246-04:00 by Eclipse SUMO netconvert 1.29.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/esq.nod.xml"/>
-        <edge-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/esq.edg.xml"/>
-        <connection-files value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/esq.con.xml"/>
+        <node-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\esq.nod.xml"/>
+        <edge-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\esq.edg.xml"/>
+        <connection-files value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\esq.con.xml"/>
     </input>
 
     <output>
-        <output-file value="/home/user/cerotaco/sumo/salidas/kennedy_manquehue/red.net.xml"/>
+        <output-file value="C:\Users\benja\Escritorio\materia de clase taller de programacion\repositorios\CeroTaco\sumo\salidas\kennedy_manquehue\red.net.xml"/>
         <output.street-names value="true"/>
     </output>
 

@@ -52,6 +52,11 @@ def main():
     ap.add_argument("--escenario", default="actual")
     ap.add_argument("--escala", type=float, default=1.0, help="multiplicador global de demanda")
     ap.add_argument("--semilla", type=int, default=1)
+    # Comportamiento de conductores (Krauss). SUPUESTOS por defecto; barrer para sensibilidad.
+    ap.add_argument("--sigma", type=float, default=0.5, help="imperfeccion del conductor (0-1)")
+    ap.add_argument("--tau", type=float, default=1.0, help="tiempo de reaccion / brecha deseada (s)")
+    ap.add_argument("--detencion-escolar", type=float, default=None,
+                    help="segundos de detencion en accesos de colegio (por defecto, los de sumo_area.yaml)")
     a = ap.parse_args()
     cfg = cargar_config(a.config)
     area = yaml.safe_load(open(AQUI / "sumo_area.yaml", encoding="utf-8"))[nombre_caso(a.config)]
@@ -65,14 +70,17 @@ def main():
     dem = cfg["demanda"]
     paso = dem["intervalo_min"] * 60
     forma = dem["forma"]
-    if a.escenario != "actual":
-        print("AVISO: solo se implemento el escenario actual; medidas se agregan con TraCI en el acople.")
+    # Mismas rutas en todos los escenarios: la demanda (flujos, semilla) no depende del escenario.
+    # Lo unico que cambia es la bahia escolar: con la medida bahia_escolar la detencion en
+    # accesos de colegio se hace fuera de la pista (parking=true) en vez de bloquear la derecha.
+    medidas = cfg["escenarios"].get(a.escenario, {}).get("medidas", [])
+    bahia = "bahia_escolar" in medidas
     od = reparto_od(cfg)
     rnd = random.Random(a.semilla)
     root = ET.Element("routes")
     # SUPUESTO: 100% autos; Krauss con imperfeccion 0.5, reaccion 1 s, cooperacion de cambio de pista por defecto
     ET.SubElement(root, "vType", id="auto", vClass="passenger", length="4.5", minGap="2.5",
-                  accel="2.6", decel="4.5", sigma="0.5", tau="1.0", speedDev="0.1",
+                  accel="2.6", decel="4.5", sigma=str(a.sigma), tau=str(a.tau), speedDev="0.1",
                   lcCooperative="1.0", lcSpeedGain="1.0", lcAssertive="1.0")
     total = 0
     filas = []
@@ -102,10 +110,14 @@ def main():
         fl = ET.SubElement(root, "flow", id=f"AC_{k}", type="auto", begin=str(t0), end=str(t1), number=str(n),
                            **{"from": m(ac["desde"]), "to": m(ac["hacia"])}, departLane="best",
                            departSpeed="max", departPos="base")
+        det = ac["detencion_s"]
+        if a.detencion_escolar is not None and k.startswith("colegio"):
+            det = a.detencion_escolar
+        en_bahia = bahia and k.startswith("colegio")
         ET.SubElement(fl, "stop", lane=pista_derecha_auto(out / "red.net.xml", m(ac["enlace"])), startPos=str(ac["pos_m"] - 15),
-                      endPos=str(ac["pos_m"]), duration=str(ac["detencion_s"]), parking="false")
+                      endPos=str(ac["pos_m"]), duration=str(det), parking="true" if en_bahia else "false")
         total += n
-        print(f"  acceso {k}: {n} veh con detencion {ac['detencion_s']} s en {ac['enlace']}")
+        print(f"  acceso {k}: {n} veh con detencion {det} s en {ac['enlace']}" + (" (bahia, fuera de la pista)" if en_bahia else ""))
     # Peatones (cruces en semaforos): personFlow entre veredas. Definidos en sumo_area.yaml.
     for k, pe in (area.get("peatones") or {}).items():
         t0 = round((pe.get("desde_h", h0) - h0) * 3600)

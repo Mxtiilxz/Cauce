@@ -10,7 +10,8 @@ pip install eclipse-sumo pyyaml
 ./correr_todo.sh kennedy_manquehue            # red esquemática desde el YAML
 ./correr_todo.sh kennedy_manquehue osm/kennedy_manquehue.osm   # red real OSM
 
-Pasos sueltos: `descargar_osm.py` -> `construir_red.py` -> `demanda.py` -> `correr.py`.
+Pasos sueltos: `descargar_osm.py` -> `construir_red.py [--escenario propuesta]` -> `demanda.py --escenario <esc>` -> `correr.py --escenario <esc>` -> `comparar.py`.
+`correr_todo.sh` corre actual y propuesta y escribe `salidas/<caso>/comparacion_sumo.md` (KPIs, demora y fila por enlace y prueba de no traslado).
 
 ## Red real desde OSM (pendiente)
 El entorno de Claude no tiene acceso a openstreetmap.org/overpass. En un PC con internet:
@@ -32,7 +33,14 @@ El entorno de Claude no tiene acceso a openstreetmap.org/overpass. En un PC con 
 - Red esquemática: topología, largos, pistas y velocidades del YAML. Si existe `../configs/trazados/<caso>.json` (OSM real, `python -m gemelo.trazados_osm`), cada edge sigue esa polilínea y los nodos quedan en el promedio de los extremos de sus enlaces; si no, georreferencia a mano de `geo_nudos.yaml`. Largo de cada edge = `largo_m` del YAML.
 - 100% autos, Krauss sigma 0.5, tau 1 s. Teleporte tras 300 s bloqueado.
 - Pista de aceleración de 250 m en entradas de ramal (red esquemática).
-- Semáforos: ciclo del YAML, reparto por defecto de SUMO (no los splits del YAML).
+- Semáforos (`semaforos.py`): fases, ciclo y splits del YAML (amarillo 3 s + todo rojo = `perdido_s`). Un cruce peatonal tiene verde en las fases donde ninguna de sus calles es entrada; los giros hacia ese cruce ceden el paso.
 - Kennedy: colegios (250 y 200 veh/h, 07:30-08:15, detención 40 s en pista derecha), edificios (300 veh/h, 8 s) y peatones (400 pers/h por cruce, 07:15-08:30): todo SUPUESTO en `sumo_area.yaml`, reemplazar con catastro y conteos.
 - Restricción aguas abajo de Kennedy (`D_K cap_vehh`) no aplicada en SUMO; vendrá del CTM vía TraCI.
-- Solo escenario actual. Medidas (metering, max-pressure, incentivo) se aplican en el acople TraCI.
+- Propuesta (B3): misma demanda, rutas y semilla que el actual (`demanda.py` no depende del escenario). Medidas en SUMO:
+  - max-pressure en T1/T2 por TraCI cada ciclo, con la misma regla y `peso_aledana` del CTM (`semaforos.MaxPressure`);
+  - ensanche de la salida a 2 pistas en los últimos 100 m (`red_propuesta.net.xml`, SUPUESTO de largo);
+  - bahía escolar: la detención de 40 s en accesos de colegio se hace fuera de la pista (`parking=true`).
+  - El ramp metering no se implementa en SUMO porque en el CTM no restringe (`resultados/robustez.md`).
+- Conductores configurables en `demanda.py`: `--sigma`, `--tau`, `--detencion-escolar`.
+- Variantes de control sin editar el YAML: `correr.py --variante <nombre> --peso-aledana X --peso-mqn Y --verde-min Z --red red.net.xml`.
+- Una sola semilla (42): las diferencias de pocos puntos entre variantes pueden ser ruido.

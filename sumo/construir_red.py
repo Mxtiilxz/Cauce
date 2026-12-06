@@ -13,6 +13,7 @@ import yaml
 
 LARGO_ACEL = 250.0  # m, SUPUESTO largo pista de aceleracion
 ESCALA_M = 500.0  # metros por unidad de las coordenadas esquematicas del YAML (SUPUESTO visual)
+ENSANCHE_M = 100.0  # m, SUPUESTO largo del ensanche (medida ensanche_salida: "ultimos ~100 m")
 PRIORIDAD = {"autopista": 13, "ruta5": 12, "ramal": 9, "local": 7}
 
 
@@ -42,7 +43,7 @@ def topologia(cfg):
     return {e: (desde[e], hasta[e]) for e in cfg["enlaces"]}, xy
 
 
-def red_esquematica(cfg, area, out):
+def red_esquematica(cfg, area, out, escenario="actual", nombre_red="red.net.xml"):
     peat = ["--sidewalks.guess", "--sidewalks.guess.max-speed", "13.9", "--crossings.guess",
             "--walkingareas"] if area.get("peatones") else []
     # Georreferencia compartida con el visor (configs/geo_nudos.yaml) para que SUMO y CTM calcen
@@ -85,6 +86,8 @@ def red_esquematica(cfg, area, out):
             s = d["sale"][0]
             if cfg["enlaces"][s].get("grupo") != "ramal":
                 acel.add(s)
+    sc = cfg["escenarios"].get(escenario, {})
+    ensanche = {e: m for e, m in (sc.get("cap_mult") or {}).items() if m > 1}
     edg = ET.Element("edges")
     for e, d in cfg["enlaces"].items():
         a, b = ends[e]
@@ -99,6 +102,12 @@ def red_esquematica(cfg, area, out):
             lejos = lambda p, q: math.hypot((p[0] - q[0]) * 93_000, (p[1] - q[1]) * 111_320) > 25
             forma = [pa] + [tuple(p) for p in trazados[e][1:-1] if lejos(p, pa) and lejos(p, pb)] + [pb]
             el.set("shape", " ".join(f"{x:.7f},{y:.7f}" for x, y in forma))
+        # Ensanche (propuesta): cap_mult > 1 en un enlace se modela como pistas extra en sus
+        # ultimos ENSANCHE_M metros (bolsillo de acumulacion antes del semaforo).
+        extra = int(round(ensanche.get(e, 1.0) * d["pistas"])) - d["pistas"]
+        if extra > 0 and e not in acel:
+            pos = max(1, int(d["largo_m"] - min(ENSANCHE_M, 0.8 * d["largo_m"])))
+            ET.SubElement(el, "split", pos=str(pos), lanes=" ".join(str(i) for i in range(d["pistas"] + extra)))
         if e in acel:
             pos = int(min(LARGO_ACEL, 0.6 * d["largo_m"]))
             ET.SubElement(el, "split", pos=str(pos), lanes=" ".join(str(i) for i in range(1, n)))
@@ -115,9 +124,10 @@ def red_esquematica(cfg, area, out):
                 else:
                     for i in range(cfg["enlaces"][x]["pistas"]):
                         ET.SubElement(con, "connection", **{"from": tramo_final.get(x, x), "to": s, "fromLane": str(i), "toLane": str(i + 1)})
-    fc = out / "esq.con.xml"
+    pre = "esq" if escenario == "actual" else f"esq_{escenario}"
+    fc = out / f"{pre}.con.xml"
     ET.ElementTree(con).write(fc, encoding="utf-8", xml_declaration=True)
-    fn, fe = out / "esq.nod.xml", out / "esq.edg.xml"
+    fn, fe = out / f"{pre}.nod.xml", out / f"{pre}.edg.xml"
     ET.ElementTree(nod).write(fn, encoding="utf-8", xml_declaration=True)
     ET.ElementTree(edg).write(fe, encoding="utf-8", xml_declaration=True)
     # ciclo del semaforo desde el YAML (primer nodo semaforizado)
@@ -125,7 +135,7 @@ def red_esquematica(cfg, area, out):
     cmd = ["netconvert", "-n", str(fn), "-e", str(fe), "-x", str(fc), "--proj.utm", "--no-turnarounds",
            "--tls.cycle.time", str(ciclo), "--tls.default-type", "static",
            "--junctions.corner-detail", "5",
-           *peat, "-o", str(out / "red.net.xml")]
+           *peat, "-o", str(out / nombre_red)]
     return cmd
 
 
@@ -168,18 +178,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--osm")
+    ap.add_argument("--escenario", default="actual",
+                    help="escenario del YAML; si cambia la geometria (cap_mult) escribe red_<esc>.net.xml")
     a = ap.parse_args()
     cfg = cargar_config(a.config)
     area = yaml.safe_load(open(AQUI / "sumo_area.yaml", encoding="utf-8"))[nombre_caso(a.config)]
     out = dir_salida(a.config)
     global nombre_caso_actual
     nombre_caso_actual = nombre_caso(a.config)
-    cmd = red_osm(a.osm, out) if a.osm else red_esquematica(cfg, area, out)
+    nombre = "red.net.xml" if a.escenario == "actual" else f"red_{a.escenario}.net.xml"
+    if a.osm:
+        cmd = red_osm(a.osm, out)
+    else:
+        cmd = red_esquematica(cfg, area, out, a.escenario, nombre)
     print(" ".join(cmd))
     subprocess.run(cmd, check=True)
-    (out / "modo_red.txt").write_text("osm" if a.osm else "esquematica")
-    exportar_edges(out / "red.net.xml", out / "edges_red.csv")
-    print("Red:", out / "red.net.xml")
+    if a.escenario == "actual":
+        (out / "modo_red.txt").write_text("osm" if a.osm else "esquematica")
+        exportar_edges(out / nombre, out / "edges_red.csv")
+    print("Red:", out / nombre)
 
 
 if __name__ == "__main__":
