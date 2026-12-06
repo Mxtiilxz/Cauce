@@ -7,5 +7,41 @@
   "radio_m": 300,
   "archivo": "22b1f4bd2c.json",
   "estado": "ok"
+ },
+ {
+  "id": "704ff2c42a",
+  "nombre": "Providencia x Pedro de Valdivia",
+  "lon": -70.6116,
+  "lat": -33.4253,
+  "radio_m": 300,
+  "archivo": "704ff2c42a.json",
+  "estado": "ok"
+ },
+ {
+  "id": "c7782c2b0d",
+  "nombre": "Irarrázaval x Pedro de Valdivia",
+  "lon": -70.6058,
+  "lat": -33.4545,
+  "radio_m": 300,
+  "archivo": "c7782c2b0d.json",
+  "estado": "ok"
+ },
+ {
+  "id": "bdfccbe39d",
+  "nombre": "Grecia x José Pedro Alessandri",
+  "lon": -70.599,
+  "lat": -33.465,
+  "radio_m": 300,
+  "archivo": "bdfccbe39d.json",
+  "estado": "ok"
+ },
+ {
+  "id": "bf1eac2de1",
+  "nombre": "Av. Matta x Santa Rosa",
+  "lon": -70.643,
+  "lat": -33.458,
+  "radio_m": 300,
+  "archivo": "bf1eac2de1.json",
+  "estado": "ok"
  }
 ]

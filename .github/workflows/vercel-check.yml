@@ -1,0 +1,16 @@
+name: Chequeo Vercel (visor y API)
+on:
+  pull_request:
+    paths: ["servidor/**", "visor/**", "vercel.json", "pyproject.toml", "requirements.txt", "gemelo/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install -r requirements.txt httpx
+      - run: cd visor && npm ci --no-audit --no-fund && npm run build && rm -rf ../public && cp -r dist ../public
+      - run: VERCEL=1 python scripts/check_vercel.py

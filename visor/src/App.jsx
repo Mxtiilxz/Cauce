@@ -4,6 +4,7 @@ import { MapboxOverlay } from '@deck.gl/mapbox';
 import { PathLayer, ColumnLayer, TextLayer, SolidPolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
 import { ratio, ratioColor, deltaColor, clase, CLASES, DELTA, SIN_DATO, rgb } from './colors.js';
 import { loadFcd, TRIP_COLOR, fcdRange } from './fcd.js';
+import { prepararCeldas, recorridos, autosCtm, colorVel } from './autosCtm.js';
 import Sparkline from './Sparkline.jsx';
 import NoTraslado from './NoTraslado.jsx';
 import { Logo, ModeBadge } from './Marca.jsx';
@@ -228,7 +229,13 @@ export default function App() {
     return i < 0 ? data.t_min.length - 1 : i;
   }, [data, tSec]);
   const setTi = useCallback(i => data && setTSec(data.t_min[i] * 60), [data]);
-  const fr = useMemo(() => (teselas && data ? [0, data.t_min[data.t_min.length - 1] * 60] : fcdRange(fcd)), [fcd, teselas, data]);
+  // SUMO corre en la ventana AM: en el día completo sus tiempos se desplazan (fcd_desfase_s = 06:30 en s).
+  // Las teselas horarias de 24 h ya vienen al reloj de la ventana (loadFcd con off), sin desfase.
+  const fcdOff = teselas ? 0 : data?.fcd_desfase_s || 0;
+  const fr = useMemo(() => {
+    if (teselas && data) return [0, data.t_min[data.t_min.length - 1] * 60];
+    const r = fcdRange(fcd); return r && [r[0] + fcdOff, r[1] + fcdOff];
+  }, [fcd, fcdOff, teselas, data]);
   const slot = data ? Math.min(95, Math.floor((data.hora_inicio * 60 + tSec / 60) / 15)) : 0;
 
   const onMove = useCallback(e => {
@@ -247,19 +254,24 @@ export default function App() {
     if (r?.visor) {
       const d = r.visor;
       setData(d);
-      setEsc(Object.keys(d.escenarios).find(k => k !== 'actual') || 'actual');
+      setEsc(d.escenarios[r.resumen?.recomendacion] ? r.resumen.recomendacion : Object.keys(d.escenarios).find(k => k !== 'actual') || 'actual');
       setTSec(d.ventana === 'dia' ? (8 - d.hora_inicio) * 3600 : 60 * 60);
     } else setData(null);
     const c = r?.visor ? vista(r.visor) : r?.red?.centro || circulo.c;
     if (c) mapRef.current?.flyTo({ center: c, zoom: 15.2, pitch: 0, duration: 1200, offset: [200, 0] });
   }, [circulo.c]);
+  const [profundo, setProfundo] = useState(false);
   const generar = useCallback(() => {
     setCargando(true); setErrExp(null);
-    pedirAnalisis(circulo.c, circulo.r)
-      .then(r => { if (r.estado === 'error') throw new Error(r.detalle); cargarResultado(r); })
+    pedirAnalisis(circulo.c, circulo.r, profundo)
+      .then(r => {
+        if (r.estado === 'error') throw new Error(r.detalle);
+        if (r.estado === 'calibrado' && r.nudo) { setResExp(null); setNudoId(r.nudo); return; }   // nudo propio calibrado
+        cargarResultado(r);
+      })
       .catch(e => setErrExp(e.name === 'AbortError' ? 'tiempo de espera agotado' : String(e.message || e)))
       .finally(() => setCargando(false));
-  }, [circulo, cargarResultado]);
+  }, [circulo, cargarResultado, profundo]);
   const elegirPreset = useCallback(p => {
     setCirculo({ c: [p.lon, p.lat], r: p.radio_m });
     fetch(`${BASE}explorar/${p.archivo}`).then(r => r.json()).then(cargarResultado).catch(e => setErrExp(String(e)));
@@ -299,7 +311,7 @@ export default function App() {
     const p = e ? e.path[Math.floor(e.path.length / 2)] : data?.origenes.find(o => o.id === id)?.pos;
     if (p) mapRef.current?.flyTo({ center: p, zoom: 16, duration: 900, offset: [200, 0] });
   }, [data]);
-  const microOn = !!(microVis && fcd && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
+  const microOn = !!(microVis && fcd?.length && fr && tSec >= fr[0] && tSec <= fr[1] + 30);
   const zonaRef = useRef(null);
   const microZona = useMemo(() => {
     if (!fcd?.length || !data) return null;
@@ -319,28 +331,37 @@ export default function App() {
     return ratioColor(ratio(k, d.e.kc, d.e.kj));
   }, [S, A, ti, modoEf]);
 
+  // autos del gemelo (CTM) en toda la ventana; geometría por red y recorrido acumulado por escenario
+  const celdasCtm = useMemo(() => (data ? prepararCeldas(data) : []), [data]);
+  const recCtm = useMemo(() => (data && S ? recorridos(data, S, celdasCtm) : []), [data, S, celdasCtm]);
+
   const autos = useMemo(() => {
-    if (!fcd || !data || !microOn || cam.z < 14.75) return [];
+    if (!data || !S || cam.z < 14.75) return [];
     const cajas = cam.p && cam.z >= 16;
     const out = [], lat0 = vista(data)[1], mo = 111320 * Math.cos((lat0 * Math.PI) / 180);
+    // en la ventana y zona micro mandan los autos SUMO; fuera de ellas, los del CTM
+    const excluir = microOn && microZona ? cel => Math.hypot((cel.mid[0] - microZona.c[0]) * mo, (cel.mid[1] - microZona.c[1]) * 111320) < microZona.r : null;
+    out.push(...autosCtm(data, S, celdasCtm, recCtm, tSec, ti, { cajas, excluir }));
+    if (!microOn) return out;
+    const tF = tSec - fcdOff;
     for (const v of fcd) {
       const ts = v.timestamps;
-      if (tSec < ts[0] || tSec > ts[ts.length - 1]) continue;
+      if (tF < ts[0] || tF > ts[ts.length - 1]) continue;
       let lo = 0, hi = ts.length - 1;
-      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= tSec) lo = m; else hi = m; }
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= tF) lo = m; else hi = m; }
       const a = v.path[lo], b = v.path[Math.min(hi, v.path.length - 1)], dt = ts[hi] - ts[lo] || 1;
-      const f = Math.min(1, Math.max(0, (tSec - ts[lo]) / dt));
+      const f = Math.min(1, Math.max(0, (tF - ts[lo]) / dt));
       const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
       const dx = (b[0] - a[0]) * mo, dy = (b[1] - a[1]) * 111320, dist = Math.hypot(dx, dy);
       const kmh = (dist / dt) * 3.6;
-      const color = v.tipo === 'peaton' ? [255, 255, 255, 230] : kmh >= 30 ? [150, 230, 180, 255] : kmh >= 15 ? [242, 201, 76, 255] : kmh >= 5 ? [242, 140, 64, 255] : [235, 72, 72, 255];
+      const color = v.tipo === 'peaton' ? [255, 255, 255, 230] : colorVel(kmh);
       const ux = dist > 0.1 ? dx / dist : 1, uy = dist > 0.1 ? dy / dist : 0;
       const L2 = v.tipo === 'bus' ? 6 : 2.3, W2 = v.tipo === 'bus' ? 1.3 : 0.95;
       const c = (sl, sw) => [p[0] + (ux * sl - uy * sw) / mo, p[1] + (uy * sl + ux * sw) / 111320];
       out.push({ p, tipo: v.tipo, kmh, color, poly: cajas && v.tipo !== 'peaton' ? [c(L2, W2), c(L2, -W2), c(-L2, -W2), c(-L2, W2)] : null });
     }
     return out;
-  }, [fcd, microOn, tSec, data, cam]);
+  }, [fcd, fcdOff, microOn, microZona, tSec, ti, data, S, celdasCtm, recCtm, cam]);
 
   const muroH = useCallback(d => {
     const k = S.dens[d.e.id][ti][d.c];
@@ -451,8 +472,10 @@ export default function App() {
           outlineWidth: 3, outlineColor: [11, 15, 20], fontSettings: { sdf: true }, parameters: FLAT,
         }));
       }
-      if (microOn && autos.length) {
-        // autos SUMO como objetos: caja extruida orientada según su rumbo, color = velocidad
+    }
+    if (autos.length) {
+      {
+        // autos (SUMO en la zona y ventana micro, CTM en el resto) como objetos: caja orientada según su rumbo, color = velocidad
         if (cam.p && cam.z >= 16) L.push(new SolidPolygonLayer({
           id: 'autos', data: autos.filter(v => v.poly), getPolygon: v => v.poly, extruded: true,
           getElevation: v => (v.tipo === 'bus' ? 3.2 : 1.6), getFillColor: v => v.color, pickable: true,
@@ -531,7 +554,7 @@ export default function App() {
   );
   const explorarPanel = (
     <Explorar circulo={circulo} setRadio={r => setCirculo(x => ({ ...x, r }))} onGenerar={generar} cargando={cargando}
-      error={errExp} res={resExp} presets={presets} onPreset={elegirPreset} />
+      profundo={profundo} setProfundo={setProfundo} error={errExp} res={resExp} presets={presets} onPreset={elegirPreset} />
   );
   if (!mapStyle) return <div className="loading"><Logo size={40} /><span>Cargando gemelo…</span></div>;
 
@@ -769,8 +792,10 @@ export default function App() {
             {!isBase && <span><i className="pinl">1</i>Medida de la propuesta</span>}
             <span><i className="tras" />Traslada taco</span>
             {fcd && <span><i className="mic" />Zona micro SUMO</span>}
-            {microOn && <span><i style={{ background: 'rgb(150,230,180)' }} />Auto ≥30 km/h</span>}
-            {microOn && <span><i style={{ background: rgb([235, 72, 72]) }} />Auto detenido</span>}
+            {autos.length > 0 && <span><i style={{ background: 'rgb(150,230,180)' }} />Auto ≥30 km/h</span>}
+            {autos.length > 0 && <span><i style={{ background: rgb([235, 72, 72]) }} />Auto detenido</span>}
+          </div>
+          <div className="lg-note">{cam.z < 14.75 ? 'Acerca el mapa para ver los autos' : microOn ? 'Autos: SUMO dentro de la zona micro, gemelo (densidad CTM) fuera' : 'Autos: densidad y velocidad del gemelo (CTM); en la franja morada, micro SUMO'}
           </div>
         </details>
       </>)}

@@ -29,6 +29,20 @@ medidas:
     incentivos: []
     riesgos: ["Con verde mínimo bajo (15 s) la fila se traslada a la calle vecina (hallazgo R1, resuelto con 35 s)"]
 
+  reprogramacion_semaforica:
+    nombre: "Reprogramación semafórica (ciclo y repartos)"
+    descripcion: "Nuevo plan de tiempos del semáforo existente: ciclo más corto y repartos según flujo/saturación, cargado por la UOCT. Sin obra."
+    condicion: {tipo_nudo: [cruce_semaforizado]}
+    escenario: {}
+    capex_uf: null                                         # sin costo publicado (n/d)
+    opex_uf_anual: null
+    plazo_meses: null
+    permisos:
+      - {entidad: "UOCT / SEREMITT RM", tramite: "Aprobación técnica y carga del nuevo plan en la red centralizada", fuente: guia_mtt}
+      - {entidad: "Dirección de Tránsito de {comuna}", tramite: "Solicitud y estudio de justificación del cambio de programación", fuente: guia_mtt}
+    incentivos: []
+    riesgos: ["Ciclo más corto: menos capacidad por el tiempo perdido; validar en punta con conteos"]
+
   bahia_escolar:
     nombre: "Bahía escolar (bajada rápida)"
     descripcion: "Bahía de detención de 60 x 2,5 m frente al colegio para que la bajada de alumnos no ocupe una pista."

@@ -20,11 +20,14 @@ if os.path.exists(_env):
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
 from servidor import pipeline
 
 app = FastAPI(title="CeroTaco API", version="0.1.0")
+# gzip: los FCD de SUMO pesan 5-6 MB y la función de Vercel no responde más de 4,5 MB; comprimidos ~0,8 MB.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:4173", "https://mxtiilxz.github.io"],
@@ -37,6 +40,7 @@ class Circulo(BaseModel):
     lon: float = Field(..., examples=[-70.5675])
     lat: float = Field(..., examples=[-33.4086])
     radio_m: float = Field(400, ge=pipeline.RADIO[0], le=pipeline.RADIO[1])
+    profundo: bool = False
 
 
 @app.get("/api/salud")
@@ -58,7 +62,7 @@ def salud():
 @app.post("/api/analizar")
 def analizar(c: Circulo):
     try:
-        return pipeline.analizar(c.lon, c.lat, c.radio_m)
+        return pipeline.analizar(c.lon, c.lat, c.radio_m, profundo=c.profundo)
     except pipeline.EntradaInvalida as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:  # el visor muestra el error y ofrece los precalculados
@@ -66,7 +70,7 @@ def analizar(c: Circulo):
 
 
 # Visor estático en la raíz del mismo dominio: public/ (copia del build en Vercel) o visor/dist (local).
-# Va al final: /api/* tiene prioridad.
+# Es el montaje que funcionó en producción (PR 32). Va al final: /api/* tiene prioridad.
 for _d in (os.path.join(RAIZ, "public"), os.path.join(RAIZ, "visor", "dist")):
     if os.path.isfile(os.path.join(_d, "index.html")):
         app.mount("/", StaticFiles(directory=_d, html=True), name="visor")

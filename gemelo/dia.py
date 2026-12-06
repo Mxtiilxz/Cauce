@@ -221,8 +221,12 @@ def exportar(cfg_path, out_dir="visor/public/data", cfg=None, verbose=True):
     for n, r in runs.items():   # mismos campos que comparacion.csv que lee el visor
         r["summary"]["no_desplaza_taco"] = None if n == base else all(p["cumple"] for p in desp[n])
     periodos = [{"id": k, "desde_h": a, "hasta_h": b} for k, (a, b) in spec.get("periodos", {}).items()]
+    # micro SUMO de la punta AM: mismas trayectorias, con sus tiempos desplazados a la hora del día (franja morada)
+    fcd = {n: f for n, f in export_web.prepare_fcd(out_dir, key).items() if n in c24["escenarios"]}
+    desfase = round((cfg["demanda"]["hora_inicio"] - c24["demanda"]["hora_inicio"]) * 3600)
     _, _, fn = export_web.export(cfg_path, out_dir, cfg=c24, runs=runs, sufijo="_dia", desplazamiento=desp,
-                                 extra={"periodos": periodos, "resumen_periodos": df.where(df.notna(), None).to_dict("records")})
+                                 extra={"periodos": periodos, "resumen_periodos": df.where(df.notna(), None).to_dict("records"),
+                                        "fcd": fcd, "fcd_desfase_s": desfase})
     if verbose:
         print(f"\n== Día completo: {cfg.get('nombre', key)} ==")
         print(df[["periodo", "etiqueta", "demora_total_vehh", "demora_aledanas_vehh", "no_traslada"]].to_string(index=False))

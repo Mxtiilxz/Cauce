@@ -28,7 +28,11 @@ export async function loadFcd(base, file, off = 0) {
   if (!file) return null;
   const key = `${file}@${off}`;
   if (cache.has(key)) return cache.get(key);
-  const p = fetch(`${base}${file}`).then(r => (r.ok ? r.json() : null)).catch(() => null)
+  // Respaldo: la copia de GitHub Pages (CDN, sin límite de 4,5 MB) si el servidor no lo entrega.
+  const PAGES = 'https://mxtiilxz.github.io/cerotaco/data/';
+  const get = u => fetch(u).then(r => (r.ok ? r.json() : null));
+  const p = get(`${base}${file}`).catch(() => null)
+    .then(d => d || (base === PAGES ? null : get(`${PAGES}${file}`).catch(() => null)))
     .then(d => (d && d.v ? decodificar(d, off) : d && off ? d.map(v => ({ ...v, timestamps: v.timestamps.map(t => t - off) })) : d));
   cache.set(key, p);
   if (cache.size > 12) cache.delete(cache.keys().next().value); // teselas: memoria acotada

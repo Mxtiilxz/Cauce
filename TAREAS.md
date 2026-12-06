@@ -18,7 +18,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | # | P | Tarea | Responsable | Estado |
 |---|---|---|---|---|
 | E1 | P1 | Red OSM de Santiago en teselas + `gemelo/red_osm.py` (contrato 1); validar cifras del catálogo | Oscar (`oscar/red-santiago`) | hecha (Oscar): teselas en `data/osm`, `red()` ~0,01 s y <25 MB; revisión del catálogo en `resultados/qc_oscar/catalogo_medidas_revision.md` |
-| E2 | P1 | `gemelo/autoconfig.py`: red -> cfg CTM + spec 24 h + escenarios del catálogo (contrato 2) | Benjamín (`benjamin/autoconfig`) | hecha (Benjamín) con red y catálogo de ejemplo (`tests/datos/`); revisar al integrar E1 y E3 |
+| E2 | P1 | `gemelo/autoconfig.py`: red -> cfg CTM + spec 24 h + escenarios del catálogo (contrato 2) | Benjamín (`benjamin/autoconfig`) | hecha (Benjamín), integrada con E1 y E3: revisada con la red OSM real en los 5 círculos de la demo; espera semafórica (Webster) en la demora de Explorar (`gemelo/espera_semaforo.py`) |
 | E3 | P1 | `configs/catalogo_medidas.yaml` + `gemelo/analista.py` (Gemini, Groq, plantilla) | Matii (`matii/api-explorar`) | hecha (Matii): ficha con cifras solo del catálogo; IA solo redacta, si inventa cifras se usa plantilla |
 | E4 | P1 | API FastAPI + Dockerfile Railway + modo Explorar en el visor + 5 círculos precalculados | Matii (`matii/api-explorar`) | en curso (Matii): API, Vercel y visor listos en modo demo; falta integrar E1 y los precalculados (`scripts/precalcular_explorar.py`) |
 
@@ -65,6 +65,7 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | O6 | P2 | Solicitud por Transparencia de flujos UOCT / pórticos (dejar constancia aunque no llegue a tiempo) | pendiente |
 | O7 | P1 | Validar vista "Dato real" y tabla gemelo vs real del visor (horas, tramos, cortes 80/60/40) | hecha (Oscar): evidencia bien usada (`resultados/qc_oscar/validacion_dato_real.md`). **Para Matii (visor):** la tabla sale casi toda roja porque el CTM marca 100 % sin fila; marcar rojo sólo si uno tiene taco (< 40 %) y el otro no (≥ 60 %), y usar media armónica en `linkR`. El taco fantasma en R_off/K_up se corrige en C2 |
 | O8 | P1 | Día completo 24 h (AM + PM) en ambos nudos: `gemelo/dia.py`, `configs/dia/`, selector "Punta AM / Día completo" en el visor, resumen por periodo y prueba de no traslado por periodo | hecha (Oscar), sobre la configuración C2: `resultados/<nudo>/dia/resumen.md`. Validado con `validar_dato_real.py --ventana dia`: acierta las horas con taco (08 y 17–18 h); falta la fila PM de Manquehue sur y sobra taco en Kennedy aguas abajo (`D_K`). Factores PM [SUPUESTO] |
+| O9 | P1 | Autos animados en toda la simulación (punta AM, día completo y Explorar): autos del gemelo desde la densidad y velocidad CTM (`visor/src/autosCtm.js`); SUMO se mantiene en la franja morada, también en el día completo | hecha (Oscar, `oscar/autos-continuos`) |
 
 ## Comunes
 | # | P | Tarea | Responsable | Estado |
@@ -72,6 +73,6 @@ Contratos: `api/CONTRATO.md`. Plan: https://claude.ai/artifact/2LTYG4So2iqEDCUFV
 | C1 | P1 | Verificar `python -m gemelo.todo` y `npm run build` en cada PC | Todos | pendiente |
 | C2 | P1 | Recomendación común a partir de los 3 QC (`docs/COORDINACION.md`), límite dom 09:00 | Benjamín | hecha: `docs/RECOMENDACION_COMUN.md` (mejor ajuste O3, propuesta AM en Manquehue sur, metering y ensanche para PM) |
 | C3 | P1 | Ficha final con datos calibrados (problema, propuesta, resultados, costos/permisos/concesión) | Oscar | hecha: `docs/FICHA.md` (cifras C2, SUMO, robustez, día 24 h; beneficio social con VST MDSF 2025; tarifas Costanera Norte). Pendiente M5 (Matii): enlazarla en README |
-| C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | pendiente |
+| C6 | P1 | Pitch de 3 min y video de respaldo (Oscar problema y evidencia, Benjamín solución y validación, Matii demo) | Todos | en curso: guion de Benjamín en `docs/investigacion/benjamin/pitch_solucion_validacion.md` |
 | C4 | P3 | Reto opcional El Cortijo | - | pendiente |
 | C5 | P3 | Acople CTM-SUMO por TraCI | - | pendiente |
