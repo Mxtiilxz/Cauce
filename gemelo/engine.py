@@ -123,6 +123,8 @@ class Network:
                     "t_next": 0.0,
                     "adaptativo": nid in scenario.get("semaforos_adaptativos", []),
                     "peso_aledana": scenario.get("peso_aledana", 1.0),
+                    # peso por enlace (opcional): reemplaza a peso_aledana en ese enlace
+                    "peso_enlace": scenario.get("peso_enlace", {}) or {},
                 }
         self.meters = {}
         for lid, mc in scenario.get("ramp_metering", {}).items():
@@ -152,7 +154,7 @@ class Network:
                 for lid in f["entradas"]:
                     L = self.links[lid]
                     # proteccion de calles vecinas: la presion de entradas aledanas pesa mas
-                    w = s["peso_aledana"] if L.aledana else 1.0
+                    w = s["peso_enlace"].get(lid, s["peso_aledana"] if L.aledana else 1.0)
                     p += L.occupancy() * L.lanes * w
                 for lid in f.get("salidas", []):
                     L = self.links[lid]
