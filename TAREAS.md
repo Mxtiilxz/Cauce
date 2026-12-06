@@ -49,7 +49,7 @@ El commit inicial es la base común del equipo; las tareas de abajo parten desde
 | O1 | P1 | Subir `evidence/` (visor, datos Mapbox/TomTom, scripts) y `evidence/HALLAZGOS.md` con fuentes | hecha |
 | O2 | P1 | Descargar velocidades de Kennedy x Manquehue (semana 5–11 oct 2026, 15 min) | hecha |
 | O3 | P1 | Calibración: comparar velocidad por tramo y franja CTM actual vs Mapbox/TomTom; proponer ajustes de demanda y forma horaria (`resultados/qc_oscar/calibracion.md`) | hecha |
-| O4 | P1 | QC (`docs/QUALITY_CHECK.md`, foco P2, G1, V1) -> `resultados/qc_oscar.md` | pendiente |
+| O4 | P1 | QC (`docs/QUALITY_CHECK.md`, foco P2, G1, V1) -> `resultados/qc_oscar.md`, incluye tabla origen-destino de punta (de paso, colegios, Apumanque) | hecha |
 | O5 | P2 | Validar geometría Kennedy x Manquehue (pistas, largos, ramales) con imagen satelital | pendiente |
 | O6 | P2 | Solicitud por Transparencia de flujos UOCT / pórticos (dejar constancia aunque no llegue a tiempo) | pendiente |
 
