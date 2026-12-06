@@ -58,7 +58,7 @@ Vespucio (referencia): actual 989, solo incentivo 492, integral (+berma en punta
 ## Supuestos y datos faltantes
 Ver `SUPUESTOS.md` antes de presentar cifras. Lo crítico:
 - Geometría, demandas, giros y punta escolar son supuestos. Sin conteos de flujo; hay velocidades observadas Mapbox/TomTom en `evidence/` (Oscar) para calibrar.
-- Georreferencia del visor aproximada a mano (`configs/geo_nudos.yaml`), no trazado OSM real.
+- Geometría del visor y de la red SUMO: trazado real OSM (red descargada por Oscar en `evidence/raw/osm/`), generado con `python -m gemelo.trazados_osm` -> `configs/trazados/<nudo>.json` según `configs/trazados_espec.yaml`. El dibujo se recorta al `largo_m` del YAML; la topología sigue siendo la del CTM (ramales esquemáticos sobre calles reales).
 - Faltan: valor social del tiempo (SNI/MDSF), CAPEX/OPEX por medida, tarifas Costanera Norte eje Kennedy, horario TBP P8/P11.
 - Docs externos: ficha https://claude.ai/artifact/MRA28Yq152RvW6etdeZRsb, costos/permisos https://claude.ai/artifact/JNhqBb3sJUnsEJGiHf7wbZ.
 
@@ -94,5 +94,6 @@ El commit inicial es la base común; no atribuir trabajo previo a nadie en parti
 - `sumo/`: construir_red, demanda, correr, descargar_osm (requiere internet a Overpass). `sumo_area.yaml` con supuestos micro.
 - `visor/src/App.jsx`: app; `fcd.js` trayectorias; `colors.js` escala de densidad.
 - `gemelo/sensibilidad.py`: barridos de parámetros sin editar YAML.
+- `gemelo/trazados_osm.py`: polilíneas reales OSM por enlace (visor y SUMO).
 - `evidence/`: evidencia observada y visor de velocidades (Oscar).
 - `docs/`: `MODELO.md`, `VALIDACION_METRICAS.md`, `QUALITY_CHECK.md`, `COORDINACION.md`, `investigacion/<nombre>/`.

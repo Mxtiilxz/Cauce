@@ -1,15 +1,14 @@
 # Area micro (mariposa) por caso. bbox = S,W,N,E en grados.
-# SUPUESTO: centro aproximado del enlace, NO verificado contra OSM (no hubo acceso a OSM desde el entorno).
-# Verificar en openstreetmap.org y corregir antes de descargar.
+# Centros verificados contra OSM (arms.json de evidence/). bbox para descargar_osm.py.
 vespucio_norte_ruta5:
-  centro: [-33.3720, -70.6880]      # lat, lon  (SUPUESTO, verificar)
-  bbox: [-33.3830, -70.7020, -33.3610, -70.6740]   # ~2.6 x 2.4 km
+  centro: [-33.3661702, -70.7001744]   # lat, lon del cruce (evidence/cases/case1/arms.json, OSM)
+  bbox: [-33.3790, -70.7160, -33.3530, -70.6840]   # ~2.9 x 2.9 km
   # Mapeo enlaces CTM (YAML) -> edges OSM. Completar tras construir la red OSM
   # (ver salidas/<caso>/edges_osm.csv). Mientras este vacio se usa la red esquematica.
   mapeo_osm: {}
 kennedy_manquehue:
-  centro: [-33.4010, -70.5770]      # SUPUESTO, verificar
-  bbox: [-33.4090, -70.5880, -33.3930, -70.5660]
+  centro: [-33.3977712, -70.571437]    # cruce (evidence/cases/case2/arms.json, OSM)
+  bbox: [-33.4080, -70.5880, -33.3870, -70.5550]
   mapeo_osm: {}
   # Accesos locales: friccion por colegios y edificios. TODOS LOS VALORES SON SUPUESTOS
   # (ubicacion, volumen, horario, detencion). Reemplazar con catastro de colegios/edificios

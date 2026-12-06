@@ -27,6 +27,6 @@ Nudo principal (predeterminado): Kennedy x Manquehue Norte. Vespucio Norte x Rut
 `export_web` (o `python -m gemelo.todo`) lo reduce a `.min.json` (punto cada 8 s o en giros, 5 decimales: 30 MB -> 8,5 MB, 1,2 MB gzip), borra la copia pesada y lo registra en `"fcd"` del nudo. Se ve con el botón "ver micro" (zoom 3D, 10x) dentro de la ventana simulada.
 
 ## Supuestos
-- Geometría: esquema `enlace_xy` girado/escalado sobre un centro estimado a mano (`configs/geo_nudos.yaml`). No es el trazado real. Para usar trazado real, cargar polilíneas OSM en `trazados`.
+- Geometría: trazado real OSM por enlace en `configs/trazados/<nudo>.json` (`python -m gemelo.trazados_osm`, desde `evidence/raw/osm/`). Si falta el archivo, se usa el esquema `enlace_xy` girado a mano (`configs/geo_nudos.yaml`).
 - Mapa base Carto Dark Matter (requiere internet; sin conexión cae a fondo liso). Edificios 3D desde las teselas del mapa base.
 - Cifras del CTM no calibradas (ver `../SUPUESTOS.md`).

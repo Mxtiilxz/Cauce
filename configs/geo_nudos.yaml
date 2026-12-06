@@ -1,3 +1,4 @@
+# RESPALDO: si existe configs/trazados/<nudo>.json (OSM real, python -m gemelo.trazados_osm) se usa ese trazado.
 # Georreferenciacion APROXIMADA de los esquemas (enlace_xy) para el visor web.
 # SUPUESTO: centro, rotacion y escala estimados a mano, sin descarga OSM (bloqueada en el entorno).
 # Ajustar mirando el mapa: centro [lon, lat]; rot_deg gira el eje x (oriente) en sentido antihorario;

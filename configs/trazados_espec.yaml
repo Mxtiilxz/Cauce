@@ -1,0 +1,68 @@
+# Especificacion para gemelo/trazados_osm.py: como ubicar cada enlace del CTM sobre la red
+# OSM real (evidence/raw/osm, descargada por Oscar). Coordenadas *_m en metros desde 'centro'
+# (x = oriente, y = norte); sin _m = [lon, lat]. Ver docstring del script.
+kennedy_manquehue:
+  osm: evidence/raw/osm/case2_full.json
+  centro: [-70.571437, -33.3977712]       # cruce Kennedy x Manquehue (evidence/cases/case2/arms.json)
+  ejes:
+    KW:  {desde_m: [1650, 715], hasta_m: [-1650, -715], filtro: {highway: [motorway]}}         # expresa al poniente
+    LW:  {desde_m: [600, 260], hasta_m: [-300, -140], filtro: {nombre: [Kennedy Lateral]}}                       # lateral al poniente
+    LEr: {desde_m: [-300, -150], hasta_m: [600, 220], filtro: {nombre: [Kennedy Lateral]}, invertir: true}     # lateral al oriente, dibujada al reves
+    MS:  {desde_m: [-110, 700], hasta_m: [215, -700], filtro: {highway: [primary], nombre: [Manquehue]}}        # Manquehue al sur
+    MN:  {desde_m: [215, -700], hasta_m: [-110, 700], filtro: {highway: [primary], nombre: [Manquehue]}}        # Manquehue al norte
+  nodos:
+    T1: {eje: MS, ref_m: [8, 12]}          # cruce norte (lateral poniente x Manquehue)
+    T2: {eje: MS, ref_m: [28, -50]}        # cruce sur (lateral oriente x Manquehue)
+    N1: {eje: KW, ref_m: [20, -10], desplaz_m: -200}   # divergencia salida a Manquehue
+    N2: {eje: KW, ref_m: [20, -10], desplaz_m: 200}    # convergencia entrada desde Manquehue
+  enlaces:
+    K_up:    {eje: KW, hasta: N1}
+    K_mid:   {eje: KW, desde: N1, hasta: N2}
+    K_dn:    {eje: KW, desde: N2}
+    R_off:   {eje: LW, desde: N1, hasta: T1}
+    R_on:    {eje: LEr, desde: T2, hasta: N2}
+    MQS_up:  {eje: MS, hasta: T1}
+    MQS_mid: {eje: MS, desde: T1, hasta: T2}
+    MQS_out: {eje: MS, desde: T2}
+    MQN_up:  {eje: MN, hasta: T2}
+    MQN_mid: {eje: MN, desde: T2, hasta: T1}
+    MQN_out: {eje: MN, desde: T1}
+
+vespucio_norte_ruta5:
+  osm: evidence/raw/osm/case1_full.json
+  centro: [-70.7001744, -33.3661702]      # cruce Vespucio Norte x Ruta 5 (evidence/cases/case1/arms.json)
+  ejes:
+    VE:  {desde_m: [-2600, -700], hasta_m: [2238, -342], filtro: {highway: [motorway], nombre: [Vespucio]}}   # Vespucio al oriente
+    R5S: {desde_m: [-1050, 2750], hasta_m: [520, -1400], filtro: {highway: [motorway]}}                      # Ruta 5 al sur
+    R5N: {desde_m: [540, -1400], hasta_m: [-1050, 2750], filtro: {highway: [motorway]}}                      # Ruta 5 al norte
+    CE:  {desde_m: [-1200, -870], via_m: [[-72, -139], [34, -201], [146, -115]], hasta_m: [2050, -270], filtro: {nombre: [Américo Vespucio]}}  # caletera al oriente (cortada bajo la Ruta 5 en OSM: tramo en recta)
+    X:   {desde_m: [-276, 628], hasta_m: [319, -938], filtro: {nombre: [Frei Montalva]}}   # transversal = Eduardo Frei Montalva al sur (SUPUESTO)    # transversal (SUPUESTO: Frei Montalva)
+  nodos:
+    N2:  {eje: VE, ref_m: [0, 0]}
+    N1:  {eje: VE, ref_m: [0, 0], desplaz_m: -500}
+    N3:  {eje: VE, ref_m: [0, 0], desplaz_m: 400}
+    N4:  {eje: VE, ref_m: [0, 0], desplaz_m: 800}
+    N6:  {eje: R5S, ref_m: [0, 0], desplaz_m: -500}
+    N7:  {eje: R5N, ref_m: [0, 0], desplaz_m: -500}
+    SAL: {eje: R5S, ref_m: [0, 0], desplaz_m: 300}     # punto de llegada de la salida a Ruta 5
+    N8:  {eje: X, ref_m: [34, -201]}                  # caletera x Frei Montalva
+    N9:  {eje: CE, ref_nodo: N8, desplaz_m: 200}
+  enlaces:
+    VN_up:   {eje: VE, hasta: N1}
+    VN_a:    {eje: VE, desde: N1, hasta: N2}
+    VN_b:    {eje: VE, desde: N2, hasta: N3}
+    VN_c:    {eje: VE, desde: N3, hasta: N4}
+    VN_down: {eje: VE, desde: N4}
+    R_off:   {modo: ruta, desde: N1, hasta: SAL}
+    R_R5S:   {modo: ruta, desde: N6, hasta: N2}
+    R_R5N:   {modo: ruta, desde: N7, hasta: N3}
+    R_CAL:   {modo: ruta, desde: N9, hasta: N4}
+    R5S_up:  {eje: R5S, hasta: N6}
+    R5S_dn:  {eje: R5S, desde: N6}
+    R5N_up:  {eje: R5N, hasta: N7}
+    R5N_dn:  {eje: R5N, desde: N7}
+    CAL_up:  {eje: CE, hasta: N8}
+    CAL_mid: {eje: CE, desde: N8, hasta: N9}
+    CAL_dn:  {eje: CE, desde: N9}
+    X_up:    {eje: X, hasta: N8}
+    X_dn:    {eje: X, desde: N8}
