@@ -40,6 +40,8 @@ python -m gemelo.dia configs/kennedy_manquehue.yaml       # día completo 24 h d
 cd visor && npm install && npm run dev                      # visor en desarrollo
 cd visor && npm run build                                   # sitio estático en visor/dist
 cd sumo && ./correr_todo.sh kennedy_manquehue               # micro (pip install eclipse-sumo), ~5 min
+python -m gemelo.punta_pm                                  # punta PM con metering y ensanche (todo lo corre)
+python -m gemelo.ahorro                                    # ahorro absoluto veh-h/día, CLP/año, CO2 (todo lo corre)
 python -m gemelo.sensibilidad configs/kennedy_manquehue.yaml --param origenes.O_ESC.punta_vehh=300,600,900 --out resultados/qc_<nombre>/x
 ```
 En Windows usar `python` o `py`; `correr_todo.sh` requiere Git Bash o WSL.
@@ -59,16 +61,18 @@ Propuesta AM (C2, `docs/RECOMENDACION_COMUN.md`):
 - bahía de detención escolar;
 - entrada escolar escalonada como complemento.
 
+Ahorro (`resultados/kennedy_manquehue/ahorro.md`): 20 veh-h/día, 21,5 MM CLP/año, recupera 582–642 UF en 13–14 meses, ≈14 t CO2/año [SUPUESTO].
+
 La propuesta elimina la fila de Manquehue sur (150 m → 0) y baja la demora en las 10 réplicas Monte Carlo (−0,3 % a −11 %). En la grilla de robustez O3 no traslada en ningún punto (`resultados/robustez_o3.md`). En SUMO (misma demanda y semilla) la demora baja 35 % (3.638 → 2.376 veh-h) sin traslado (`sumo/salidas/kennedy_manquehue/comparacion_sumo.md`).
 
-Metering y salida a 2 pistas quedan para la punta PM: con la salida en 10 %, no aportan en AM. Con los supuestos anteriores (salida 20 %, forma original, escolar 600) la propuesta con ensanche bajaba la demora 87 %; ese es el escenario "salida saturada".
+Metering y salida a 2 pistas: no aportan en AM y en la punta PM tampoco (No viable: ensanche 0 %, metering +3,8 % y traslada a Manquehue sur; `resultados/kennedy_manquehue/punta_pm/resumen.md`). Con los supuestos anteriores (salida 20 %, forma original, escolar 600) la propuesta con ensanche bajaba la demora 87 %; ese es el escenario "salida saturada".
 Vespucio (referencia): actual 989, solo incentivo 492, integral (+berma en punta) 2. Detalle en `docs/MODELO.md`.
 
 ## Supuestos y datos faltantes
 Ver `SUPUESTOS.md` antes de presentar cifras. Lo crítico:
 - Geometría, demandas, giros y punta escolar son supuestos. Sin conteos de flujo; hay velocidades observadas Mapbox/TomTom en `evidence/` (Oscar) para calibrar.
 - Geometría del visor y de la red SUMO: trazado real OSM (red descargada por Oscar en `evidence/raw/osm/`), generado con `python -m gemelo.trazados_osm` -> `configs/trazados/<nudo>.json` según `configs/trazados_espec.yaml`. El dibujo se recorta al `largo_m` del YAML; la topología sigue siendo la del CTM (ramales esquemáticos sobre calles reales).
-- Faltan: valor social del tiempo (SNI/MDSF), CAPEX/OPEX por medida, tarifas Costanera Norte eje Kennedy, horario TBP P8/P11.
+- Faltan: OPEX por medida, CAPEX de metering y control adaptativo, tarifas Costanera Norte eje Kennedy, horario TBP P8/P11.
 - Docs externos: ficha https://claude.ai/artifact/MRA28Yq152RvW6etdeZRsb, costos/permisos https://claude.ai/artifact/JNhqBb3sJUnsEJGiHf7wbZ.
 
 ## Dueños por área (detalle en `TAREAS.md`, `.github/CODEOWNERS`)

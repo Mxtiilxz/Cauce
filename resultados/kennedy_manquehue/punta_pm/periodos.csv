@@ -1,0 +1,11 @@
+periodo,desde,hasta,escenario,etiqueta,completados,demora_total_vehh,demora_aledanas_vehh,no_traslada,calles_con_traslado,demora_media_s
+punta_am,6.5,9.5,actual,Actual,20507,431.1,29.1,,,75.7
+punta_am,6.5,9.5,propuesta,Propuesta (misma demanda),20508,411.2,0.0,True,,72.2
+punta_am,6.5,9.5,propuesta_metering,Propuesta + semaforo de acceso a Kennedy,20505,424.5,18.1,True,,74.5
+punta_am,6.5,9.5,propuesta_ensanche,Propuesta + salida a 2 pistas,20508,411.2,0.0,True,,72.2
+punta_am,6.5,9.5,propuesta_pm,Propuesta + acceso + salida a 2 pistas,20505,424.5,18.1,True,,74.5
+punta_pm,16.0,20.0,actual,Actual,29732,379.0,0.0,,,45.9
+punta_pm,16.0,20.0,propuesta,Propuesta (misma demanda),29732,379.0,0.0,True,,45.9
+punta_pm,16.0,20.0,propuesta_metering,Propuesta + semaforo de acceso a Kennedy,29732,393.3,11.2,False,MQS_mid,47.6
+punta_pm,16.0,20.0,propuesta_ensanche,Propuesta + salida a 2 pistas,29732,379.0,0.0,True,,45.9
+punta_pm,16.0,20.0,propuesta_pm,Propuesta + acceso + salida a 2 pistas,29732,393.3,11.2,False,MQS_mid,47.6
