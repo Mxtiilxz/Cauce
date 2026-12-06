@@ -5,7 +5,7 @@
 // Cómo: cada pista de cada celda tiene "puestos" separados por el espaciamiento de taco (1000 / kj m) que avanzan
 // con la distancia acumulada a la velocidad de la celda; un puesto se ve si su sorteo fijo es menor que k / kj.
 // Así, al subir la densidad aparecen autos sin que los demás salten, y en taco van casi pegados y rojos.
-import { ratio } from './colors.js';
+import { ratio, ratioColor } from './colors.js';
 
 const ANCHO_PISTA = 3.3;
 
@@ -56,8 +56,44 @@ function punto(cel, x) {   // posición y rumbo a x metros del inicio de la celd
   return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, dx / d, dy / d];
 }
 
-export function colorVel(kmh) {
-  return kmh >= 30 ? [150, 230, 180, 255] : kmh >= 15 ? [242, 201, 76, 255] : kmh >= 5 ? [242, 140, 64, 255] : [235, 72, 72, 255];
+// Una sola escala en toda la app: el auto toma el color de la clase de su velocidad respecto de la velocidad
+// libre de su calle (los mismos cortes 0,8 / 0,6 / 0,4 que la calle). Sin velocidad libre conocida, 50 km/h.
+export function colorVel(kmh, vlibre = 50) {
+  const c = ratioColor(Math.min(1, kmh / vlibre));
+  return [c[0], c[1], c[2], 255];
+}
+
+// Velocidad libre por posición: grilla de ~20 m sobre los trazados (enlaces y tramos reales asignados).
+export function grillaVlibre(redes) {
+  const g = new Map();
+  let mo = null;
+  for (const red of redes) {
+    if (!red) continue;
+    for (const e of red.enlaces) {
+      const paths = e.celdas || [e.path];
+      for (const pts of paths) {
+        if (!mo) mo = 111320 * Math.cos((pts[0][1] * Math.PI) / 180);
+        for (let i = 1; i < pts.length; i++) {
+          const a = pts[i - 1], b = pts[i];
+          const L = Math.hypot((b[0] - a[0]) * mo, (b[1] - a[1]) * 111320), n = Math.max(1, Math.ceil(L / 8));
+          for (let k = 0; k <= n; k++) {
+            const x = a[0] + ((b[0] - a[0]) * k) / n, y = a[1] + ((b[1] - a[1]) * k) / n;
+            const key = `${Math.round((x * mo) / 20)},${Math.round((y * 111320) / 20)}`;
+            if (!g.has(key)) g.set(key, e.vel_kmh);
+          }
+        }
+      }
+    }
+  }
+  return p => {
+    if (!mo) return null;
+    const ix = Math.round((p[0] * mo) / 20), iy = Math.round((p[1] * 111320) / 20);
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
+      const v = g.get(`${ix + dx},${iy + dy}`);
+      if (v) return v;
+    }
+    return null;
+  };
 }
 
 // Autos CTM en el instante tSec (s desde hora_inicio). excluir(cel) -> true para no dibujar la celda (zona micro).
@@ -76,7 +112,7 @@ export function autosCtm(data, S, celdas, rec, tSec, ti, { cajas = false, exclui
     const kmh = e.vel_kmh * r, v = kmh / 3.6;
     const D = rec[j][i0] + v * Math.max(0, tSec - t[i0] * 60);
     const gap = 1000 / e.kj, ns = Math.max(1, Math.floor(L / gap));
-    const color = colorVel(kmh);
+    const color = colorVel(kmh, e.vel_kmh);
     for (let l = 0; l < n; l++) {
       const off = (l - (n - 1) / 2) * ANCHO_PISTA;
       for (let s = 0; s < ns; s++) {

@@ -1,6 +1,8 @@
 # Fuera del bundle de la función Python (Vercel). El visor se copia a public/ en el build.
 sumo/
-evidence/
+# evidence/: fuera salvo el visor de evidencia (1,7 MB), que el build copia a public/evidencia
+evidence/*
+!evidence/viewer/
 resultados/
 docs/
 visor/public/evidencia/

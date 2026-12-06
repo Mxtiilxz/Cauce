@@ -14,6 +14,6 @@ export function Logo({ size = 32 }) {
 // Etiqueta de modo: mismo componente en el gemelo y en la evidencia; solo cambia acento y texto.
 // Simulación = violeta, Dato real = cian (ninguno compite con la escala de congestión).
 export function ModeBadge({ tipo, small }) {
-  const t = tipo === 'real' ? { c: 'real', l: 'Dato real', s: 'medido' } : { c: 'sim', l: 'Simulación', s: 'modelo' };
+  const t = tipo === 'real' ? { c: 'real', l: 'Medición oct 2026', s: 'medido' } : { c: 'sim', l: 'Simulación', s: 'modelo' };
   return <span className={`badge ${t.c}${small ? ' sm' : ''}`}><i />{t.l}{!small && <em>{t.s}</em>}</span>;
 }
